@@ -16,6 +16,7 @@ import { LobbyMasterComponent } from './lobby-master/lobby-master.component';
 import { LobbyPlayerComponent } from './lobby-player/lobby-player.component';
 import { TableBoardComponent } from './table-board/table-board.component';
 import { SessionResultsCompareComponent } from './session-results-compare/session-results-compare.component';
+import { SurveysComponent } from './surveys/surveys.component';
 import { ToolsComponent } from './tools/tools.component';
 import { CardsComponent } from './cards/cards.component';
 
@@ -35,6 +36,7 @@ const routes: Routes = [
 	{ path: 'master/:sessionId/:gameStateId', component: MasterBoardComponent, title: 'TAB_TITLE.GAME_MASTER', canDeactivate: [blockBrowserHistory] },
 	{ path: 'table/:sessionId/:gameStateId', component: TableBoardComponent, title: 'TAB_TITLE.COCKPIT', canDeactivate: [blockBrowserHistory] },
 	{ path: 'results/:sessionId', component: SessionResultsCompareComponent, title: 'TAB_TITLE.RESULTS' },
+	{ path: 'surveys', component: SurveysComponent, title: 'TAB_TITLE.SURVEYS' },
 	{ path: 'tools', component: ToolsComponent, title: 'TAB_TITLE.TOOLS' },
 	{ path: 'cards', component: CardsComponent, title: 'TAB_TITLE.CARDS' },
 	{ path: 'module/galileo', component: ModuleGalileoComponent, title: 'TAB_TITLE.GALILEO' },

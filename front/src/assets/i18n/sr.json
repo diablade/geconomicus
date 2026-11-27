@@ -333,6 +333,7 @@
         "UNRECOVERABLE": "Došlo je do greške, aplikacija mora biti ponovo učitana"
     },
     "TAB_TITLE": {
+        "SURVEYS": "Osećanja",
         "HISTORY": "Istorija",
         "LOBBY_MASTER": "Čekaonica",
         "JOIN": "Pridruži se",

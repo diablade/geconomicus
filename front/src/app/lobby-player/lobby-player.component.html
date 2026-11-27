@@ -41,7 +41,7 @@
 
 			<section class="rounds" *ngIf="vm.session?.gamesRules?.length">
 				<article
-					class="frame frame-glass tone-stripe round"
+					class="frame frame-glass round"
 					*ngFor="let game of vm.session?.gamesRules"
 					[ngClass]="ROUND_STATUS[game.gameStatus || GAME_NONE].tone">
 					<coin

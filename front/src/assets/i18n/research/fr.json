@@ -1,0 +1,35 @@
+{
+	"RESEARCH": {
+		"TITLE": "Ressentis des joueurs",
+		"INTRO": "Comparez les ressentis de deux groupes de réponses. Chaque bulle montre la part des réponses pour ce degré : sa taille suit ce pourcentage, quel que soit le nombre de parties regroupées. Les questions laissées vides ne sont pas comptées.",
+		"LOADING": "Chargement des réponses…",
+		"TOTAL": "{{count}} réponses au total",
+		"ANSWERS": "n = {{count}}",
+		"SESSIONS": "Sessions",
+		"ALL_SESSIONS": "Toutes les sessions",
+		"FROM": "Du",
+		"TO": "Au",
+		"GAME": "Partie",
+		"ALL_GAMES": "Toutes",
+		"MONEY": "Monnaie",
+		"ALL_MONEYS": "Toutes",
+		"ALL": "Tous",
+		"NOT_GIVEN": "Non renseigné",
+		"STEP": "{{percent}} % · n = {{count}}",
+		"STAT": "Moyenne {{mean}} · n = {{count}}",
+		"NO_ANSWER": "Aucune réponse avec ces filtres",
+		"CASE": "Cas {{letter}}",
+		"MODE": "Présentation",
+		"MODE_CLOUD": "Nuage de points",
+		"MODE_PERCENT": "Pourcentages",
+		"ADD_CASE": "Ajouter un cas",
+		"REMOVE_CASE": "Retirer ce cas",
+		"FILTER": {
+			"AGE_RANGE": "Âge",
+			"GENDER": "Sexe",
+			"OCCUPATION": "Catégorie socio-pro",
+			"PLAYED_BEFORE": "Déjà joué",
+			"ECONOMICS_LEVEL": "Connaissances éco."
+		}
+	}
+}

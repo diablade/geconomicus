@@ -802,6 +802,7 @@
         }
     },
     "TAB_TITLE": {
+        "SURVEYS": "Sentimentos",
         "HISTORY": "Histórico",
         "LOBBY_MASTER": "Sala de espera",
         "JOIN": "Entrar",

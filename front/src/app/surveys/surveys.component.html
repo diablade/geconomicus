@@ -1,0 +1,196 @@
+<div class="bgGradien6 bgFixedLayer"></div>
+<div class="research-page aboveBg">
+	<header class="rp-header">
+		<button
+			class="rp-back"
+			mat-icon-button
+			routerLink="/"
+			[matTooltip]="'MODULE.BACK_HOME' | translate"
+			[attr.aria-label]="'MODULE.BACK_HOME' | translate">
+			<mat-icon>arrow_back</mat-icon>
+		</button>
+		<img src="assets/images/geconomicus.png" class="rp-logo glow" alt="" />
+		<div class="rp-titles">
+			<h1 class="rp-title geconomicusFont contourText ombreText">{{ 'RESEARCH.TITLE' | translate }}</h1>
+			<p class="rp-sub">{{ 'RESEARCH.INTRO' | translate }}</p>
+		</div>
+		<app-language-btn [white]="true"></app-language-btn>
+		<img src="assets/images/guny.png" class="rp-guny" alt="" />
+	</header>
+
+	<div class="rp-bar">
+		<span class="rp-chip static">
+			{{ loading ? ('RESEARCH.LOADING' | translate) : ('RESEARCH.TOTAL' | translate: { count: rows.length }) }}
+		</span>
+		<div class="rp-modes" role="radiogroup" [attr.aria-label]="'RESEARCH.MODE' | translate">
+			<button
+				*ngFor="let option of MODES"
+				type="button"
+				role="radio"
+				class="rp-chip"
+				[class.active]="mode === option.value"
+				[attr.aria-checked]="mode === option.value"
+				(click)="mode = option.value">
+				{{ option.label | translate }}
+			</button>
+		</div>
+		<button *ngIf="cases.length" type="button" class="rp-add" (click)="addCase()">
+			<mat-icon>add</mat-icon>
+			{{ 'RESEARCH.ADD_CASE' | translate }}
+		</button>
+	</div>
+
+	<div class="rp-scroller">
+		<div class="rp-rail">
+			<article class="rp-card frame frame-light box-shadowed" *ngFor="let view of cases; let index = index">
+				<header class="rp-card-head">
+					<span class="rp-mark" [style.background]="CASE_COLORS[index % CASE_COLORS.length]"></span>
+					<h2>{{ 'RESEARCH.CASE' | translate: { letter: caseLetter(index) } }}</h2>
+					<span class="rp-n">{{ 'RESEARCH.ANSWERS' | translate: { count: view.answers } }}</span>
+					<button
+						*ngIf="cases.length > 1"
+						class="rp-remove"
+						mat-icon-button
+						type="button"
+						[matTooltip]="'RESEARCH.REMOVE_CASE' | translate"
+						[attr.aria-label]="'RESEARCH.REMOVE_CASE' | translate"
+						(click)="removeCase(index)">
+						<mat-icon>close</mat-icon>
+					</button>
+				</header>
+
+				<div class="rp-card-body">
+					<div class="rp-panel filters">
+						<mat-form-field appearance="outline" subscriptSizing="dynamic" floatLabel="always" class="wide">
+							<mat-label>{{ 'RESEARCH.SESSIONS' | translate }}</mat-label>
+							<mat-select
+								multiple
+								[placeholder]="'RESEARCH.ALL_SESSIONS' | translate"
+								[(ngModel)]="view.filter.sessionIds"
+								(ngModelChange)="refresh(view)">
+								<mat-option *ngFor="let session of sessions" [value]="session.id">
+									{{ session.name }} · {{ session.date | date: 'dd/MM/yyyy' }} ({{ session.answers }})
+								</mat-option>
+							</mat-select>
+						</mat-form-field>
+						<mat-form-field appearance="outline" subscriptSizing="dynamic" floatLabel="always">
+							<mat-label>{{ 'RESEARCH.FROM' | translate }}</mat-label>
+							<input matInput type="date" [(ngModel)]="view.filter.from" (ngModelChange)="refresh(view)" />
+						</mat-form-field>
+						<mat-form-field appearance="outline" subscriptSizing="dynamic" floatLabel="always">
+							<mat-label>{{ 'RESEARCH.TO' | translate }}</mat-label>
+							<input matInput type="date" [(ngModel)]="view.filter.to" (ngModelChange)="refresh(view)" />
+						</mat-form-field>
+
+						<div class="pills wide" role="radiogroup" [attr.aria-label]="'RESEARCH.GAME' | translate">
+							<span class="pills-label">{{ 'RESEARCH.GAME' | translate }}</span>
+							<button
+								type="button"
+								role="radio"
+								class="pill"
+								[class.active]="view.filter.gameNumber === null"
+								[attr.aria-checked]="view.filter.gameNumber === null"
+								(click)="view.filter.gameNumber = null; refresh(view)">
+								{{ 'RESEARCH.ALL_GAMES' | translate }}
+							</button>
+							<button
+								*ngFor="let gameNumber of gameNumbers"
+								type="button"
+								role="radio"
+								class="pill"
+								[class.active]="view.filter.gameNumber === gameNumber"
+								[attr.aria-checked]="view.filter.gameNumber === gameNumber"
+								(click)="view.filter.gameNumber = gameNumber; refresh(view)">
+								{{ gameNumber }}
+							</button>
+						</div>
+						<div class="pills wide" role="radiogroup" [attr.aria-label]="'RESEARCH.MONEY' | translate">
+							<span class="pills-label">{{ 'RESEARCH.MONEY' | translate }}</span>
+							<button
+								type="button"
+								role="radio"
+								class="pill"
+								[class.active]="view.filter.money === null"
+								[attr.aria-checked]="view.filter.money === null"
+								(click)="view.filter.money = null; refresh(view)">
+								{{ 'RESEARCH.ALL_MONEYS' | translate }}
+							</button>
+							<button
+								*ngFor="let money of MONEYS"
+								type="button"
+								role="radio"
+								class="pill"
+								[class.active]="view.filter.money === money"
+								[attr.aria-checked]="view.filter.money === money"
+								(click)="view.filter.money = money; refresh(view)">
+								{{ (money === JUNE ? 'FREE_MONEY' : 'DEBT_MONEY') | translate }}
+							</button>
+						</div>
+
+						<mat-form-field
+							*ngFor="let question of PROFILE_QUESTIONS"
+							appearance="outline"
+							subscriptSizing="dynamic"
+							floatLabel="always"
+							[class.wide]="!HALF_WIDTH_FIELDS.includes(question.field)">
+							<mat-label>{{ question.i18n.replace('SURVEY.', 'RESEARCH.FILTER.') | translate }}</mat-label>
+							<mat-select
+								multiple
+								[placeholder]="'RESEARCH.ALL' | translate"
+								[(ngModel)]="view.filter.profile[question.field]"
+								(ngModelChange)="refresh(view)">
+								<mat-option *ngFor="let option of question.options" [value]="option">
+									{{ optionKey(question, option) | translate }}
+								</mat-option>
+								<mat-option [value]="NOT_GIVEN">{{ 'RESEARCH.NOT_GIVEN' | translate }}</mat-option>
+							</mat-select>
+						</mat-form-field>
+					</div>
+
+					<ng-container *ngIf="view.answers; else noAnswer">
+						<div class="rp-panel rp-canvas" *ngIf="mode === 'cloud' && view.cloud">
+							<canvas baseChart [type]="'bubble'" [data]="view.cloud" [options]="view.cloudOptions"></canvas>
+						</div>
+
+						<div class="rp-panel results" *ngIf="mode === 'percent'">
+							<div class="feeling" *ngFor="let feeling of view.feelings">
+								<div class="poles">
+									<span>{{ feeling.negative | translate }}</span>
+									<span>{{ feeling.positive | translate }}</span>
+								</div>
+								<div class="scale">
+									<ng-container *ngFor="let step of feeling.steps">
+										<span class="mid" *ngIf="step.value === 1"></span>
+										<span
+											class="cell"
+											role="img"
+											[attr.title]="'RESEARCH.STEP' | translate: { count: step.count, percent: step.percent || '<1' }"
+											[attr.aria-label]="'RESEARCH.STEP' | translate: { count: step.count, percent: step.percent || '<1' }">
+											<span class="slot" [style.width.px]="BUBBLE_MAX" [style.height.px]="BUBBLE_MAX">
+												<span class="bubble" [style.width.px]="step.size" [style.height.px]="step.size"></span>
+											</span>
+											<span class="pct">{{ step.count ? (step.percent || '<1') + '%' : '' }}</span>
+										</span>
+									</ng-container>
+								</div>
+								<div class="stat" *ngIf="feeling.mean !== null">
+									{{
+										'RESEARCH.STAT'
+											| translate
+												: {
+														mean: (feeling.mean >= 0.05 ? '+' : '') + (feeling.mean | number: '1.1-1'),
+														count: feeling.answered
+												  }
+									}}
+								</div>
+							</div>
+						</div>
+					</ng-container>
+					<ng-template #noAnswer>
+						<p class="rp-panel empty">{{ 'RESEARCH.NO_ANSWER' | translate }}</p>
+					</ng-template>
+				</div>
+			</article>
+		</div>
+	</div>
+</div>

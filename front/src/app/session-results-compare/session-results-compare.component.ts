@@ -13,8 +13,6 @@ import { GameStateService } from '../services/api/game-state.service';
 import { WebSocketService } from '../services/web-socket.service';
 import {
 	SessionResultsService,
-	FeelingDimension,
-	FeelingPoint,
 	GameResults,
 	IndicatorSeries,
 	LifeRef,
@@ -30,6 +28,7 @@ import { Avatar } from '../models/avatar';
 import { I18nService } from '../services/i18n.service';
 import { AddGameDialogComponent, AddGamePick } from '../dialogs/add-game-dialog/add-game-dialog.component';
 import { faCircleInfo } from '@fortawesome/free-solid-svg-icons';
+import { feelingsChartData, feelingsChartOptions } from '../services/feelings-chart';
 
 /** One indicator of one game, already formatted for display. */
 interface MetricRow {
@@ -100,34 +99,9 @@ interface GameCard {
 
 const POVERTY_SHARE_OF_MEDIAN = 0.6;
 
-/** Left ladder of the feelings chart, read top (+3, positive) to bottom (-3, negative). */
-const FEELINGS_INTENSITIES = [
-	'SURVEY.VERY',
-	'SURVEY.ENOUGH',
-	'SURVEY.LITTLE',
-	'SURVEY.NUTRAL',
-	'SURVEY.LITTLE',
-	'SURVEY.ENOUGH',
-	'SURVEY.VERYNOT',
-];
-
 /** Tones of the two money colours already used by the score bars, one per game of that type. */
 const DEBT_TONES = ['#1d5c87', '#2c7fb8', '#6aa9d4', '#9fd0f5'];
 const JUNE_TONES = ['#b06407', '#d97e12', '#f0932a', '#f5b970'];
-
-/** Fixed colour per survey dimension so the same question keeps its colour across every fiche. */
-const FEELING_COLORS = [
-	'#2c7fb8',
-	'#d97e12',
-	'#2e7d32',
-	'#b3261e',
-	'#6a4c93',
-	'#00897b',
-	'#c2185b',
-	'#5d4037',
-	'#455a64',
-	'#7cb342',
-];
 
 /**
  * ─── SessionResultsCompareComponent ─────────────────────────────────────────
@@ -770,8 +744,13 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 	private buildFeelings(): void {
 		this.cards.forEach((card) => {
 			const dims = this.results.feelings(this.answers, card.id);
-			card.feelings = dims.some((dim) => dim.points.length > 0) ? this.feelingsData(dims) : undefined;
-			card.feelingsOpts = this.feelingsOptions(dims);
+			const translate = (key: string) => this.i18n.instant(key);
+			card.feelings = dims.some((dim) => dim.points.length > 0)
+				? feelingsChartData(dims, translate, (point) => Math.log(point.count * 2) * 6)
+				: undefined;
+			card.feelingsOpts = feelingsChartOptions(dims, translate, (point) =>
+				this.i18n.instant('RESULTS.COMPARE.ANSWERS', { count: point.count })
+			);
 		});
 	}
 
@@ -827,67 +806,6 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 				yAxisID: indicator.axis === 'secondary' ? 'y1' : 'y',
 			} as ChartDataset<'line'>;
 		});
-	}
-
-	/**
-	 * One bubble per (dimension, answered value) ; its radius grows with how many players picked it.
-	 * The colour is fixed per dimension so the same question is the same colour in every fiche.
-	 */
-	private feelingsData(dims: FeelingDimension[]): ChartConfiguration<'bubble'>['data'] {
-		return {
-			datasets: dims.map((dim) => ({
-				label: `${this.i18n.instant(dim.negative)} ↔ ${this.i18n.instant(dim.positive)}`,
-				data: dim.points.map((pt) => ({ x: pt.x, y: pt.y, r: Math.log(pt.count * 2) * 6, count: pt.count })),
-				backgroundColor: FEELING_COLORS[dim.index % FEELING_COLORS.length],
-			})),
-		} as ChartConfiguration<'bubble'>['data'];
-	}
-
-	/**
-	 * Hidden linear axes carry the values ; the visible category axes only label them —
-	 * positive pole on top, negative pole at the bottom, intensity on the left.
-	 * Their ranges are half a slot wider than the data so bubbles land on label centres.
-	 */
-	private feelingsOptions(dims: FeelingDimension[]): ChartConfiguration<'bubble'>['options'] {
-		return {
-			responsive: true,
-			maintainAspectRatio: false,
-			animation: false,
-			plugins: {
-				legend: { display: false },
-				tooltip: {
-					callbacks: {
-						title: (items) => String(items[0]?.dataset?.label ?? ''),
-						label: (item) => {
-							const point = item.raw as FeelingPoint;
-							const answers = this.i18n.instant('RESULTS.COMPARE.ANSWERS', { count: point.count });
-							return `${answers} · ${point.y > 0 ? '+' : ''}${point.y}`;
-						},
-					},
-				},
-			},
-			scales: {
-				x: { display: false, min: -0.5, max: dims.length - 0.5 },
-				y: { display: false, type: 'linear', min: -3.5, max: 3.5 },
-				xPositive: {
-					position: 'top',
-					type: 'category',
-					labels: dims.map((d) => this.i18n.instant(d.positive)),
-					grid: { display: false },
-				},
-				xNegative: {
-					position: 'bottom',
-					type: 'category',
-					labels: dims.map((d) => this.i18n.instant(d.negative)),
-					grid: { display: false },
-				},
-				yIntensity: {
-					position: 'left',
-					type: 'category',
-					labels: FEELINGS_INTENSITIES.map((key) => this.i18n.instant(key)),
-				},
-			},
-		};
 	}
 
 	/** Chart options for one block ; a log left axis keeps a libre-money mass readable as it grows. */

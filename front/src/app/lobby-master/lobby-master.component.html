@@ -136,7 +136,7 @@
 				<div class="rounds">
 					<article
 						*ngFor="let rule of session.gamesRules"
-						class="frame frame-glass tone-stripe round"
+						class="frame frame-glass round"
 						[ngClass]="ROUND_STATUS[rule.gameStatus || NONE].tone">
 						<coin
 							[coinImage]="'./assets/images/' + rule.typeMoney + '.png'"

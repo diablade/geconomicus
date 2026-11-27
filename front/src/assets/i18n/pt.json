@@ -333,6 +333,7 @@
 		"UNRECOVERABLE": "Ocorreu um erro, o aplicativo precisa ser recarregado"
 	},
 	"TAB_TITLE": {
+		"SURVEYS": "Sentimentos",
 		"HISTORY": "Histórico",
 		"LOBBY_MASTER": "Sala de espera",
 		"JOIN": "Entrar",

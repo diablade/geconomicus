@@ -4,30 +4,15 @@ import { MatDialog } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as _ from 'lodash';
-import { SURVEY_NO_ANSWER, SURVEY_PROFILE, SurveyProfileField } from '@geco/shared';
+import { SURVEY_NO_ANSWER } from '@geco/shared';
 import { I18nService } from '../services/i18n.service';
 import { LocalStorageService } from '../services/local-storage/local-storage.service';
 import { FEELING_DIMS } from '../services/session-results.service';
 import { Feedback, Feelings } from '../models/feedback';
 import { InformationDialogComponent } from '../dialogs/information-dialog/information-dialog.component';
+import { PROFILE_FIELDS, PROFILE_QUESTIONS, profileOptionKey } from './survey-profile';
 
 const PROFILE_STORAGE_KEY = 'surveyProfile';
-const PROFILE_FIELDS = Object.keys(SURVEY_PROFILE) as SurveyProfileField[];
-
-interface ProfileQuestion {
-	field: SurveyProfileField;
-	i18n: string;
-	options: readonly string[];
-}
-
-const PROFILE_QUESTIONS: ProfileQuestion[] = [
-	{ field: 'ageRange', i18n: 'SURVEY.AGE_RANGE', options: SURVEY_PROFILE.ageRange },
-	{ field: 'gender', i18n: 'SURVEY.GENDER', options: SURVEY_PROFILE.gender },
-	{ field: 'occupation', i18n: 'SURVEY.OCCUPATION', options: SURVEY_PROFILE.occupation },
-	{ field: 'playedBefore', i18n: 'SURVEY.PLAYED_BEFORE', options: SURVEY_PROFILE.playedBefore },
-	{ field: 'economicsLevel', i18n: 'SURVEY.ECONOMICS_LEVEL', options: SURVEY_PROFILE.economicsLevel },
-];
-
 const SCALE = [-3, -2, -1, 1, 2, 3].map((value) => ({
 	value,
 	strength: Math.abs(value),
@@ -46,6 +31,7 @@ export class SurveyComponent implements OnInit {
 	readonly SCALE = SCALE;
 	readonly NO_ANSWER = SURVEY_NO_ANSWER;
 	readonly EXAMPLE_VALUE = 2;
+	readonly optionKey = profileOptionKey;
 	sessionId = '';
 	avatarIdx = '';
 	gameStateId = '';
@@ -103,11 +89,6 @@ export class SurveyComponent implements OnInit {
 	/** Whether every profile question has an answer, "prefer not to say" included. */
 	isProfileComplete(): boolean {
 		return PROFILE_FIELDS.every((field) => this.feedback[field] !== '');
-	}
-
-	/** Translation key of one answer to a profile question. */
-	optionKey(question: ProfileQuestion, option: string): string {
-		return option === SURVEY_NO_ANSWER ? 'SURVEY.NO_ANSWER' : `${question.i18n}.${option.toUpperCase()}`;
 	}
 
 	/** The scale step picked for one feeling, if any. */

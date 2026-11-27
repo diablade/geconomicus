@@ -1,0 +1,35 @@
+{
+	"RESEARCH": {
+		"TITLE": "Empfindungen der Spieler",
+		"INTRO": "Vergleiche die Empfindungen zweier Antwortgruppen. Jede Blase zeigt den Anteil der Antworten für diesen Grad: Ihre Größe folgt diesem Prozentsatz, egal wie viele Spiele zusammengefasst sind. Leer gelassene Fragen werden nicht gezählt.",
+		"LOADING": "Antworten werden geladen…",
+		"TOTAL": "{{count}} Antworten insgesamt",
+		"ANSWERS": "n = {{count}}",
+		"SESSIONS": "Sitzungen",
+		"ALL_SESSIONS": "Alle Sitzungen",
+		"FROM": "Von",
+		"TO": "Bis",
+		"GAME": "Spiel",
+		"ALL_GAMES": "Alle",
+		"MONEY": "Geld",
+		"ALL_MONEYS": "Alle",
+		"ALL": "Alle",
+		"NOT_GIVEN": "Keine Angabe",
+		"STEP": "{{percent}} % · n = {{count}}",
+		"STAT": "Mittelwert {{mean}} · n = {{count}}",
+		"NO_ANSWER": "Keine Antworten für diese Filter",
+		"CASE": "Fall {{letter}}",
+		"MODE": "Darstellung",
+		"MODE_CLOUD": "Punktwolke",
+		"MODE_PERCENT": "Prozente",
+		"ADD_CASE": "Fall hinzufügen",
+		"REMOVE_CASE": "Diesen Fall entfernen",
+		"FILTER": {
+			"AGE_RANGE": "Alter",
+			"GENDER": "Geschlecht",
+			"OCCUPATION": "Beruf",
+			"PLAYED_BEFORE": "Schon gespielt",
+			"ECONOMICS_LEVEL": "Wirtschaftswissen"
+		}
+	}
+}

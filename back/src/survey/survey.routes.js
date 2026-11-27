@@ -8,6 +8,7 @@ const router = express.Router();
 router.post('/feedback', validate(sanitize.addFeedback), surveyController.addFeedback);
 router.post('/redo', validate(sanitize.allowAvatarEditSurvey), surveyController.allowAvatarEditSurvey);
 router.get('/player/:sessionId/:gameStateId/:avatarIdx', validate(sanitize.getBySessionGameStateAvatarIdx, true), surveyController.getBySessionGameStateAvatarIdx);
+router.get('/research', surveyController.getResearchRows);
 router.get('/session/:sessionId', validate(sanitize.getBySessionId, true), surveyController.getBySessionId);
 router.get('/game/:gameStateId', validate(sanitize.getByGameStateId, true), surveyController.getByGameStateId);
 router.delete('/session/:sessionId', validate(sanitize.removeAllBySessionId, true), surveyController.removeAllBySessionId);

@@ -4,6 +4,7 @@ import { catchError, map, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ERROR_RELOAD, ErrorService } from '../error.service';
 import { Feedback } from '../../models/feedback';
+import { ResearchRow } from '../../surveys/research';
 
 /**
  * A stored survey answer (back/src/survey/survey.schema.js) =
@@ -59,6 +60,13 @@ export class SurveyService {
 				map((res) => (Array.isArray(res) ? (res as unknown as SurveyAnswer[]) : (res.data ?? []))),
 				catchError((err) => this.errorService.handleError(err, ERROR_RELOAD, 'ERROR.GET_SURVEY'))
 			);
+	}
+
+	/** Every stored answer with its session, game number and money type, for the research page. */
+	getResearchRows(): Observable<ResearchRow[]> {
+		return this.http
+			.get<ResearchRow[]>(environment.API_HOST + environment.SURVEY.RESEARCH)
+			.pipe(catchError((err) => this.errorService.handleError(err, ERROR_RELOAD, 'ERROR.GET_SURVEY')));
 	}
 
 	getByGameStateId(gameStateId: string): Observable<SurveyAnswer[]> {

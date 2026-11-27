@@ -1,0 +1,35 @@
+{
+	"RESEARCH": {
+		"TITLE": "Players' feelings",
+		"INTRO": "Compare the feelings of two groups of answers. Each bubble shows the share of answers at that degree: its size follows that percentage, however many games are pooled. Questions left blank are not counted.",
+		"LOADING": "Loading answers…",
+		"TOTAL": "{{count}} answers in total",
+		"ANSWERS": "n = {{count}}",
+		"SESSIONS": "Sessions",
+		"ALL_SESSIONS": "All sessions",
+		"FROM": "From",
+		"TO": "To",
+		"GAME": "Game",
+		"ALL_GAMES": "All",
+		"MONEY": "Money",
+		"ALL_MONEYS": "All",
+		"ALL": "All",
+		"NOT_GIVEN": "Not given",
+		"STEP": "{{percent}}% · n = {{count}}",
+		"STAT": "Mean {{mean}} · n = {{count}}",
+		"NO_ANSWER": "No answers match these filters",
+		"CASE": "Case {{letter}}",
+		"MODE": "Display",
+		"MODE_CLOUD": "Bubble cloud",
+		"MODE_PERCENT": "Percentages",
+		"ADD_CASE": "Add a case",
+		"REMOVE_CASE": "Remove this case",
+		"FILTER": {
+			"AGE_RANGE": "Age",
+			"GENDER": "Sex",
+			"OCCUPATION": "Occupation",
+			"PLAYED_BEFORE": "Played before",
+			"ECONOMICS_LEVEL": "Economics knowledge"
+		}
+	}
+}

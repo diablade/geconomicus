@@ -333,6 +333,7 @@
         "UNRECOVERABLE": "エラーが発生しました。アプリケーションを再読み込みする必要があります"
     },
     "TAB_TITLE": {
+        "SURVEYS": "感想",
         "HISTORY": "履歴",
         "LOBBY_MASTER": "待合室",
         "JOIN": "参加",

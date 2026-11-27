@@ -51,6 +51,15 @@ SurveyController.allowAvatarEditSurvey = async (req, res, next) => {
 		});
 	}
 };
+/** Sends every answer with its session, game number and money type, for the research page. */
+SurveyController.getResearchRows = async (req, res, next) => {
+	try {
+		return res.status(200).json(await SurveyService.getResearchRows());
+	} catch (error) {
+		log.error(error);
+		return res.status(500).json({ message: 'ERROR.GENERIC' });
+	}
+};
 SurveyController.getBySessionId = async (req, res, next) => {
 	try {
 		let surveyFound = await SurveyService.getBySessionId(req.params.sessionId);

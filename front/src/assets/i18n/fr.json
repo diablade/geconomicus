@@ -333,6 +333,7 @@
 		"UNRECOVERABLE": "Une erreur est survenue, l'application doit être rechargée"
 	},
 	"TAB_TITLE": {
+		"SURVEYS": "Ressentis",
 		"HISTORY": "Historique",
 		"LOBBY_MASTER": "Salle d'attente",
 		"JOIN": "Rejoindre",

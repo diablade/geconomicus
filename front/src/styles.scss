@@ -330,10 +330,6 @@ html {
 	--tone-rgb: 248, 113, 113;
 }
 
-.tone-stripe {
-	border-top: 3px solid rgba(var(--tone-rgb, 255, 255, 255), 0.9) !important;
-}
-
 .status-dot {
 	flex-shrink: 0;
 	width: 8px;
@@ -353,8 +349,8 @@ html {
 	font-size: 0.75rem;
 	font-weight: 600;
 	color: var(--ink, rgb(var(--tone-rgb, 255, 255, 255)));
-	background: rgba(var(--tone-rgb, 255, 255, 255), 0.14);
-	border: 1px solid rgba(var(--tone-rgb, 255, 255, 255), 0.35);
+	background: rgba(0,0,0, 0.2);
+	border: 1px solid rgba(var(--tone-rgb, 255, 255, 255), 1);
 
 	&::before {
 		content: '';
@@ -759,6 +755,10 @@ mat-chip {
 	@extend .dots;
 	background: linear-gradient(20.5deg, #ffd89b 0%, #fc9088 50%, #090152 100%);
 }
+.bgGradien8 {
+	@extend .dots;
+	background: linear-gradient(20.5deg, #ffd89b 1%, #fc9088 10%, #9d5873 30%, #090152 100%);
+}
 
 .bgGradien7 {
 	@extend .dots;
@@ -767,6 +767,8 @@ mat-chip {
 	radial-gradient(ellipse at 30% 110%, rgba(100, 255, 150, 0.6) 0%, transparent 40%),
 	radial-gradient(ellipse at 100% 10%, rgba(255, 227, 100, 0.6) 0%, transparent 30%), #0a0a1a;
 }
+
+
 
 .bgFixedLayer {
 	position: fixed;

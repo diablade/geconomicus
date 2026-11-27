@@ -147,6 +147,11 @@ export class I18nService {
 		return this.translate.onLangChange;
 	}
 
+	/** Emits whenever translations are added, such as when a feature namespace finishes loading. */
+	onTranslationChange() {
+		return this.translate.onTranslationChange;
+	}
+
 	/**
 	 * Set current language
 	 * @param lang Language code

@@ -1,0 +1,368 @@
+$ink: #14142b;
+$muted: #5f5f73;
+$line: rgba(20, 20, 43, 0.12);
+$field: #d6d6e0;
+
+:host {
+	--pole: 107, 107, 128;
+	display: block;
+	height: 100%;
+}
+
+.research-page {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	padding: 0 20px 16px;
+	box-sizing: border-box;
+	color: $ink;
+}
+
+.rp-header {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 12px 4px 6px;
+	flex: none;
+}
+
+.rp-back {
+	flex: none;
+	color: $ink;
+	background: rgba(255, 255, 255, 0.86);
+	border: 2px solid $ink;
+	box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.85);
+}
+
+.rp-logo {
+	width: 150px;
+	filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.5));
+}
+
+.rp-titles {
+	flex: 1;
+	min-width: 0;
+}
+
+.rp-title {
+	margin: 0;
+	font-size: 34px;
+	line-height: 1.05;
+}
+
+.rp-sub {
+	margin: 4px 0 0;
+	max-width: 80ch;
+	font-size: 13px;
+	line-height: 1.4;
+	color: white;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.rp-guny {
+	width: 64px;
+	filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.4));
+}
+
+.rp-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	padding: 0 4px 10px;
+	flex: none;
+}
+
+.rp-modes {
+	display: flex;
+	gap: 8px;
+}
+
+.rp-chip {
+	padding: 6px 12px;
+	border: 2px solid $ink;
+	border-radius: 11px;
+	background: rgba(255, 255, 255, 0.55);
+	color: $ink;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+
+	&.active {
+		background: $ink;
+		color: white;
+		box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.85);
+	}
+
+	&.static {
+		cursor: default;
+		background: rgba(255, 255, 255, 0.86);
+		box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.85);
+	}
+
+	&:focus-visible {
+		outline: 2px solid white;
+		outline-offset: 2px;
+	}
+}
+
+.rp-add {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 6px 14px 6px 10px;
+	border: 2px dashed rgba(20, 20, 43, 0.55);
+	border-radius: 11px;
+	background: rgba(255, 255, 255, 0.55);
+	color: $ink;
+	font-family: inherit;
+	font-size: 14px;
+	cursor: pointer;
+
+	mat-icon {
+		font-size: 20px;
+		width: 20px;
+		height: 20px;
+	}
+}
+
+.rp-scroller {
+	flex: 1 1 auto;
+	display: flex;
+	min-height: 0;
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding: 0 6px 6px 0;
+}
+
+.rp-rail {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(min(400px, 88vw), 1fr);
+	gap: 14px;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.rp-card {
+	min-width: 0;
+	min-height: 0;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	padding: 0;
+	overflow: hidden;
+	background-color: rgba(255, 255, 255, 0.55);
+	color: $ink;
+}
+
+.rp-card-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex: none;
+	padding: 8px 8px 6px 13px;
+
+	h2 {
+		margin: 0;
+		font-size: 18px;
+		font-weight: 800;
+	}
+}
+
+.rp-mark {
+	width: 6px;
+	height: 28px;
+	border-radius: 3px;
+	flex: none;
+}
+
+.rp-n {
+	font-size: 13px;
+	font-weight: 600;
+	color: $muted;
+	font-variant-numeric: tabular-nums;
+}
+
+.rp-remove {
+	margin-left: auto;
+}
+
+.rp-card-body {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	overflow-x: hidden;
+	overscroll-behavior: contain;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 0 13px 13px;
+}
+
+.rp-panel {
+	margin: 0;
+	padding: 10px;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.88);
+}
+
+.rp-canvas {
+	position: relative;
+	flex: none;
+	height: 510px;
+	padding: 6px;
+}
+
+.filters {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+
+	mat-form-field {
+		width: 100%;
+	}
+
+	.wide {
+		grid-column: 1 / -1;
+	}
+}
+
+.pills {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.375rem;
+}
+
+.pills-label {
+	min-width: 5rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: $muted;
+}
+
+.pill {
+	min-height: 32px;
+	padding: 0.25rem 0.75rem;
+	border-radius: 9999px;
+	border: 1px solid $field;
+	background: white;
+	color: $ink;
+	font-size: 0.875rem;
+	cursor: pointer;
+	transition: background-color 150ms ease-out, color 150ms ease-out;
+
+	&.active {
+		background: $ink;
+		border-color: $ink;
+		color: white;
+		font-weight: 600;
+	}
+
+	&:focus-visible {
+		outline: 2px solid $ink;
+		outline-offset: 2px;
+	}
+}
+
+.results {
+	display: flex;
+	flex-direction: column;
+	padding: 0.25rem 0.75rem;
+}
+
+.feeling {
+	padding: 0.625rem 0;
+}
+
+.feeling + .feeling {
+	border-top: 1px solid $line;
+}
+
+.poles {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.75rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+
+	span:last-child {
+		text-align: right;
+	}
+}
+
+.scale {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr)) 2px repeat(3, minmax(0, 1fr));
+	align-items: center;
+	justify-items: center;
+	column-gap: 0.25rem;
+}
+
+.mid {
+	align-self: stretch;
+	width: 2px;
+	border-radius: 2px;
+	background: $field;
+}
+
+.cell {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+}
+
+.slot {
+	display: grid;
+	place-items: center;
+}
+
+.bubble {
+	border-radius: 9999px;
+	background: rgb(var(--pole));
+}
+
+.pct {
+	min-height: 1rem;
+	font-size: 0.6875rem;
+	color: $muted;
+	font-variant-numeric: tabular-nums;
+}
+
+.stat {
+	text-align: center;
+	font-size: 0.75rem;
+	color: $muted;
+}
+
+.empty {
+	padding: 1.5rem 0.75rem;
+	text-align: center;
+	color: $muted;
+}
+
+@media (max-width: 720px) {
+	.research-page {
+		padding: 0 10px 10px;
+	}
+
+	.rp-logo,
+	.rp-guny,
+	.rp-sub {
+		display: none;
+	}
+
+	.rp-title {
+		font-size: 26px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pill {
+		transition: none;
+	}
+}

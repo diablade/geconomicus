@@ -83,6 +83,7 @@ export const environment = {
         GET_BY_GAME_STATE_ID: 'survey/game/',
 		ADD_FEEDBACK: 'survey/feedback',
 		ALLOW_REDO_SURVEY: 'survey/redo',
+		RESEARCH: 'survey/research',
 		GET_AVATAR_GAME_FEEDBACK: 'survey/player',
 		GET_BY_SESSION_GAME_STATE_AVATAR_ID: 'survey/game/',
 		REMOVE_ALL_BY_SESSION_ID: 'survey/session/',

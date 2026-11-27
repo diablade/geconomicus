@@ -1,0 +1,35 @@
+{
+	"RESEARCH": {
+		"TITLE": "Impresoj de la ludantoj",
+		"INTRO": "Komparu la impresojn de du grupoj de respondoj. Ĉiu veziko montras la proporcion de respondoj por tiu grado: ĝia grandeco sekvas tiun procenton, kiom ajn da partioj estas kunigitaj. Demandoj lasitaj malplenaj ne estas kalkulataj.",
+		"LOADING": "Ŝargado de la respondoj…",
+		"TOTAL": "{{count}} respondoj entute",
+		"ANSWERS": "n = {{count}}",
+		"SESSIONS": "Seancoj",
+		"ALL_SESSIONS": "Ĉiuj seancoj",
+		"FROM": "De",
+		"TO": "Ĝis",
+		"GAME": "Partio",
+		"ALL_GAMES": "Ĉiuj",
+		"MONEY": "Mono",
+		"ALL_MONEYS": "Ĉiuj",
+		"ALL": "Ĉiuj",
+		"NOT_GIVEN": "Ne indikita",
+		"STEP": "{{percent}} % · n = {{count}}",
+		"STAT": "Meznombro {{mean}} · n = {{count}}",
+		"NO_ANSWER": "Neniu respondo kun ĉi tiuj filtriloj",
+		"CASE": "Kazo {{letter}}",
+		"MODE": "Prezento",
+		"MODE_CLOUD": "Punktonubo",
+		"MODE_PERCENT": "Procentoj",
+		"ADD_CASE": "Aldoni kazon",
+		"REMOVE_CASE": "Forigi ĉi tiun kazon",
+		"FILTER": {
+			"AGE_RANGE": "Aĝo",
+			"GENDER": "Sekso",
+			"OCCUPATION": "Profesio",
+			"PLAYED_BEFORE": "Jam ludis",
+			"ECONOMICS_LEVEL": "Ekonomiaj scioj"
+		}
+	}
+}

@@ -1,0 +1,35 @@
+{
+	"RESEARCH": {
+		"TITLE": "Osećanja igrača",
+		"INTRO": "Uporedite osećanja dve grupe odgovora. Svaki mehurić prikazuje udeo odgovora za taj stepen: njegova veličina prati taj procenat, bez obzira na to koliko je igara spojeno. Pitanja ostavljena prazna se ne računaju.",
+		"LOADING": "Učitavanje odgovora…",
+		"TOTAL": "Ukupno {{count}} odgovora",
+		"ANSWERS": "n = {{count}}",
+		"SESSIONS": "Sesije",
+		"ALL_SESSIONS": "Sve sesije",
+		"FROM": "Od",
+		"TO": "Do",
+		"GAME": "Igra",
+		"ALL_GAMES": "Sve",
+		"MONEY": "Novac",
+		"ALL_MONEYS": "Sve",
+		"ALL": "Svi",
+		"NOT_GIVEN": "Nije navedeno",
+		"STEP": "{{percent}}% · n = {{count}}",
+		"STAT": "Prosek {{mean}} · n = {{count}}",
+		"NO_ANSWER": "Nema odgovora za ove filtere",
+		"CASE": "Slučaj {{letter}}",
+		"MODE": "Prikaz",
+		"MODE_CLOUD": "Oblak tačaka",
+		"MODE_PERCENT": "Procenti",
+		"ADD_CASE": "Dodaj slučaj",
+		"REMOVE_CASE": "Ukloni ovaj slučaj",
+		"FILTER": {
+			"AGE_RANGE": "Godine",
+			"GENDER": "Pol",
+			"OCCUPATION": "Zanimanje",
+			"PLAYED_BEFORE": "Već igrao",
+			"ECONOMICS_LEVEL": "Znanje ekonomije"
+		}
+	}
+}

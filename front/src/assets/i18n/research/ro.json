@@ -1,0 +1,35 @@
+{
+	"RESEARCH": {
+		"TITLE": "Sentimentele jucătorilor",
+		"INTRO": "Compară sentimentele a două grupuri de răspunsuri. Fiecare bulă arată ponderea răspunsurilor pentru acel grad: mărimea ei urmează acest procent, indiferent câte jocuri sunt grupate. Întrebările lăsate necompletate nu sunt numărate.",
+		"LOADING": "Se încarcă răspunsurile…",
+		"TOTAL": "{{count}} răspunsuri în total",
+		"ANSWERS": "n = {{count}}",
+		"SESSIONS": "Sesiuni",
+		"ALL_SESSIONS": "Toate sesiunile",
+		"FROM": "De la",
+		"TO": "Până la",
+		"GAME": "Joc",
+		"ALL_GAMES": "Toate",
+		"MONEY": "Monedă",
+		"ALL_MONEYS": "Toate",
+		"ALL": "Toți",
+		"NOT_GIVEN": "Necompletat",
+		"STEP": "{{percent}}% · n = {{count}}",
+		"STAT": "Media {{mean}} · n = {{count}}",
+		"NO_ANSWER": "Niciun răspuns pentru aceste filtre",
+		"CASE": "Cazul {{letter}}",
+		"MODE": "Prezentare",
+		"MODE_CLOUD": "Nor de puncte",
+		"MODE_PERCENT": "Procente",
+		"ADD_CASE": "Adaugă un caz",
+		"REMOVE_CASE": "Elimină acest caz",
+		"FILTER": {
+			"AGE_RANGE": "Vârstă",
+			"GENDER": "Sex",
+			"OCCUPATION": "Ocupație",
+			"PLAYED_BEFORE": "A mai jucat",
+			"ECONOMICS_LEVEL": "Cunoștințe econ."
+		}
+	}
+}

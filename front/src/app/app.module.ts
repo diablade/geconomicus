@@ -95,6 +95,7 @@ import { GameControlsComponent } from './components/game-controls/game-controls.
 import { TableBoardComponent } from './table-board/table-board.component';
 import { EventsV2Component } from './events-v2/events-v2.component';
 import { SessionResultsCompareComponent } from './session-results-compare/session-results-compare.component';
+import { SurveysComponent } from './surveys/surveys.component';
 import { ToolsComponent } from './tools/tools.component';
 import { ToolsExplainComponent } from './tools/tools-explain.component';
 import { CardsComponent } from './cards/cards.component';
@@ -175,6 +176,7 @@ LOAD_WASM().subscribe();
 		TableBoardComponent,
         EventsV2Component,
         SessionResultsCompareComponent,
+        SurveysComponent,
         ToolsComponent,
         ToolsExplainComponent,
 		CardsComponent,

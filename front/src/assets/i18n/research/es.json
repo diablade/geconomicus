@@ -1,0 +1,35 @@
+{
+	"RESEARCH": {
+		"TITLE": "Sentimientos de los jugadores",
+		"INTRO": "Compara los sentimientos de dos grupos de respuestas. Cada burbuja muestra la proporción de respuestas en ese grado: su tamaño sigue ese porcentaje, sea cual sea el número de partidas agrupadas. Las preguntas dejadas en blanco no se cuentan.",
+		"LOADING": "Cargando respuestas…",
+		"TOTAL": "{{count}} respuestas en total",
+		"ANSWERS": "n = {{count}}",
+		"SESSIONS": "Sesiones",
+		"ALL_SESSIONS": "Todas las sesiones",
+		"FROM": "Desde",
+		"TO": "Hasta",
+		"GAME": "Partida",
+		"ALL_GAMES": "Todas",
+		"MONEY": "Moneda",
+		"ALL_MONEYS": "Todas",
+		"ALL": "Todos",
+		"NOT_GIVEN": "Sin indicar",
+		"STEP": "{{percent}} % · n = {{count}}",
+		"STAT": "Media {{mean}} · n = {{count}}",
+		"NO_ANSWER": "Ninguna respuesta con estos filtros",
+		"CASE": "Caso {{letter}}",
+		"MODE": "Presentación",
+		"MODE_CLOUD": "Nube de puntos",
+		"MODE_PERCENT": "Porcentajes",
+		"ADD_CASE": "Añadir un caso",
+		"REMOVE_CASE": "Quitar este caso",
+		"FILTER": {
+			"AGE_RANGE": "Edad",
+			"GENDER": "Sexo",
+			"OCCUPATION": "Ocupación",
+			"PLAYED_BEFORE": "Ya jugó",
+			"ECONOMICS_LEVEL": "Conocimientos econ."
+		}
+	}
+}

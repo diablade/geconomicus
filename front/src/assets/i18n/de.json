@@ -333,6 +333,7 @@
         "UNRECOVERABLE": "Ein Fehler ist aufgetreten, die Anwendung muss neu geladen werden"
     },
     "TAB_TITLE": {
+        "SURVEYS": "Empfindungen",
         "HISTORY": "Verlauf",
         "LOBBY_MASTER": "Wartezimmer",
         "JOIN": "Beitreten",

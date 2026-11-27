@@ -1,0 +1,35 @@
+{
+	"RESEARCH": {
+		"TITLE": "プレイヤーの感想",
+		"INTRO": "2つの回答グループの感想を比較します。各バブルはその度合いを選んだ回答の割合を示し、まとめたゲームの数に関係なく、大きさはその割合に従います。空欄の質問は数えません。",
+		"LOADING": "回答を読み込み中…",
+		"TOTAL": "合計 {{count}} 件の回答",
+		"ANSWERS": "n = {{count}}",
+		"SESSIONS": "セッション",
+		"ALL_SESSIONS": "すべてのセッション",
+		"FROM": "開始日",
+		"TO": "終了日",
+		"GAME": "ゲーム",
+		"ALL_GAMES": "すべて",
+		"MONEY": "通貨",
+		"ALL_MONEYS": "すべて",
+		"ALL": "すべて",
+		"NOT_GIVEN": "未回答",
+		"STEP": "{{percent}}% · n = {{count}}",
+		"STAT": "平均 {{mean}} · n = {{count}}",
+		"NO_ANSWER": "この条件に一致する回答はありません",
+		"CASE": "ケース{{letter}}",
+		"MODE": "表示",
+		"MODE_CLOUD": "バブルチャート",
+		"MODE_PERCENT": "割合",
+		"ADD_CASE": "ケースを追加",
+		"REMOVE_CASE": "このケースを削除",
+		"FILTER": {
+			"AGE_RANGE": "年齢",
+			"GENDER": "性別",
+			"OCCUPATION": "職業",
+			"PLAYED_BEFORE": "プレイ経験",
+			"ECONOMICS_LEVEL": "経済の知識"
+		}
+	}
+}

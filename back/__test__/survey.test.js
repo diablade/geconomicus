@@ -1,5 +1,5 @@
 import { jest, describe, test, expect, beforeAll, afterAll, beforeEach } from '@jest/globals';
-import { IO, ROOMS } from '@geco/shared';
+import { GAME_TYPE, IO, ROOMS } from '@geco/shared';
 import mongoose from 'mongoose';
 import request from 'supertest';
 import db from '#configTest/database';
@@ -21,6 +21,7 @@ jest.unstable_mockModule('#config/socket', () => ({
 
 /* ================= IMPORTS AFTER MOCK ================= */
 const { default: app } = await import('../src/app.js');
+const { default: SessionModel } = await import('../src/session/session.model.js');
 
 /* ================= SETUP ================= */
 let sessionId = new mongoose.Types.ObjectId().toString();
@@ -230,6 +231,34 @@ describe('SURVEY controller tests', () => {
 				playedBefore: 'na',
 			});
 			expect(res.status).toBe(400);
+		});
+	});
+	describe('SURVEY RESEARCH ROWS', () => {
+		test('should return each answer with its session, game number and money, without the avatar', async () => {
+			await SessionModel.create({
+				_id: sessionId,
+				name: 'Atelier test',
+				shortId: 'abcd',
+				gamesRules: [
+					{ idx: 0, gameStateId: gameStateId1, typeMoney: GAME_TYPE.DEBT },
+					{ idx: 1, gameStateId: gameStateId2, typeMoney: GAME_TYPE.JUNE },
+				],
+			});
+			await agent.post('/survey/feedback').send({
+				sessionId: new mongoose.Types.ObjectId().toString(),
+				gameStateId: new mongoose.Types.ObjectId().toString(),
+				avatarIdx: avatarId1,
+			});
+
+			const res = await agent.get('/survey/research').send();
+			expect(res.status).toBe(200);
+			expect(res.body.length).toBe(4);
+			expect(res.body.every((row) => row.avatarIdx === undefined && row.sessionName === 'Atelier test')).toBe(true);
+			expect(res.body.filter((row) => row.gameNumber === 1 && row.typeMoney === GAME_TYPE.DEBT).length).toBe(2);
+			expect(res.body.filter((row) => row.gameNumber === 2 && row.typeMoney === GAME_TYPE.JUNE).length).toBe(2);
+			expect(res.body.find((row) => row.gender === 'woman')).toEqual(
+				expect.objectContaining({ gameStateId: gameStateId1, gameNumber: 1, ageRange: '25_34' })
+			);
 		});
 	});
 	describe('SURVEY REMOVE ALL BY GAMESTATE ID', () => {
