@@ -4,11 +4,6 @@
 		"TITLE": "¿Cuáles han sido tus sentimientos durante esta partida?",
 		"SUBTITLE": "Sé lo más honesto posible, o no respondas 🙏",
 		"SUBTITLE2": "Durante la partida, en tus intercambios e interacciones con los demás jugadores para alcanzar tus objetivos, ¿qué sensaciones te atravesaron?",
-		"SUBTITLE3": "¿Sentiste emociones... ",
-		"SUBTITLE_OPTION1": "Muy negativas",
-		"SUBTITLE_OPTION2": "Más bien negativas",
-		"SUBTITLE_OPTION3": "Más bien positivas",
-		"SUBTITLE_OPTION4": "Muy positivas",
 		"DEPRESSED": "Deprimido(a)",
 		"HAPPY": "Contento(a)",
 		"INDIVIDUAL": "Individualista",
@@ -34,6 +29,60 @@
 		"ENOUGH": "Bastante",
 		"LITTLE": "Un poco",
 		"NUTRAL": "Neutro",
-		"VERYNOT": "(Negativo(a) 😒))  Muy"
+		"VERYNOT": "(Negativo(a) 😒))  Muy",
+		"INTRO": "Dos pasos rápidos: quién eres y lo que sentiste durante la partida. Tus respuestas se usan para un trabajo de investigación.",
+		"DURATION": "2 minutos",
+		"ANONYMOUS": "Anónimo",
+		"PROFILE_TITLE": "Sobre ti",
+		"EDIT_PROFILE": "Modificar",
+		"NO_ANSWER": "Prefiero no responder",
+		"AGE_RANGE": {
+			"LABEL": "Tu edad",
+			"UNDER_18": "Menos de 18",
+			"18_24": "18 – 24",
+			"25_34": "25 – 34",
+			"35_49": "35 – 49",
+			"50_64": "50 – 64",
+			"65_PLUS": "65 o más"
+		},
+		"GENDER": {
+			"LABEL": "Sexo",
+			"WOMAN": "Mujer",
+			"MAN": "Hombre",
+			"OTHER": "Otro"
+		},
+		"OCCUPATION": {
+			"LABEL": "Tu situación profesional",
+			"FARMER": "Agricultor(a)",
+			"CRAFTSMAN": "Artesano(a), comerciante, empresario(a)",
+			"EXECUTIVE": "Directivo(a), ingeniero(a), profesión liberal, profesor(a)",
+			"INTERMEDIATE": "Profesión intermedia (técnico(a), enfermero(a), maestro(a)…)",
+			"EMPLOYEE": "Empleado(a)",
+			"WORKER": "Obrero(a)",
+			"RETIRED": "Jubilado(a)",
+			"STUDENT": "Estudiante",
+			"UNEMPLOYED": "Sin empleo, otro"
+		},
+		"PLAYED_BEFORE": {
+			"LABEL": "¿Habías jugado a Ğeconomicus antes de este taller?",
+			"NO": "No, es mi primera vez",
+			"YES": "Sí"
+		},
+		"ECONOMICS_LEVEL": {
+			"LABEL": "Tus conocimientos de economía o sobre el dinero",
+			"NONE": "Ninguno",
+			"SOME": "Un poco",
+			"EXPERT": "Es mi trabajo o mis estudios"
+		},
+		"FEELINGS_TITLE": "Lo que sentiste durante la partida",
+		"HOW_TITLE": "¿Cómo responder?",
+		"HOW_TEXT": "Cada línea enfrenta dos sentimientos opuestos. Elige un círculo del lado que más se parezca a ti: cuanto más cerca de una palabra, más fuerte lo sentiste.",
+		"EXAMPLE_NEGATIVE": "Cansado(a)",
+		"EXAMPLE_POSITIVE": "En forma",
+		"EXAMPLE_CAPTION": "Ejemplo: te sentiste bastante en forma.",
+		"DEGREE_1": "Un poco",
+		"DEGREE_2": "Bastante",
+		"DEGREE_3": "Muy",
+		"PROGRESS": "{{done}} / {{total}} respondidas"
 	}
 }

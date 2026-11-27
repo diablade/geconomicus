@@ -189,6 +189,49 @@ describe('SURVEY controller tests', () => {
 			expect(res.body.gameStateId).toBe(gameStateId1);
 		});
 	});
+	describe('SURVEY PROFILE', () => {
+		const profile = {
+			ageRange: '25_34',
+			gender: 'woman',
+			occupation: 'employee',
+			playedBefore: 'no',
+			economicsLevel: 'na',
+		};
+
+		test('should save the player profile with the feedback', async () => {
+			const res = await agent.post('/survey/feedback').send({
+				sessionId,
+				gameStateId: gameStateId1,
+				avatarIdx: avatarId1,
+				depressedHappy: -2,
+				...profile,
+			});
+			expect(res.status).toBe(200);
+
+			const saved = await agent.get('/survey/player/' + sessionId + '/' + gameStateId1 + '/' + avatarId1).send();
+			expect(saved.body).toEqual(expect.objectContaining({ depressedHappy: -2, ...profile }));
+		});
+
+		test('should reject a profile value outside the known options', async () => {
+			const res = await agent.post('/survey/feedback').send({
+				sessionId,
+				gameStateId: gameStateId1,
+				avatarIdx: avatarId1,
+				ageRange: '99_120',
+			});
+			expect(res.status).toBe(400);
+		});
+
+		test('should require a yes or no on having played before', async () => {
+			const res = await agent.post('/survey/feedback').send({
+				sessionId,
+				gameStateId: gameStateId1,
+				avatarIdx: avatarId1,
+				playedBefore: 'na',
+			});
+			expect(res.status).toBe(400);
+		});
+	});
 	describe('SURVEY REMOVE ALL BY GAMESTATE ID', () => {
 		test('should remove all surveys by gameStateId successfully', async () => {
 			const res = await agent.delete('/survey/game/' + gameStateId1).send();

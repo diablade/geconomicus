@@ -4,6 +4,7 @@ import { GecoEventV2, PlayersLk, playersLkOf, lkNumberOf } from '../models/geco-
 import { Credit, GameState, PlayerState } from '../models/gameState';
 import { Avatar } from '../models/avatar';
 import { SurveyAnswer } from './api/survey.service';
+import { Feelings } from '../models/feedback';
 
 export interface AvatarRef {
 	avatarIdx: number;
@@ -93,7 +94,7 @@ const avatarColor = (hairColor: string | undefined): string => {
 };
 
 /** The ten survey questions, in the order they are asked (front/src/app/survey). */
-const FEELING_DIMS: { key: keyof SurveyAnswer; negative: string; positive: string }[] = [
+export const FEELING_DIMS: { key: keyof Feelings; negative: string; positive: string }[] = [
 	{ key: 'depressedHappy', negative: 'SURVEY.DEPRESSED', positive: 'SURVEY.HAPPY' },
 	{ key: 'insatisfiedAccomplished', negative: 'SURVEY.INSATISFIED', positive: 'SURVEY.ACCOMPLISHED' },
 	{ key: 'poorRich', negative: 'SURVEY.POOR', positive: 'SURVEY.RICH' },

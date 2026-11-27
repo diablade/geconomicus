@@ -1,4 +1,4 @@
-export class Feedback {
+export class Feelings {
 	depressedHappy = 0;
 	individualCollective = 0;
 	insatisfiedAccomplished = 0;
@@ -9,4 +9,12 @@ export class Feedback {
 	irritableTolerant = 0;
 	dependantAutonomous = 0;
 	poorRich = 0;
+}
+
+export class Feedback extends Feelings {
+	ageRange = '';
+	gender = '';
+	occupation = '';
+	playedBefore = '';
+	economicsLevel = '';
 }

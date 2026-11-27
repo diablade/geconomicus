@@ -245,3 +245,12 @@ export declare const LK_KEYS: {
 export type LkKey = (typeof LK_KEYS)[keyof typeof LK_KEYS];
 export declare const EVENT_LK_CONTRACT: Record<string, readonly LkKey[]>;
 export declare const EVENT_LK_EXEMPT: readonly string[];
+export declare const SURVEY_NO_ANSWER = "na";
+export declare const SURVEY_PROFILE: {
+    readonly ageRange: readonly ["under_18", "18_24", "25_34", "35_49", "50_64", "65_plus", "na"];
+    readonly gender: readonly ["woman", "man", "other", "na"];
+    readonly occupation: readonly ["farmer", "craftsman", "executive", "intermediate", "employee", "worker", "retired", "student", "unemployed", "na"];
+    readonly playedBefore: readonly ["no", "yes"];
+    readonly economicsLevel: readonly ["none", "some", "expert", "na"];
+};
+export type SurveyProfileField = keyof typeof SURVEY_PROFILE;

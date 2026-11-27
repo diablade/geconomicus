@@ -18,6 +18,11 @@ SurveyService.create = async (surveyObject) => {
 		irritableTolerant: surveyObject.irritableTolerant,
 		dependantAutonomous: surveyObject.dependantAutonomous,
 		poorRich: surveyObject.poorRich,
+		ageRange: surveyObject.ageRange,
+		gender: surveyObject.gender,
+		occupation: surveyObject.occupation,
+		playedBefore: surveyObject.playedBefore,
+		economicsLevel: surveyObject.economicsLevel,
 	});
 	return await newSurvey.save();
 };
@@ -46,6 +51,11 @@ SurveyService.update = async (id, updates) => {
 		irritableTolerant: updates.irritableTolerant,
 		dependantAutonomous: updates.dependantAutonomous,
 		poorRich: updates.poorRich,
+		ageRange: updates.ageRange,
+		gender: updates.gender,
+		occupation: updates.occupation,
+		playedBefore: updates.playedBefore,
+		economicsLevel: updates.economicsLevel,
 	};
 	return await SurveyModel.updateOne({ _id: id }, { $set: updatesClean }, { runValidators: true }).exec();
 };

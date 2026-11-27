@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { SURVEY_PROFILE } from '@geco/shared';
 const Schema = mongoose.Schema;
 
 const SurveySchema = new Schema(
@@ -16,6 +17,11 @@ const SurveySchema = new Schema(
 		irritableTolerant: { type: Number, required: true, default: 0 },
 		dependantAutonomous: { type: Number, required: true, default: 0 },
 		poorRich: { type: Number, required: true, default: 0 },
+		ageRange: { type: String, enum: ['', ...SURVEY_PROFILE.ageRange], default: '' },
+		gender: { type: String, enum: ['', ...SURVEY_PROFILE.gender], default: '' },
+		occupation: { type: String, enum: ['', ...SURVEY_PROFILE.occupation], default: '' },
+		playedBefore: { type: String, enum: ['', ...SURVEY_PROFILE.playedBefore], default: '' },
+		economicsLevel: { type: String, enum: ['', ...SURVEY_PROFILE.economicsLevel], default: '' },
 	},
 	{ timestamps: true }
 );

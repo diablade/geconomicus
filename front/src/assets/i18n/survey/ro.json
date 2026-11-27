@@ -4,11 +4,6 @@
 		"TITLE": "Ce sentimente ai avut în timpul acestui joc?",
 		"SUBTITLE": "Fii cât mai sincer posibil 🙏",
 		"SUBTITLE2": "În timpul jocului, în schimburile și interacțiunile cu ceilalți jucători pentru a-ți atinge obiectivele, ce trăiri te-au străbătut?",
-		"SUBTITLE3": "Ai simțit emoții... ",
-		"SUBTITLE_OPTION1": "Foarte negative",
-		"SUBTITLE_OPTION2": "Mai degrabă negative",
-		"SUBTITLE_OPTION3": "Mai degrabă pozitive",
-		"SUBTITLE_OPTION4": "Foarte pozitive",
 		"DEPRESSED": "Depresiv",
 		"HAPPY": "Fericit",
 		"INDIVIDUAL": "Individual",
@@ -34,6 +29,60 @@
 		"ENOUGH": "Asigurare",
 		"LITTLE": "Un pic",
 		"NUTRAL": "Neutru",
-		"VERYNOT": "(Negativ 😒)"
+		"VERYNOT": "(Negativ 😒)",
+		"INTRO": "Doi pași rapizi: cine ești, apoi ce ai simțit în timpul jocului. Răspunsurile tale sunt folosite pentru o lucrare de cercetare.",
+		"DURATION": "2 minute",
+		"ANONYMOUS": "Anonim",
+		"PROFILE_TITLE": "Despre tine",
+		"EDIT_PROFILE": "Modifică",
+		"NO_ANSWER": "Prefer să nu răspund",
+		"AGE_RANGE": {
+			"LABEL": "Vârsta ta",
+			"UNDER_18": "Sub 18 ani",
+			"18_24": "18 – 24 de ani",
+			"25_34": "25 – 34 de ani",
+			"35_49": "35 – 49 de ani",
+			"50_64": "50 – 64 de ani",
+			"65_PLUS": "65 de ani și peste"
+		},
+		"GENDER": {
+			"LABEL": "Sex",
+			"WOMAN": "Femeie",
+			"MAN": "Bărbat",
+			"OTHER": "Altul"
+		},
+		"OCCUPATION": {
+			"LABEL": "Situația ta profesională",
+			"FARMER": "Agricultor",
+			"CRAFTSMAN": "Meșteșugar, comerciant, antreprenor",
+			"EXECUTIVE": "Cadru de conducere, inginer, profesie liberală, profesor",
+			"INTERMEDIATE": "Profesie intermediară (tehnician, asistent medical, învățător…)",
+			"EMPLOYEE": "Funcționar",
+			"WORKER": "Muncitor",
+			"RETIRED": "Pensionar",
+			"STUDENT": "Elev, student",
+			"UNEMPLOYED": "Fără loc de muncă, altele"
+		},
+		"PLAYED_BEFORE": {
+			"LABEL": "Ai mai jucat Ğeconomicus înainte de acest atelier?",
+			"NO": "Nu, e prima dată",
+			"YES": "Da"
+		},
+		"ECONOMICS_LEVEL": {
+			"LABEL": "Cunoștințele tale de economie sau despre bani",
+			"NONE": "Deloc",
+			"SOME": "Puțin",
+			"EXPERT": "E meseria sau studiile mele"
+		},
+		"FEELINGS_TITLE": "Ce ai simțit în timpul jocului",
+		"HOW_TITLE": "Cum răspunzi?",
+		"HOW_TEXT": "Fiecare rând pune față în față două trăiri opuse. Alege un cerc de partea care ți se potrivește cel mai bine: cu cât e mai aproape de un cuvânt, cu atât ai simțit-o mai puternic.",
+		"EXAMPLE_NEGATIVE": "Obosit(ă)",
+		"EXAMPLE_POSITIVE": "În formă",
+		"EXAMPLE_CAPTION": "Exemplu: te-ai simțit destul de în formă.",
+		"DEGREE_1": "Puțin",
+		"DEGREE_2": "Destul de",
+		"DEGREE_3": "Foarte",
+		"PROGRESS": "{{done}} / {{total}} răspunsuri"
 	}
 }

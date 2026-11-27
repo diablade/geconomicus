@@ -5,7 +5,8 @@
 			"name": "front",
 			"runtimeExecutable": "npm",
 			"runtimeArgs": ["--prefix", "front", "start"],
-			"port": 4200
+			"port": 4200,
+			"autoPort": false
 		},
 		{
 			"name": "back",

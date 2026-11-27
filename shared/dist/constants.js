@@ -313,3 +313,11 @@ export const EVENT_LK_EXEMPT = [
     DB_EVENTS.CREDIT_REFUSED,
     DB_EVENTS.PRISON,
 ];
+export const SURVEY_NO_ANSWER = 'na';
+export const SURVEY_PROFILE = {
+    ageRange: ['under_18', '18_24', '25_34', '35_49', '50_64', '65_plus', SURVEY_NO_ANSWER],
+    gender: ['woman', 'man', 'other', SURVEY_NO_ANSWER],
+    occupation: ['farmer', 'craftsman', 'executive', 'intermediate', 'employee', 'worker', 'retired', 'student', 'unemployed', SURVEY_NO_ANSWER],
+    playedBefore: ['no', 'yes'],
+    economicsLevel: ['none', 'some', 'expert', SURVEY_NO_ANSWER],
+};

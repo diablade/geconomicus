@@ -4,11 +4,6 @@
 		"TITLE": "Wie hast du dich während des Spiels gefühlt?",
 		"SUBTITLE": "Sei bitte ehrlich oder gib keine Antwort 🙏",
 		"SUBTITLE2": "Welche Gefühle hast du während des Spiels bei deinen Austauschen und Interaktionen mit den anderen Spielern erlebt, um deine Ziele zu erreichen?",
-		"SUBTITLE3": "Hast du Emotionen empfunden, die... ",
-		"SUBTITLE_OPTION1": "Sehr negativ",
-		"SUBTITLE_OPTION2": "Eher negativ",
-		"SUBTITLE_OPTION3": "Eher positiv",
-		"SUBTITLE_OPTION4": "Sehr positiv",
 		"DEPRESSED": "Depressiv",
 		"HAPPY": "Glücklich",
 		"INDIVIDUAL": "Individuell",
@@ -34,6 +29,60 @@
 		"ENOUGH": "Genug",
 		"LITTLE": "Ein bisschen",
 		"NUTRAL": "neutral",
-		"VERYNOT": "(Negativ 😒)  Sehr"
+		"VERYNOT": "(Negativ 😒)  Sehr",
+		"INTRO": "Zwei kurze Schritte: wer du bist und wie du dich während des Spiels gefühlt hast. Deine Antworten fließen in eine Forschungsarbeit ein.",
+		"DURATION": "2 Minuten",
+		"ANONYMOUS": "Anonym",
+		"PROFILE_TITLE": "Über dich",
+		"EDIT_PROFILE": "Ändern",
+		"NO_ANSWER": "Keine Angabe",
+		"AGE_RANGE": {
+			"LABEL": "Dein Alter",
+			"UNDER_18": "Unter 18",
+			"18_24": "18 – 24",
+			"25_34": "25 – 34",
+			"35_49": "35 – 49",
+			"50_64": "50 – 64",
+			"65_PLUS": "65 und älter"
+		},
+		"GENDER": {
+			"LABEL": "Geschlecht",
+			"WOMAN": "Weiblich",
+			"MAN": "Männlich",
+			"OTHER": "Divers"
+		},
+		"OCCUPATION": {
+			"LABEL": "Deine berufliche Situation",
+			"FARMER": "Landwirt/in",
+			"CRAFTSMAN": "Handwerker/in, Händler/in, Unternehmer/in",
+			"EXECUTIVE": "Führungskraft, Ingenieur/in, freier Beruf, Lehrkraft",
+			"INTERMEDIATE": "Mittlerer Beruf (Techniker/in, Pflegekraft, Grundschullehrer/in…)",
+			"EMPLOYEE": "Angestellte/r",
+			"WORKER": "Arbeiter/in",
+			"RETIRED": "Im Ruhestand",
+			"STUDENT": "Schüler/in, Student/in",
+			"UNEMPLOYED": "Arbeitslos, Sonstiges"
+		},
+		"PLAYED_BEFORE": {
+			"LABEL": "Hattest du Ğeconomicus vor diesem Workshop schon einmal gespielt?",
+			"NO": "Nein, es ist mein erstes Mal",
+			"YES": "Ja"
+		},
+		"ECONOMICS_LEVEL": {
+			"LABEL": "Deine Kenntnisse in Wirtschaft oder über Geld",
+			"NONE": "Keine",
+			"SOME": "Ein wenig",
+			"EXPERT": "Das ist mein Beruf oder Studium"
+		},
+		"FEELINGS_TITLE": "Deine Gefühle während des Spiels",
+		"HOW_TITLE": "Wie antworte ich?",
+		"HOW_TEXT": "Jede Zeile stellt zwei gegensätzliche Gefühle gegenüber. Wähle einen Kreis auf der Seite, die am besten zu dir passt: Je näher er an einem Wort liegt, desto stärker hast du es gefühlt.",
+		"EXAMPLE_NEGATIVE": "Müde",
+		"EXAMPLE_POSITIVE": "Fit",
+		"EXAMPLE_CAPTION": "Beispiel: Du hast dich ziemlich fit gefühlt.",
+		"DEGREE_1": "Ein wenig",
+		"DEGREE_2": "Ziemlich",
+		"DEGREE_3": "Sehr",
+		"PROGRESS": "{{done}} / {{total}} beantwortet"
 	}
 }

@@ -4,11 +4,6 @@
 		"TITLE": "Questionnaire des ressentis",
 		"SUBTITLE": "Soyez le plus sincère possible 🙏",
 		"SUBTITLE2": "Durant la partie, et lors de vos échanges et vos interactions avec les autres joueurs, afin d'atteindre vos objectifs,  quels ont été les ressentis qui vous ont traversés ?",
-		"SUBTITLE3": "Avez-vous ressenti des émotions... ",
-		"SUBTITLE_OPTION1": "Très négatives",
-		"SUBTITLE_OPTION2": "Plutôt négatives",
-		"SUBTITLE_OPTION3": "Plutôt positives",
-		"SUBTITLE_OPTION4": "Très positives",
 		"DEPRESSED": "Déprimé(e)",
 		"HAPPY": "Joyeux, joyeuse",
 		"INDIVIDUAL": "Individuel",
@@ -34,6 +29,60 @@
 		"ENOUGH": "Assez",
 		"LITTLE": "Un peu",
 		"NUTRAL": "neutre",
-		"VERYNOT": "(Négatif 😒)  Très"
+		"VERYNOT": "(Négatif 😒)  Très",
+		"INTRO": "Deux étapes rapides : qui vous êtes, puis ce que vous avez ressenti pendant la partie. Vos réponses servent à un travail de recherche.",
+		"DURATION": "2 minutes",
+		"ANONYMOUS": "Anonyme",
+		"PROFILE_TITLE": "Vous",
+		"EDIT_PROFILE": "Modifier",
+		"NO_ANSWER": "Je préfère ne pas répondre",
+		"AGE_RANGE": {
+			"LABEL": "Votre âge",
+			"UNDER_18": "Moins de 18 ans",
+			"18_24": "18 – 24 ans",
+			"25_34": "25 – 34 ans",
+			"35_49": "35 – 49 ans",
+			"50_64": "50 – 64 ans",
+			"65_PLUS": "65 ans et plus"
+		},
+		"GENDER": {
+			"LABEL": "Sexe",
+			"WOMAN": "Femme",
+			"MAN": "Homme",
+			"OTHER": "Autre"
+		},
+		"OCCUPATION": {
+			"LABEL": "Votre situation professionnelle",
+			"FARMER": "Agriculteur, agricultrice",
+			"CRAFTSMAN": "Artisan, commerçant(e), chef d'entreprise",
+			"EXECUTIVE": "Cadre, ingénieur(e), profession libérale, professeur(e)",
+			"INTERMEDIATE": "Profession intermédiaire (technicien(ne), infirmier(e), professeur(e) des écoles…)",
+			"EMPLOYEE": "Employé(e)",
+			"WORKER": "Ouvrier, ouvrière",
+			"RETIRED": "Retraité(e)",
+			"STUDENT": "Étudiant(e), lycéen(ne)",
+			"UNEMPLOYED": "Sans emploi, autre"
+		},
+		"PLAYED_BEFORE": {
+			"LABEL": "Aviez-vous déjà joué à Ğeconomicus avant cet atelier ?",
+			"NO": "Non, c'est ma première fois",
+			"YES": "Oui"
+		},
+		"ECONOMICS_LEVEL": {
+			"LABEL": "Vos connaissances en économie ou sur la monnaie",
+			"NONE": "Aucune",
+			"SOME": "Un peu",
+			"EXPERT": "C'est mon métier ou mes études"
+		},
+		"FEELINGS_TITLE": "Vos ressentis pendant la partie",
+		"HOW_TITLE": "Comment répondre ?",
+		"HOW_TEXT": "Chaque ligne oppose deux ressentis contraires. Choisissez un rond du côté qui vous ressemble le plus : plus il est proche d'un mot, plus vous l'avez ressenti fort.",
+		"EXAMPLE_NEGATIVE": "Fatigué(e)",
+		"EXAMPLE_POSITIVE": "En forme",
+		"EXAMPLE_CAPTION": "Exemple : vous vous êtes senti(e) assez en forme.",
+		"DEGREE_1": "Un peu",
+		"DEGREE_2": "Assez",
+		"DEGREE_3": "Très",
+		"PROGRESS": "{{done}} / {{total}} répondus"
 	}
 }

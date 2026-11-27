@@ -4,11 +4,6 @@
 		"TITLE": "このゲーム中のあなたの感情はどうでしたか？",
 		"SUBTITLE": "できるだけ正直に🙏",
 		"SUBTITLE2": "ゲーム中、目標を達成するために他のプレイヤーと交流・取引をする中で、どのような気持ちがよぎりましたか？",
-		"SUBTITLE3": "感じた感情は... ",
-		"SUBTITLE_OPTION1": "とても否定的",
-		"SUBTITLE_OPTION2": "どちらかといえば否定的",
-		"SUBTITLE_OPTION3": "どちらかといえば肯定的",
-		"SUBTITLE_OPTION4": "とても肯定的",
 		"DEPRESSED": "落ち込んでいる",
 		"HAPPY": "幸せ",
 		"INDIVIDUAL": "個人",
@@ -34,6 +29,60 @@
 		"ENOUGH": "十分",
 		"LITTLE": "少し",
 		"NUTRAL": "中立的",
-		"VERYNOT": "(Negatif 😒)"
+		"VERYNOT": "(Negatif 😒)",
+		"INTRO": "かんたんな2ステップ：あなたについて、そしてゲーム中に感じたこと。回答は研究に使われます。",
+		"DURATION": "2分",
+		"ANONYMOUS": "匿名",
+		"PROFILE_TITLE": "あなたについて",
+		"EDIT_PROFILE": "変更",
+		"NO_ANSWER": "回答しない",
+		"AGE_RANGE": {
+			"LABEL": "年齢",
+			"UNDER_18": "18歳未満",
+			"18_24": "18〜24歳",
+			"25_34": "25〜34歳",
+			"35_49": "35〜49歳",
+			"50_64": "50〜64歳",
+			"65_PLUS": "65歳以上"
+		},
+		"GENDER": {
+			"LABEL": "性別",
+			"WOMAN": "女性",
+			"MAN": "男性",
+			"OTHER": "その他"
+		},
+		"OCCUPATION": {
+			"LABEL": "職業",
+			"FARMER": "農業",
+			"CRAFTSMAN": "職人・商店主・経営者",
+			"EXECUTIVE": "管理職・技術者・専門職・教員",
+			"INTERMEDIATE": "中間的職業（技術者・看護師・小学校教員など）",
+			"EMPLOYEE": "事務・サービス職",
+			"WORKER": "現業職（工員など）",
+			"RETIRED": "退職者",
+			"STUDENT": "学生",
+			"UNEMPLOYED": "無職・その他"
+		},
+		"PLAYED_BEFORE": {
+			"LABEL": "このワークショップより前にĞeconomicusをプレイしたことがありますか？",
+			"NO": "いいえ、初めてです",
+			"YES": "はい"
+		},
+		"ECONOMICS_LEVEL": {
+			"LABEL": "経済やお金についての知識",
+			"NONE": "ない",
+			"SOME": "少しある",
+			"EXPERT": "仕事または専攻にしている"
+		},
+		"FEELINGS_TITLE": "ゲーム中に感じたこと",
+		"HOW_TITLE": "答え方",
+		"HOW_TEXT": "各行には反対の気持ちが2つ並んでいます。自分に近い側の丸を選んでください。言葉に近い丸ほど、その気持ちが強かったことを表します。",
+		"EXAMPLE_NEGATIVE": "疲れている",
+		"EXAMPLE_POSITIVE": "元気",
+		"EXAMPLE_CAPTION": "例：かなり元気だった。",
+		"DEGREE_1": "少し",
+		"DEGREE_2": "かなり",
+		"DEGREE_3": "とても",
+		"PROGRESS": "{{done}} / {{total}} 回答済み"
 	}
 }

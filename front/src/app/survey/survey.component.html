@@ -1,209 +1,137 @@
-<div class="survey">
-	<h1>{{ 'SURVEY.TITLE' | translate }}</h1>
-	<app-language-btn [short]="true" [cornerScreen]="true"></app-language-btn>
-	<div class="question">
-		<h4>{{ 'SURVEY.SUBTITLE2' | translate }}</h4>
-		<h4>{{ 'SURVEY.SUBTITLE3' | translate }}</h4>
-		<h4>{{ 'SURVEY.SUBTITLE' | translate }}</h4>
-		<!-- <h4>{{ 'SURVEY.SUBTITLE4' | translate }}</h4> -->
-	</div>
+<div class="survey-scroll">
+	<div class="survey">
+		<header class="topbar">
+			<img class="geco" src="./assets/images/geconomicus.png" alt="" />
+			<app-language-btn [short]="true"></app-language-btn>
+		</header>
 
-	<div class="question mb-2">
-		<div class="d-flex flex-row justify-content-between">
-			<div class="fs-7">{{ 'SURVEY.SUBTITLE_OPTION1' | translate }}</div>
-			<div class="fs-7">{{ 'SURVEY.SUBTITLE_OPTION2' | translate }}</div>
-			<div class="fs-7 text-end">{{ 'SURVEY.SUBTITLE_OPTION3' | translate }}</div>
-			<div class="fs-7 text-end">{{ 'SURVEY.SUBTITLE_OPTION4' | translate }}</div>
-		</div>
-		<div class="label d-flex flex-row align-items-center">
-			<div class="float-start">😒</div>
-			<div class="tempScale flex-grow-1"></div>
-			<div class="float-end">😊</div>
-		</div>
-	</div>
-	<div class="question">
-		<div class="label">
-			<div class="float-start">
-				{{ 'SURVEY.DEPRESSED' | translate }}
+		<section class="hero">
+			<h1 class="title geconomicusFont">{{ 'SURVEY.TITLE' | translate }}</h1>
+			<p class="intro">{{ 'SURVEY.INTRO' | translate }}</p>
+			<div class="chips">
+				<span class="dlg-chip">⏱️ {{ 'SURVEY.DURATION' | translate }}</span>
+				<span class="dlg-chip">🔒 {{ 'SURVEY.ANONYMOUS' | translate }}</span>
 			</div>
-			<div class="float-end">
-				{{ 'SURVEY.HAPPY' | translate }}
+		</section>
+
+		<section class="dlg-section block">
+			<header class="block-head">
+				<span class="step">1</span>
+				<h2>{{ 'SURVEY.PROFILE_TITLE' | translate }}</h2>
+			</header>
+
+			<div class="summary" *ngIf="profileCollapsed; else profileForm">
+				<div class="chips start">
+					<span class="dlg-chip" *ngFor="let question of PROFILE_QUESTIONS">
+						{{ optionKey(question, feedback[question.field]) | translate }}
+					</span>
+				</div>
+				<button mat-stroked-button type="button" (click)="profileCollapsed = false">
+					<mat-icon class="outlined">edit</mat-icon>
+					{{ 'SURVEY.EDIT_PROFILE' | translate }}
+				</button>
 			</div>
-		</div>
-		<mat-radio-group class="group" [(ngModel)]="feedback.depressedHappy">
-			<mat-radio-button color="warn" [value]="-3"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="3"></mat-radio-button>
-		</mat-radio-group>
-	</div>
-	<div class="question">
-		<div class="label">
-			<div class="float-start">
-				{{ 'SURVEY.INSATISFIED' | translate }}
+
+			<ng-template #profileForm>
+				<div
+					class="question"
+					*ngFor="let question of PROFILE_QUESTIONS"
+					role="radiogroup"
+					[attr.aria-labelledby]="'q-' + question.field">
+					<h3 [id]="'q-' + question.field">{{ question.i18n + '.LABEL' | translate }}</h3>
+					<div class="options">
+						<button
+							*ngFor="let option of question.options"
+							type="button"
+							role="radio"
+							class="option"
+							[class.active]="feedback[question.field] === option"
+							[class.no-answer]="option === NO_ANSWER"
+							[attr.aria-checked]="feedback[question.field] === option"
+							(click)="feedback[question.field] = option">
+							{{ optionKey(question, option) | translate }}
+						</button>
+					</div>
+				</div>
+			</ng-template>
+		</section>
+
+		<section class="dlg-section block">
+			<header class="block-head">
+				<span class="step">2</span>
+				<div>
+					<h2>{{ 'SURVEY.FEELINGS_TITLE' | translate }}</h2>
+					<p class="dlg-hint">{{ 'SURVEY.SUBTITLE2' | translate }}</p>
+				</div>
+			</header>
+
+			<aside class="how">
+				<h3>💡 {{ 'SURVEY.HOW_TITLE' | translate }}</h3>
+				<p>{{ 'SURVEY.HOW_TEXT' | translate }}</p>
+				<div class="feeling example" aria-hidden="true">
+					<div class="poles">
+						<span>{{ 'SURVEY.EXAMPLE_NEGATIVE' | translate }}</span>
+						<span class="picked">{{ 'SURVEY.EXAMPLE_POSITIVE' | translate }}</span>
+					</div>
+					<div class="scale">
+						<ng-container *ngFor="let step of SCALE">
+							<span class="mid" *ngIf="step.value === 1"></span>
+							<span
+								class="dot"
+								[attr.data-strength]="step.strength"
+								[class.active]="step.value === EXAMPLE_VALUE"></span>
+						</ng-container>
+					</div>
+					<div class="scale degrees">
+						<ng-container *ngFor="let step of SCALE">
+							<span class="mid" *ngIf="step.value === 1"></span>
+							<span>{{ step.degree | translate }}</span>
+						</ng-container>
+					</div>
+				</div>
+				<p class="example-caption">{{ 'SURVEY.EXAMPLE_CAPTION' | translate }}</p>
+				<p class="dlg-hint">{{ 'SURVEY.SUBTITLE' | translate }}</p>
+			</aside>
+
+			<div
+				class="feeling"
+				*ngFor="let dim of FEELING_DIMS"
+				role="radiogroup"
+				[attr.aria-label]="(dim.negative | translate) + ' / ' + (dim.positive | translate)">
+				<div class="poles">
+					<span [class.picked]="feedback[dim.key] < 0">{{ dim.negative | translate }}</span>
+					<span [class.picked]="feedback[dim.key] > 0">{{ dim.positive | translate }}</span>
+				</div>
+				<div class="scale">
+					<ng-container *ngFor="let step of SCALE">
+						<span class="mid" *ngIf="step.value === 1"></span>
+						<button
+							type="button"
+							role="radio"
+							class="dot"
+							[attr.data-strength]="step.strength"
+							[class.active]="feedback[dim.key] === step.value"
+							[attr.aria-checked]="feedback[dim.key] === step.value"
+							[attr.aria-label]="(step.degree | translate) + ' ' + (dim[step.pole] | translate)"
+							(click)="feedback[dim.key] = step.value"></button>
+					</ng-container>
+				</div>
+				<div class="caption">
+					<ng-container *ngIf="chosenStep(dim.key) as step">
+						{{ step.degree | translate }} <b>{{ dim[step.pole] | translate }}</b>
+					</ng-container>
+				</div>
 			</div>
-			<div class="float-end">
-				{{ 'SURVEY.ACCOMPLISHED' | translate }}
-			</div>
-		</div>
-		<mat-radio-group class="group" [(ngModel)]="feedback.insatisfiedAccomplished">
-			<mat-radio-button color="warn" [value]="-3"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="3"></mat-radio-button>
-		</mat-radio-group>
-	</div>
-	<div class="question">
-		<div class="label">
-			<div class="float-start">
-				{{ 'SURVEY.POOR' | translate }}
-			</div>
-			<div class="float-end">
-				{{ 'SURVEY.RICH' | translate }}
-			</div>
-		</div>
-		<mat-radio-group class="group" [(ngModel)]="feedback.poorRich">
-			<mat-radio-button color="warn" [value]="-3"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="3"></mat-radio-button>
-		</mat-radio-group>
-	</div>
-	<div class="question">
-		<div class="label">
-			<div class="float-start">
-				{{ 'SURVEY.ANXIOUS' | translate }}
-			</div>
-			<div class="float-end">
-				{{ 'SURVEY.CONFIDENT' | translate }}
-			</div>
-		</div>
-		<mat-radio-group class="group" [(ngModel)]="feedback.anxiousConfident">
-			<mat-radio-button color="warn" [value]="-3"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="3"></mat-radio-button>
-		</mat-radio-group>
-	</div>
-	<div class="question">
-		<div class="label">
-			<div class="float-start">
-				{{ 'SURVEY.AGGRESSIVE' | translate }}
-			</div>
-			<div class="float-end">
-				{{ 'SURVEY.PLEASANT' | translate }}
-			</div>
-		</div>
-		<mat-radio-group class="group" [(ngModel)]="feedback.agressiveAvenant">
-			<mat-radio-button color="warn" [value]="-3"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="3"></mat-radio-button>
-		</mat-radio-group>
-	</div>
-	<div class="question">
-		<div class="label">
-			<div class="float-start">
-				{{ 'SURVEY.GREEDY' | translate }}
-			</div>
-			<div class="float-end">
-				{{ 'SURVEY.GENEROUS' | translate }}
-			</div>
-		</div>
-		<mat-radio-group class="group" [(ngModel)]="feedback.greedyGenerous">
-			<mat-radio-button color="warn" [value]="-3"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="3"></mat-radio-button>
-		</mat-radio-group>
-	</div>
-	<div class="question">
-		<div class="label">
-			<div class="float-start">
-				{{ 'SURVEY.IRRITABLE' | translate }}
-			</div>
-			<div class="float-end">
-				{{ 'SURVEY.TOLERANT' | translate }}
-			</div>
-		</div>
-		<mat-radio-group class="group" [(ngModel)]="feedback.irritableTolerant">
-			<mat-radio-button color="warn" [value]="-3"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="3"></mat-radio-button>
-		</mat-radio-group>
-	</div>
-	<div class="question">
-		<div class="label">
-			<div class="float-start">
-				{{ 'SURVEY.INDIVIDUAL' | translate }}
-			</div>
-			<div class="float-end">
-				{{ 'SURVEY.COLLECTIVE' | translate }}
-			</div>
-		</div>
-		<mat-radio-group class="group" [(ngModel)]="feedback.individualCollective">
-			<mat-radio-button color="warn" [value]="-3"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="3"></mat-radio-button>
-		</mat-radio-group>
-	</div>
-	<div class="question">
-		<div class="label">
-			<div class="float-start">
-				{{ 'SURVEY.COMPETITIVE' | translate }}
-			</div>
-			<div class="float-end">
-				{{ 'SURVEY.COOPERATIVE' | translate }}
-			</div>
-		</div>
-		<mat-radio-group class="group" [(ngModel)]="feedback.competitiveCooperative">
-			<mat-radio-button color="warn" [value]="-3"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="3"></mat-radio-button>
-		</mat-radio-group>
-	</div>
-	<div class="question">
-		<div class="label">
-			<div class="float-start">
-				{{ 'SURVEY.DEPENDENT' | translate }}
-			</div>
-			<div class="float-end">
-				{{ 'SURVEY.AUTONOMOUS' | translate }}
-			</div>
-		</div>
-		<mat-radio-group class="group" [(ngModel)]="feedback.dependantAutonomous">
-			<mat-radio-button color="warn" [value]="-3"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="-1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="1"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="2"></mat-radio-button>
-			<mat-radio-button color="warn" [value]="3"></mat-radio-button>
-		</mat-radio-group>
-	</div>
-	<div class="question">
-		<button mat-raised-button color="warn" class="ms-2" (click)="sendFeedback()">
-			{{ 'SURVEY.SEND' | translate }}
-		</button>
+		</section>
+
+		<footer class="send-bar">
+			<span class="answered">
+				{{ 'SURVEY.PROGRESS' | translate: { done: answeredFeelings(), total: FEELING_DIMS.length } }}
+			</span>
+			<button class="big-btn box-shadowed" mat-raised-button color="warn" type="button" (click)="sendFeedback()">
+				{{ 'SURVEY.SEND' | translate }}
+				<mat-icon>send</mat-icon>
+			</button>
+		</footer>
 	</div>
 </div>

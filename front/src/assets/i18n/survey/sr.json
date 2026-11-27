@@ -4,11 +4,6 @@
 		"TITLE": "Koji su bili vaši osećaji tokom ove igre?",
 		"SUBTITLE": "Budite što iskreniji 🙏",
 		"SUBTITLE2": "Tokom igre, u razmenama i interakcijama sa drugim igračima kako biste ostvarili svoje ciljeve, koja osećanja su vas prožimala?",
-		"SUBTITLE3": "Da li ste osetili emocije... ",
-		"SUBTITLE_OPTION1": "Veoma negativne",
-		"SUBTITLE_OPTION2": "Pre negativne",
-		"SUBTITLE_OPTION3": "Pre pozitivne",
-		"SUBTITLE_OPTION4": "Veoma pozitivne",
 		"DEPRESSED": "Depresivan",
 		"HAPPY": "Srećan",
 		"INDIVIDUAL": "Individualan",
@@ -34,6 +29,60 @@
 		"ENOUGH": "Dovoljno",
 		"LITTLE": "Neki",
 		"NUTRAL": "Neutralno",
-		"VERYNOT": "(Negativno 😒)"
+		"VERYNOT": "(Negativno 😒)",
+		"INTRO": "Dva kratka koraka: ko ste, pa šta ste osećali tokom igre. Vaši odgovori se koriste za istraživački rad.",
+		"DURATION": "2 minuta",
+		"ANONYMOUS": "Anonimno",
+		"PROFILE_TITLE": "O vama",
+		"EDIT_PROFILE": "Izmeni",
+		"NO_ANSWER": "Radije ne bih odgovorio/la",
+		"AGE_RANGE": {
+			"LABEL": "Vaše godine",
+			"UNDER_18": "Manje od 18",
+			"18_24": "18 – 24",
+			"25_34": "25 – 34",
+			"35_49": "35 – 49",
+			"50_64": "50 – 64",
+			"65_PLUS": "65 i više"
+		},
+		"GENDER": {
+			"LABEL": "Pol",
+			"WOMAN": "Žensko",
+			"MAN": "Muško",
+			"OTHER": "Drugo"
+		},
+		"OCCUPATION": {
+			"LABEL": "Vaš profesionalni status",
+			"FARMER": "Poljoprivrednik",
+			"CRAFTSMAN": "Zanatlija, trgovac, preduzetnik",
+			"EXECUTIVE": "Rukovodilac, inženjer, slobodna profesija, profesor",
+			"INTERMEDIATE": "Srednja stručna profesija (tehničar, medicinska sestra, učitelj…)",
+			"EMPLOYEE": "Službenik",
+			"WORKER": "Radnik",
+			"RETIRED": "Penzioner",
+			"STUDENT": "Učenik, student",
+			"UNEMPLOYED": "Nezaposlen, drugo"
+		},
+		"PLAYED_BEFORE": {
+			"LABEL": "Da li ste već igrali Ğeconomicus pre ove radionice?",
+			"NO": "Ne, ovo mi je prvi put",
+			"YES": "Da"
+		},
+		"ECONOMICS_LEVEL": {
+			"LABEL": "Vaše znanje o ekonomiji ili novcu",
+			"NONE": "Nikakvo",
+			"SOME": "Malo",
+			"EXPERT": "To mi je posao ili studije"
+		},
+		"FEELINGS_TITLE": "Vaša osećanja tokom igre",
+		"HOW_TITLE": "Kako odgovoriti?",
+		"HOW_TEXT": "Svaki red suprotstavlja dva suprotna osećanja. Izaberite krug sa strane koja vam najviše odgovara: što je bliže reči, to ste ga jače osećali.",
+		"EXAMPLE_NEGATIVE": "Umoran/na",
+		"EXAMPLE_POSITIVE": "U formi",
+		"EXAMPLE_CAPTION": "Primer: osećali ste se prilično u formi.",
+		"DEGREE_1": "Malo",
+		"DEGREE_2": "Prilično",
+		"DEGREE_3": "Veoma",
+		"PROGRESS": "{{done}} / {{total}} odgovoreno"
 	}
 }

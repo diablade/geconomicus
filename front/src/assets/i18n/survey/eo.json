@@ -4,11 +4,6 @@
 		"TITLE": "Demandaro pri la impresoj",
 		"SUBTITLE": "Estu kiel eble plej sincera 🙏",
 		"SUBTITLE2": "Dum la partio, kaj dum viaj interŝanĝoj kaj interagoj kun la aliaj ludantoj, por atingi viajn celojn, kiujn impresojn vi spertis?",
-		"SUBTITLE3": "Ĉu vi sentis emociojn... ",
-		"SUBTITLE_OPTION1": "Tre negativajn",
-		"SUBTITLE_OPTION2": "Pli ĝuste negativajn",
-		"SUBTITLE_OPTION3": "Pli ĝuste pozitivajn",
-		"SUBTITLE_OPTION4": "Tre pozitivajn",
 		"DEPRESSED": "Deprimita",
 		"HAPPY": "Ĝoja",
 		"INDIVIDUAL": "Individua",
@@ -34,6 +29,60 @@
 		"ENOUGH": "Sufiĉe",
 		"LITTLE": "Iom",
 		"NUTRAL": "neŭtrala",
-		"VERYNOT": "(Negativa 😒)  Tre"
+		"VERYNOT": "(Negativa 😒)  Tre",
+		"INTRO": "Du rapidaj paŝoj: kiu vi estas, poste kion vi sentis dum la partio. Viaj respondoj servas al esplorlaboro.",
+		"DURATION": "2 minutoj",
+		"ANONYMOUS": "Anonima",
+		"PROFILE_TITLE": "Pri vi",
+		"EDIT_PROFILE": "Modifi",
+		"NO_ANSWER": "Mi preferas ne respondi",
+		"AGE_RANGE": {
+			"LABEL": "Via aĝo",
+			"UNDER_18": "Malpli ol 18",
+			"18_24": "18 – 24",
+			"25_34": "25 – 34",
+			"35_49": "35 – 49",
+			"50_64": "50 – 64",
+			"65_PLUS": "65 kaj pli"
+		},
+		"GENDER": {
+			"LABEL": "Sekso",
+			"WOMAN": "Virino",
+			"MAN": "Viro",
+			"OTHER": "Alia"
+		},
+		"OCCUPATION": {
+			"LABEL": "Via profesia situacio",
+			"FARMER": "Terkultivisto",
+			"CRAFTSMAN": "Metiisto, komercisto, entreprenisto",
+			"EXECUTIVE": "Kadro, inĝeniero, libera profesio, instruisto",
+			"INTERMEDIATE": "Meza profesio (teknikisto, flegisto, bazlerneja instruisto…)",
+			"EMPLOYEE": "Oficisto",
+			"WORKER": "Laboristo",
+			"RETIRED": "Pensiulo",
+			"STUDENT": "Lernanto, studento",
+			"UNEMPLOYED": "Senlabora, alia"
+		},
+		"PLAYED_BEFORE": {
+			"LABEL": "Ĉu vi jam ludis Ğeconomicus antaŭ ĉi tiu laborrondo?",
+			"NO": "Ne, estas mia unua fojo",
+			"YES": "Jes"
+		},
+		"ECONOMICS_LEVEL": {
+			"LABEL": "Viaj scioj pri ekonomio aŭ mono",
+			"NONE": "Neniom",
+			"SOME": "Iom",
+			"EXPERT": "Ĝi estas mia laboro aŭ studoj"
+		},
+		"FEELINGS_TITLE": "Viaj sentoj dum la partio",
+		"HOW_TITLE": "Kiel respondi?",
+		"HOW_TEXT": "Ĉiu linio kontraŭmetas du malajn sentojn. Elektu rondon ĉe la flanko, kiu plej similas al vi: ju pli proksime al vorto, des pli forte vi sentis ĝin.",
+		"EXAMPLE_NEGATIVE": "Laca",
+		"EXAMPLE_POSITIVE": "Freŝa",
+		"EXAMPLE_CAPTION": "Ekzemplo: vi sentis vin sufiĉe freŝa.",
+		"DEGREE_1": "Iom",
+		"DEGREE_2": "Sufiĉe",
+		"DEGREE_3": "Tre",
+		"PROGRESS": "{{done}} / {{total}} responditaj"
 	}
 }

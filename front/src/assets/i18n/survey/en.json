@@ -4,11 +4,6 @@
 		"TITLE": "What were your feelings during this game?",
 		"SUBTITLE": "Be as honest as possible 🙏",
 		"SUBTITLE2": "During the game, in your exchanges and interactions with the other players in order to reach your goals, what feelings ran through you?",
-		"SUBTITLE3": "Did you feel emotions that were... ",
-		"SUBTITLE_OPTION1": "Very negative",
-		"SUBTITLE_OPTION2": "Rather negative",
-		"SUBTITLE_OPTION3": "Rather positive",
-		"SUBTITLE_OPTION4": "Very positive",
 		"DEPRESSED": "Depressed",
 		"HAPPY": "Happy",
 		"INDIVIDUAL": "Individual",
@@ -34,6 +29,60 @@
 		"ENOUGH": "Quite",
 		"LITTLE": "A little",
 		"NUTRAL": "Neutral",
-		"VERYNOT": "(Negative 😒)  Very"
+		"VERYNOT": "(Negative 😒)  Very",
+		"INTRO": "Two quick steps: who you are, then how you felt during the game. Your answers are used for a research project.",
+		"DURATION": "2 minutes",
+		"ANONYMOUS": "Anonymous",
+		"PROFILE_TITLE": "About you",
+		"EDIT_PROFILE": "Edit",
+		"NO_ANSWER": "I'd rather not say",
+		"AGE_RANGE": {
+			"LABEL": "Your age",
+			"UNDER_18": "Under 18",
+			"18_24": "18 – 24",
+			"25_34": "25 – 34",
+			"35_49": "35 – 49",
+			"50_64": "50 – 64",
+			"65_PLUS": "65 and over"
+		},
+		"GENDER": {
+			"LABEL": "Sex",
+			"WOMAN": "Female",
+			"MAN": "Male",
+			"OTHER": "Other"
+		},
+		"OCCUPATION": {
+			"LABEL": "Your occupation",
+			"FARMER": "Farmer",
+			"CRAFTSMAN": "Craftsperson, shopkeeper, business owner",
+			"EXECUTIVE": "Manager, engineer, independent professional, teacher",
+			"INTERMEDIATE": "Intermediate profession (technician, nurse, primary school teacher…)",
+			"EMPLOYEE": "Office or service employee",
+			"WORKER": "Manual worker",
+			"RETIRED": "Retired",
+			"STUDENT": "Student",
+			"UNEMPLOYED": "Unemployed, other"
+		},
+		"PLAYED_BEFORE": {
+			"LABEL": "Had you played Ğeconomicus before this workshop?",
+			"NO": "No, it's my first time",
+			"YES": "Yes"
+		},
+		"ECONOMICS_LEVEL": {
+			"LABEL": "Your knowledge of economics or money",
+			"NONE": "None",
+			"SOME": "A little",
+			"EXPERT": "It's my job or my studies"
+		},
+		"FEELINGS_TITLE": "Your feelings during the game",
+		"HOW_TITLE": "How to answer?",
+		"HOW_TEXT": "Each line sets two opposite feelings against each other. Pick a circle on the side that fits you best: the closer it is to a word, the stronger you felt it.",
+		"EXAMPLE_NEGATIVE": "Tired",
+		"EXAMPLE_POSITIVE": "Energetic",
+		"EXAMPLE_CAPTION": "Example: you felt quite energetic.",
+		"DEGREE_1": "A little",
+		"DEGREE_2": "Quite",
+		"DEGREE_3": "Very",
+		"PROGRESS": "{{done}} / {{total}} answered"
 	}
 }
