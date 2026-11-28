@@ -39,6 +39,7 @@ pipeline {
                 sh 'docker compose -p geco-qa -f geco-qa.yaml build'
                 sh 'docker compose -p geco-qa -f geco-qa.yaml down --remove-orphans'
                 sh 'docker compose -p geco-qa -f geco-qa.yaml up -d'
+                sh 'docker compose -p geco-qa -f geco-qa.yaml --profile admin create mongo-express'
             }
         }
     }
