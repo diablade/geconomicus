@@ -4,6 +4,7 @@ dotenv.config({path: './.env'});
 
 const {
     NODE_ENV,
+    GECO_NODE_ENV,
     GECO_VERSION,
     GECO_WEB_HOST,
     GECO_PORT_NODE,
@@ -22,6 +23,7 @@ const {
 
 export default {
     environment:                NODE_ENV,
+    geco_environment:           GECO_NODE_ENV,
     version:                    GECO_VERSION,
     web_host:                   GECO_WEB_HOST,
     admin_password:             GECO_ADMIN_PASSWORD,

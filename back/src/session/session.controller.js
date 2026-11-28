@@ -115,8 +115,8 @@ SessionController.delete = async (req, res, next) => {
 		const password = req.body.password;
 		const sessionId = req.body.sessionId;
 		if (
-			(env.environment === 'production' && bcrypt.compareSync(password, env.admin_password)) ||
-			(env.environment !== 'production' && password === 'admin')
+			(env.geco_environment === 'production' && bcrypt.compareSync(password, env.admin_password)) ||
+			(env.geco_environment !== 'production' && password === 'admin')
 		) {
 			await EventService.removeAllBySessionId(sessionId);
 			await SurveyService.removeAllBySessionId(sessionId);

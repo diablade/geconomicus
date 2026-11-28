@@ -19,6 +19,10 @@ import request from 'supertest';
 import app from '../src/app';
 import db from '#configTest/database';
 import SessionModel from '../src/session/session.model.js';
+import GameStateModel from '../src/gameState/game.state.model.js';
+import EventModel from '../src/event/event.model.js';
+import SurveyModel from '../src/survey/survey.model.js';
+import mongoose from 'mongoose';
 import { GAME_STATUS } from '@geco/shared';
 
 /* ================= SETUP ================= */
@@ -133,6 +137,14 @@ describe("SESSION controller tests", () => {
     });
     describe("SESSION DELETE", () => {
         test("should delete session successfully", async () => {
+            const sessionOid = new mongoose.Types.ObjectId(sessionId);
+            const { insertedId: gameStateId } = await GameStateModel.collection.insertOne({ sessionId: sessionOid, ruleIdx: 0 });
+            await EventModel.collection.insertMany([
+                { typeEvent: 'test', sessionId: sessionOid, gameStateId },
+                { typeEvent: 'test', sessionId: sessionOid, gameStateId: null },
+            ]);
+            await SurveyModel.collection.insertOne({ sessionId, gameStateId: gameStateId.toString(), avatarIdx: '0' });
+
             const res = await agent.post("/session/delete").send({
                 sessionId: sessionId,
                 password: "admin",
@@ -144,6 +156,9 @@ describe("SESSION controller tests", () => {
             expect(res.body.location).toBe("test-session-location-updated");
             expect(res.body.shortId).toBe(shortId);
             expect(res.body._id).toBe(sessionId);
+            expect(await GameStateModel.countDocuments({ sessionId })).toBe(0);
+            expect(await EventModel.countDocuments({ sessionId })).toBe(0);
+            expect(await SurveyModel.countDocuments({ sessionId })).toBe(0);
         });
     });
 });

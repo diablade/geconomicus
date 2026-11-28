@@ -53,7 +53,7 @@ const formatErrorForLogging = (err, req, isDev) => {
 };
 
 const errorHandler = (err, req, res, next) => {
-	const isDev = env.environment !== 'production';
+	const isDev = env.geco_environment !== 'production';
 
 	// Normalize error to AppError format
 	let normalizedError = err;
