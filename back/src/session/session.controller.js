@@ -137,12 +137,14 @@ SessionController.delete = async (req, res, next) => {
 	}
 };
 
+/** Delete one game of a session with its events and surveys, and free its rule slot. */
 SessionController.killGame = async (req, res, next) => {
 	try {
 		const { sessionId, ruleIdx, gameStateId } = req.body;
 		await RulesService.update(sessionId, ruleIdx, { gameStateId: null });
 		await GameStateService.delete(gameStateId);
 		await EventService.removeAllByGameStateId(gameStateId);
+		await SurveyService.removeAllByGameStateId(gameStateId);
 		let response = {
 			gameStateId: gameStateId,
 			ruleStatus: GAME_STATUS.NONE,
