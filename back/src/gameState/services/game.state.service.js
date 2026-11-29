@@ -3,6 +3,7 @@ import { setupGameJune, setupGameDebt } from '../helpers/setup.helper.js';
 import EventService from '../../event/event.service.js';
 import RulesService from '../../session/rules/rules.service.js';
 import GameStateManager from '../managers/GameStateManager.js';
+import gameQueueManager from '../managers/GameQueueManager.js';
 import { DB_EVENTS, GAME_TYPE, PLAYER_TYPE, PLAYER_STATUS, GAME_STATUS, IO, ROOMS } from '@geco/shared';
 import SessionService from '../../session/session.service.js';
 import gameTimerManager from '../managers/GameTimerManager.js';
@@ -343,17 +344,21 @@ GameStateService.loadGameStateToMemory = async (gameStateId) => {
 	return { state, rules };
 };
 
-/** Drop every in-memory trace of a game: round timer, bank timers, state payload and presence. */
+/** Drop every in-memory trace of a game (round timer, bank timers, state payload, presence) once the work already queued for it has run and flushed its events. */
 const _teardownGameState = async (gameStateId) => {
-	await gameTimerManager.stopAndRemoveTimer(gameStateId);
-	await BankStateService.stopAllTimersGame(gameStateId);
-	GameStateManager.remove(gameStateId);
-	PlayersStateConnectionManager.removeGame(gameStateId);
+	await gameQueueManager.enqueue(gameStateId, async () => {
+		await gameTimerManager.stopAndRemoveTimer(gameStateId);
+		await BankStateService.stopAllTimersGame(gameStateId);
+		GameStateManager.remove(gameStateId);
+		PlayersStateConnectionManager.removeGame(gameStateId);
+	});
 };
 
+/** Delete a game from the DB first, so nothing can reload it, then tear it down in memory. */
 GameStateService.delete = async (gameStateId) => {
+	const deleted = await GameStateModel.findByIdAndDelete(gameStateId).exec();
 	await _teardownGameState(gameStateId);
-	return await GameStateModel.findByIdAndDelete(gameStateId).exec();
+	return deleted;
 };
 
 /**
@@ -393,14 +398,16 @@ GameStateService.sweepIdleGames = async () => {
 	return evicted;
 };
 
+/** Delete every game of a session from the DB first, so nothing can reload them, then tear each one down in memory. */
 GameStateService.removeAllBySessionId = async (id) => {
 	const gameStates = await GameStateModel.find({ sessionId: id }, { _id: 1 }).lean();
+	const deleted = await GameStateModel.deleteMany({ sessionId: id }).exec();
 	for (const { _id } of gameStates) {
 		await _teardownGameState(_id.toString());
 	}
 	// Sweep any payload whose DB document was already gone before we listed them.
 	GameStateManager.clearSession(id);
-	return await GameStateModel.deleteMany({ sessionId: id }).exec();
+	return deleted;
 };
 
 GameStateService.start = async (gameStateId) => {

@@ -109,6 +109,7 @@ SessionController.getAll = async (req, res, next) => {
 		});
 	}
 };
+/** Delete a session after its games, events and surveys, so a failure midway leaves the session in place and a retry finishes the job. */
 SessionController.delete = async (req, res, next) => {
 	try {
 		//todo rules manager to delete all rules associated
@@ -118,9 +119,9 @@ SessionController.delete = async (req, res, next) => {
 			(env.geco_environment === 'production' && bcrypt.compareSync(password, env.admin_password)) ||
 			(env.geco_environment !== 'production' && password === 'admin')
 		) {
+			await GameStateService.removeAllBySessionId(sessionId);
 			await EventService.removeAllBySessionId(sessionId);
 			await SurveyService.removeAllBySessionId(sessionId);
-			await GameStateService.removeAllBySessionId(sessionId);
 			const deletedSession = await SessionService.delete(sessionId);
 			return res.status(200).json(deletedSession);
 		} else {
