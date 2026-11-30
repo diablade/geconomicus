@@ -68,5 +68,11 @@ pipeline {
                 }
             }
         }
+        stage('Modules') {
+            steps {
+                // cleanRemote vide /www, modules compris : on les redéploie juste après
+                build job: 'QA_Modules_pedago', wait: false
+            }
+        }
     }
 }
