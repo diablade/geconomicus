@@ -1180,7 +1180,12 @@ export class PlayerStateService {
 
 	/** Sets the demo board's square count, to preview each production tier. */
 	setFakeSquares(squares: number): void {
-		this.squaresSubject.next(squares);
+		this.squaresSubject.next(Math.max(0, squares));
+	}
+
+	/** Moves the demo board's square count up or down by delta, never below zero. */
+	addFakeSquares(delta: number): void {
+		this.setFakeSquares(this.squaresSubject.getValue() + delta);
 	}
 
 	setFakeCreditRemaining(remainingTime: number): void {

@@ -260,6 +260,11 @@ export class FakePlayerPanelComponent {
 		this.playerStateService.setFakeSquares(squares);
 	}
 
+	/** Adds or removes squares on the demo board, to step through the tiers one at a time. */
+	addSquares(delta: number): void {
+		this.playerStateService.addFakeSquares(delta);
+	}
+
 	setCreditRemaining(seconds: number): void {
 		this.playerStateService.setFakeCreditRemaining(seconds * 1000);
 	}

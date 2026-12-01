@@ -45,26 +45,11 @@
 		[class.landscape]="isLandscape"
 		[ngClass]="vm.avatar?.boardConf"
 		[ngStyle]="getBackgroundStyle(vm.avatar?.boardConf, vm.avatar?.boardColor)">
-		<ng-container *ngIf="vm.rules.productionTiers !== false">
-			<div class="tier-frame" [ngClass]="'tier-' + tierOf(vm.squares)" [@tierUp]="tierOf(vm.squares)"></div>
-			<div class="tier-bar" [ngClass]="'tier-' + tierOf(vm.squares)">
-				<mat-icon class="tier-bar-icon">factory</mat-icon>
-				<b>{{ vm.squares }}</b>
-				<ng-container *ngIf="nextTierOf(vm.squares) as next; else maxTier">
-					<span class="tier-bar-track"><span [style.width.%]="tierProgressOf(vm.squares)"></span></span>
-					<span class="tier-bar-next">
-						{{
-							'PLAYER.TIER_NEXT'
-								| translate: { tier: ('PLAYER.TIERS.' + next.name | translate), count: next.at }
-						}}
-					</span>
-				</ng-container>
-				<ng-template #maxTier>
-					<span class="tier-bar-next">{{ 'PLAYER.TIER_MAX' | translate }}</span>
-				</ng-template>
-				<mat-icon class="tier-bar-medal" *ngIf="tierOf(vm.squares) > 0">military_tech</mat-icon>
-			</div>
-		</ng-container>
+		<div
+			*ngIf="vm.rules.productionTiers !== false"
+			class="tier-frame"
+			[ngClass]="'tier-' + tierOf(vm.squares)"
+			[@tierUp]="tierOf(vm.squares)"></div>
 		<!-- Title bar -->
 		<!-- Portrait: avatar left, coins right -->
 		<!-- Landscape: coins top, avatar bottom -->
@@ -92,14 +77,27 @@
 			<span class="du-pop contourText" *ngIf="duPop">+1 {{ 'CURRENCY.DU' | translate }}</span>
 		</div>
 		<div class="marginArround avatar-wrap">
-			<avatar
-				[routerLink]="fakeMode ? [] : ['/avatar', sessionId, avatarIdx]"
-				[avatar]="vm.avatar"
-				[width]="'4em'"
-				[height]="'4em'"
-				[namePosition]="'right'"
-				[onlineStatus]="true"
-				[connection]="playerConnection$ | async"></avatar>
+			<div class="avatar-head" [routerLink]="fakeMode ? [] : ['/avatar', sessionId, avatarIdx]">
+				<avatar
+					[avatar]="vm.avatar"
+					[width]="'4em'"
+					[height]="'4em'"
+					[namePosition]="'none'"
+					[onlineStatus]="true"
+					[connection]="playerConnection$ | async"></avatar>
+				<div class="avatar-head-info">
+					<span class="avatar-head-name contourText">{{ vm.avatar?.name }}</span>
+					<div class="tier-chip" *ngIf="vm.rules.productionTiers !== false" [ngClass]="'tier-' + tierOf(vm.squares)">
+						<div class="tier-chip-body">
+							<span class="tier-chip-fill" [style.width.%]="tierProgressOf(vm.squares)"></span>
+							<mat-icon>factory</mat-icon>
+							<b>{{ vm.squares }}</b>
+							<span class="tier-chip-goal" *ngIf="nextTierOf(vm.squares) as next">/{{ next.at }}</span>
+						</div>
+						<span class="tier-chip-medal"><mat-icon>military_tech</mat-icon></span>
+					</div>
+				</div>
+			</div>
 		</div>
 		<div class="btn-buy">
 			<button
@@ -206,7 +204,7 @@
 		</div>
 
 		<!-- Card area (scrollable, goes edge to edge, padding accounts for fixed chrome) -->
-		<div class="card-area">
+		<div class="card-area" [class.with-tier-bar]="vm.rules.productionTiers !== false">
 			<div *ngIf="vm.gameState.status !== PLAYING" class="w-100 text-center">
 				<div class="text-center m-4 fs-1">⌛</div>
 				<div class="text-center shadowed fs-1 m-3">

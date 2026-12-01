@@ -597,75 +597,162 @@
 		animation: none;
 	}
 }
-
-.tier-bar {
-	position: fixed;
-	z-index: 10;
+.avatar-head {
 	display: flex;
 	align-items: center;
-	gap: 4px;
-	white-space: nowrap;
-	padding: 2px 6px;
-	border-radius: 999px;
-	background: rgba(0, 0, 0, 0.35);
-	backdrop-filter: blur(6px);
-	border: 1px solid rgba(255, 255, 255, 0.15);
-	color: #fff;
-	font-size: 0.75rem;
-	pointer-events: none;
+	gap: 0.5rem;
+	cursor: pointer;
 
-	mat-icon {
-		width: 16px;
-		height: 16px;
-		font-size: 16px;
-		color: var(--tier, #fff);
+	&-info {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 4px;
 	}
 
-	&-track {
-		width: 24px;
-		height: 4px;
-		border-radius: 2px;
-		background: rgba(255, 255, 255, 0.2);
+	&-name {
+		max-width: 110px;
 		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		line-height: 1.1;
+	}
+}
 
-		span {
-			display: block;
-			height: 100%;
-			background: var(--tier, #fff);
-			transition: width 0.5s ease;
+.game:not(.landscape) .card-area.with-tier-bar {
+	padding-top: calc(clamp(50px, 8vmin, 80px) + 2.5vw + 22px);
+}
+
+.tier-chip {
+	display: flex;
+	align-items: center;
+	pointer-events: none;
+
+	&-body {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 3px;
+		min-width: 74px;
+		height: 22px;
+		padding: 0 16px 0 7px;
+		border-radius: 999px;
+		overflow: hidden;
+		background: rgba(10, 10, 20, 0.55);
+		backdrop-filter: blur(6px);
+		box-shadow:
+			inset 0 0 0 1px color-mix(in srgb, var(--tier) 70%, transparent),
+			inset 0 1px 0 rgba(255, 255, 255, 0.18);
+		color: #fff;
+		font-size: 0.8rem;
+		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+
+		mat-icon,
+		b,
+		.tier-chip-goal {
+			position: relative;
+			z-index: 1;
+		}
+
+		mat-icon {
+			width: 15px;
+			height: 15px;
+			font-size: 15px;
+		}
+
+		b {
+			font-weight: 800;
+			font-size: 0.9rem;
 		}
 	}
 
-	&-next {
-		opacity: 0.75;
+	&-goal {
+		opacity: 0.7;
 		font-size: 0.7rem;
+	}
+
+	&-fill {
+		position: absolute;
+		inset: 0 auto 0 0;
+		background: linear-gradient(90deg, color-mix(in srgb, var(--tier) 25%, transparent), var(--tier));
+		opacity: 0.75;
+		transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+			background-size: 250% 100%;
+			animation: tier-chip-shine 3.5s ease-in-out infinite;
+		}
+	}
+
+	&-medal {
+		position: relative;
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		margin-left: -14px;
+		border-radius: 50%;
+		background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), transparent 55%), var(--tier);
+		box-shadow:
+			0 2px 6px rgba(0, 0, 0, 0.5),
+			inset 0 0 0 2px rgba(0, 0, 0, 0.25);
+		color: rgba(0, 0, 0, 0.6);
+
+		mat-icon {
+			width: 18px;
+			height: 18px;
+			font-size: 18px;
+		}
+	}
+
+	&.tier-0 {
+		--tier: rgba(255, 255, 255, 0.55);
+	}
+
+	&.tier-0 .tier-chip-medal {
+		background: rgba(10, 10, 20, 0.55);
+		box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+		color: rgba(255, 255, 255, 0.35);
 	}
 
 	&.tier-4,
 	&.tier-5,
 	&.tier-6 {
-		.tier-bar-medal {
+		.tier-chip-medal {
 			background: var(--tier-metal);
-			-webkit-background-clip: text;
-			background-clip: text;
-			color: transparent;
+			background-size: 300% 300%;
+			animation: tier-sheen 9s ease-in-out infinite;
+			box-shadow:
+				0 2px 8px rgba(0, 0, 0, 0.55),
+				0 0 10px var(--tier-glow),
+				inset 0 0 0 2px rgba(255, 255, 255, 0.35),
+				inset 0 0 0 3px rgba(0, 0, 0, 0.3);
 		}
 	}
-}
 
-.game:not(.landscape) .tier-bar {
-	top: 22px;
-	left: 50%;
-	transform: translateX(-50%);
-
-	@media (max-width: 480px) {
-		left: calc(max(20px, env(safe-area-inset-left)) + 4rem + 8px);
-		transform: none;
+	&.tier-6 .tier-chip-medal {
+		animation-duration: 5s;
 	}
 }
 
-.game.landscape .tier-bar {
-	top: 50%;
-	left: max(20px, env(safe-area-inset-left));
-	transform: translateY(-50%);
+@keyframes tier-chip-shine {
+	0% {
+		background-position: 150% 0;
+	}
+	60%,
+	100% {
+		background-position: -100% 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tier-chip-fill::after,
+	.tier-chip-medal {
+		animation: none !important;
+	}
 }

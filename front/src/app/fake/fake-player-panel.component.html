@@ -41,6 +41,8 @@
 		<button type="button" class="fake-btn" *ngFor="let tier of productionTiers" (click)="setSquares(tier.squares)">
 			{{ tier.icon }} {{ tier.squares }}
 		</button>
+		<button type="button" class="fake-btn" (click)="addSquares(-1)">➖ 1</button>
+		<button type="button" class="fake-btn" (click)="addSquares(1)">➕ 1</button>
 	</div>
 
 	<div class="fake-section">
