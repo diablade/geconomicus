@@ -63,6 +63,10 @@
 		}
 	}
 
+	&.embedded {
+		padding: 0;
+	}
+
 	&.collapsed {
 		padding: 12px 0;
 		.ev2-head {
@@ -125,6 +129,9 @@
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 8px;
+		&.single {
+			grid-template-columns: 1fr;
+		}
 		label {
 			font-size: 11px;
 			color: #fff;

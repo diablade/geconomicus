@@ -21,9 +21,13 @@ import { SeizureDialogComponent } from '../dialogs/seizure-dialog/seizure-dialog
 import { ReJoinQrDialogComponent } from '../dialogs/re-join-qr-dialog/re-join-qr-dialog.component';
 import { AssistModeDialogComponent } from '../dialogs/assist-mode-dialog/assist-mode-dialog.component';
 import { formatAvatarCode } from '../services/avatarCode';
+import { EventService } from '../services/api/event.service';
+import { GecoEventV2 } from '../models/geco-event';
+import { LifeRef } from '../services/session-results.service';
 
 type SortKey = 'coins' | 'cards' | 'name';
 type ViewMode = 'table' | 'boards';
+type SideTab = 'rules' | 'events';
 
 const VIEW_MODE_STORAGE_KEY = 'geco-table-board-view';
 
@@ -50,6 +54,7 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 	protected readonly PRISON = PLAYER_STATUS.PRISON;
 	protected readonly DECOTE = SEIZURE_TYPE.DECOTE;
 	protected readonly getActionIcon = getActionIcon;
+	protected readonly LEVEL_EMOJIS = ['🟥', '🟨', '🟩', '🟦'];
 	faCircleInfo = faCircleInfo;
 
 	getBackgroundStyle = getBackgroundStyle;
@@ -62,8 +67,15 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 	sortBy$ = new BehaviorSubject<SortKey>('coins');
 	viewMode: ViewMode = localStorage.getItem(VIEW_MODE_STORAGE_KEY) === 'boards' ? 'boards' : 'table';
 	decksOpen = true;
-	rulesOpen = true;
 	bankOpen = true;
+
+	sideTab: SideTab | null = null;
+	lastSideTab: SideTab = 'events';
+	events: GecoEventV2[] = [];
+	eventsLoaded = false;
+	unreadEvents = 0;
+	lives: LifeRef[] = [];
+	private livesKey = '';
 
 	masterConnection$ = this.gameStateService.masterConnection$;
 	minutes$ = this.gameStateService.minutes$;
@@ -158,6 +170,7 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 		private i18nService: I18nService,
 		private snackbarService: SnackbarService,
 		private dialog: MatDialog,
+		private eventService: EventService,
 	) {
 		this.i18nService.loadNamespace('action');
 		this.i18nService.loadNamespace('master');
@@ -177,6 +190,14 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 		// Keep a local avatar list for snackbar naming.
 		this.subscription.add(this.gameStateService.session$.subscribe((s) => (this.avatars = s?.avatars ?? [])));
 
+		this.subscription.add(
+			this.gameStateService.liveEvents$.subscribe((incoming) => {
+				const added = this.mergeEvents(incoming);
+				if (this.sideTab !== 'events') this.unreadEvents += added;
+			}),
+		);
+		this.subscription.add(this.rows$.subscribe((rows) => this.updateLives(rows)));
+
 		// Announce each death/reincarnation to the animator.
 		this.subscription.add(
 			this.gameStateService.reincarnation$.subscribe((e) => {
@@ -190,6 +211,58 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 		this.gameStateService.leaveRooms();
 		this.gameStateService.offAll();
 		if (this.subscription) this.subscription.unsubscribe();
+	}
+
+	/** Opens the side panel on a tab, fetching the game's past events the first time Events is shown. */
+	openSide(tab: SideTab): void {
+		this.sideTab = tab;
+		this.lastSideTab = tab;
+		if (tab !== 'events') return;
+		this.unreadEvents = 0;
+		if (this.eventsLoaded) return;
+		this.eventsLoaded = true;
+		this.eventService.getByGameStateId(this.gameStateId).subscribe((events) => this.mergeEvents(events));
+	}
+
+	/** Closes the side panel. */
+	closeSide(): void {
+		this.sideTab = null;
+	}
+
+	/**
+	 * Adds events not seen yet (by `_id`) and keeps the list newest first.
+	 * @returns how many events were new
+	 */
+	private mergeEvents(incoming: GecoEventV2[]): number {
+		const known = new Set(this.events.map((e) => String(e._id)));
+		const fresh = incoming.filter((e) => !known.has(String(e._id)));
+		if (!fresh.length) return 0;
+		this.events = [...this.events, ...fresh].sort(
+			(a, b) => new Date(b.at).getTime() - new Date(a.at).getTime() || String(b._id).localeCompare(String(a._id)),
+		);
+		return fresh.length;
+	}
+
+	/** Rebuilds the lives the events panel names actors with, only when a life was added or renamed. */
+	private updateLives(rows: TableRow[]): void {
+		const sorted = [...rows].sort((a, b) => a.idx - b.idx);
+		const key = sorted.map((r) => `${r.idx}:${r.avatar?.name}:${r.status}`).join('|');
+		if (key === this.livesKey) return;
+		this.livesKey = key;
+		const ordinals = new Map<number, number>();
+		this.lives = sorted.map((r) => {
+			const ordinal = (ordinals.get(r.avatarIdx) ?? 0) + 1;
+			ordinals.set(r.avatarIdx, ordinal);
+			return {
+				idx: r.idx,
+				avatarIdx: r.avatarIdx,
+				name: r.avatar?.name || `#${r.avatarIdx}`,
+				color: '#888888',
+				ordinal,
+				status: String(r.status ?? ''),
+				gameStateId: this.gameStateId,
+			};
+		});
 	}
 
 	/** mm:ss (or ss) countdown label for the next scheduled death. */

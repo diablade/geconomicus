@@ -1,7 +1,7 @@
 <ng-container *ngIf="vm$ | async as vm">
 	<div class="bgFixedLayer" [ngClass]="vm.rules.typeMoney === JUNE ? 'juneBg' : 'debtBg'"></div>
 	<div class="tableBoard h-100 aboveBg light-bg">
-		<div class="h-100 overflow-auto px-2 pb-4 d-flex flex-column">
+		<div class="boardScroll h-100 overflow-auto px-2 pb-4 d-flex flex-column">
 			<!-- ── Header ── -->
 			<header class="frame frame-glass topbar">
 				<div class="topbar-left">
@@ -37,10 +37,28 @@
 				</div>
 				<div class="topbar-actions">
 					<online-status [connection]="(masterConnection$ | async) || null"></online-status>
-					<button mat-stroked-button class="box-shadowed blur whiteBtn" (click)="refresh()">
-						🔄️ {{ 'TABLE.REFRESH_VIEW' | translate }}
+					<button
+						mat-icon-button
+						class="box-shadowed blur whiteBtn"
+						[matTooltip]="'TABLE.REFRESH_VIEW' | translate"
+						[attr.aria-label]="'TABLE.REFRESH_VIEW' | translate"
+						(click)="refresh()">
+						<mat-icon>refresh</mat-icon>
 					</button>
 					<app-language-btn [short]="true"></app-language-btn>
+					<button
+						*ngIf="!sideTab"
+						mat-icon-button
+						class="box-shadowed blur whiteBtn"
+						[matTooltip]="'TABLE.RULES_AND_EVENTS' | translate"
+						[attr.aria-label]="'TABLE.RULES_AND_EVENTS' | translate"
+						[matBadge]="unreadEvents"
+						[matBadgeHidden]="!unreadEvents"
+						matBadgeColor="warn"
+						matBadgeSize="small"
+						(click)="openSide(lastSideTab)">
+						<mat-icon>view_sidebar</mat-icon>
+					</button>
 				</div>
 			</header>
 
@@ -105,236 +123,30 @@
 			</div>
 
 			<div class="boardLayout flex-grow-1 mt-2">
-				<!-- ── Rules: vertical panel on the right ── -->
-				<div class="rulesPanel frame frame-glass" [class.rulesCollapsed]="!rulesOpen">
-					<button class="panelHead" type="button" (click)="rulesOpen = !rulesOpen">
-						<span class="panelTitle contourText ombreText">
-							<span>{{ rulesOpen ? '▾ ' : '▸ ' }}</span>
-							{{ 'TABLE.RULES_AND_PARAMS' | translate }}
-						</span>
-					</button>
-					<div class="rulesGrid" *ngIf="rulesOpen">
-						<div class="ruleGroup">
-							<div class="ruleTitle">🎲 {{ 'TABLE.GAME' | translate }}</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.STATUS' | translate }}</span>
-								<b>{{ vm.gameState.status }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.ROUND' | translate }}</span>
-								<b>
-									{{ vm.rules.roundMax }} &middot; {{ vm.rules.roundMinutes }}
-									{{ 'TABLE.MIN' | translate }}
-								</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.AUTO_DEATH' | translate }}</span>
-								<b>
-									{{ (vm.rules.autoDeath ? 'TABLE.YES' : 'TABLE.NO') | translate }} &middot;
-									{{ vm.rules.deathPassTimer }} {{ 'TABLE.MIN' | translate }}
-								</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.SURVEY' | translate }}</span>
-								<b>{{ (vm.rules.surveyEnabled ? 'TABLE.ENABLED' : 'TABLE.DISABLED') | translate }}</b>
-							</div>
-						</div>
-
-						<div class="ruleGroup">
-							<div class="ruleTitle">🀄 {{ 'TABLE.CARDS_AND_PRODUCTION' | translate }}</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.CARDS_TO_PRODUCE' | translate }}</span>
-								<b>{{ vm.rules.amountCardsForProd }} {{ 'TABLE.IDENTICAL' | translate }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.INITIAL_DISTRIBUTION' | translate }}</span>
-								<b>{{ vm.rules.distribInitCards }} {{ 'TABLE.CARDS' | translate }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.UNEQUAL_CARDS_START' | translate }}</span>
-								<b>
-									{{ (vm.rules.inequalityCards ? 'TABLE.YES' : 'TABLE.NO') | translate }} &middot;
-									{{ vm.rules.pctPoorCards }}% / {{ vm.rules.pctRichCards }}%
-								</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.LETTERS' | translate }}</span>
-								<b>
-									{{
-										vm.rules.generateLettersAuto
-											? ('TABLE.AUTO' | translate)
-											: vm.rules.generateLettersInDeck
-									}}
-									&middot; {{ vm.rules.generatedIdenticalLetters }}
-									{{ 'TABLE.IDENTICAL' | translate }}
-								</b>
-							</div>
-						</div>
-
-						<div class="ruleGroup">
-							<div class="ruleTitle">💶 {{ 'TABLE.LEVEL_PRICES' | translate }}</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.LEVEL' | translate }} 1</span>
-								<b>{{ vm.rules.priceWeight1 }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.LEVEL' | translate }} 2</span>
-								<b>{{ vm.rules.priceWeight2 }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.LEVEL' | translate }} 3</span>
-								<b>{{ vm.rules.priceWeight3 }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.LEVEL' | translate }} 4</span>
-								<b>{{ vm.rules.priceWeight4 }}</b>
-							</div>
-						</div>
-
-						<div class="ruleGroup">
-							<div class="ruleTitle">⚡ {{ 'TABLE.ACTIONS_COST' | translate }}</div>
-							<div class="ruleRow" *ngFor="let action of vm.rules.actions">
-								<ng-container *ngIf="action.enabled">
-									<span>{{ getActionIcon(action.key) }} {{ action.labelKey | translate }}</span>
-									<b>⚡ {{ action.cost }}</b>
-								</ng-container>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.STARTING_TOKENS' | translate }}</span>
-								<b>⚡ {{ vm.rules.startingTokens }}</b>
-							</div>
-						</div>
-
-						<div class="ruleGroup" *ngIf="vm.rules.typeMoney === DEBT">
-							<div class="ruleTitle">🏦 {{ 'TABLE.BANK_AND_CREDIT' | translate }}</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.DEFAULT_CREDIT' | translate }}</span>
-								<b>
-									{{ vm.rules.defaultCreditAmount }} + {{ vm.rules.defaultInterestAmount }}
-									{{ 'TABLE.INTEREST' | translate }}
-								</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.CREDIT_DURATION' | translate }}</span>
-								<b>{{ vm.rules.durationCredit }} {{ 'TABLE.MIN' | translate }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.PRISON' | translate }}</span>
-								<b>{{ vm.rules.timerPrison }} {{ 'TABLE.MIN' | translate }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.SEIZURE' | translate }}</span>
-								<b>
-									{{
-										vm.rules.seizureType === DECOTE
-											? ('TABLE.DECOTE' | translate)
-											: ('TABLE.FEES' | translate)
-									}}
-									{{
-										vm.rules.seizureType === DECOTE
-											? vm.rules.seizureDecote + '%'
-											: vm.rules.seizureCosts
-									}}
-								</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'OPTION.AUTO_SEIZURE' | translate }}</span>
-								<b>{{ (vm.rules.autoSeizure ? 'TABLE.YES' : 'TABLE.NO') | translate }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'OPTION.AUTO_BANK' | translate }}</span>
-								<b>{{ (vm.rules.autoBank ? 'TABLE.YES' : 'TABLE.NO') | translate }}</b>
-							</div>
-							<ng-container *ngIf="vm.rules.autoBank">
-								<div class="ruleRow">
-									<span>{{ 'OPTION.BANK_PROFILE' | translate }}</span>
-									<b>{{ 'OPTION.PROFILE_' + vm.rules.bankProfile.toUpperCase() | translate }}</b>
-								</div>
-								<div class="ruleRow" *ngFor="let tier of vm.rules.rateSchedule">
-									<span>&lt; {{ tier.threshold }}</span>
-									<b>{{ tier.amount }} + {{ tier.interest }} {{ 'TABLE.INTEREST' | translate }}</b>
+				<div class="gamePanel">
+					<div class="decksPanel frame frame-glass">
+						<div class="panelHeadRow">
+							<button
+								class="panelHead"
+								type="button"
+								[attr.aria-expanded]="decksOpen"
+								(click)="decksOpen = !decksOpen">
+								<span class="panelTitle contourText ombreText">
+									<span>{{ decksOpen ? '▾ ' : '▸ ' }}</span>
+									🀄 {{ 'TABLE.DECKS' | translate }}
+								</span>
+							</button>
+							<ng-container *ngIf="!decksOpen">
+								<div
+									class="chip frame frame-glass"
+									*ngFor="let deck of vm.decks; let i = index"
+									[matTooltip]="('TABLE.LEVEL' | translate) + ' ' + (i + 1)">
+									{{ LEVEL_EMOJIS[i] }}
+									<b>{{ deck.length }}</b>
+									{{ 'TABLE.CARDS' | translate }}
 								</div>
 							</ng-container>
 						</div>
-
-						<div class="ruleGroup" *ngIf="vm.rules.typeMoney === DEBT">
-							<div class="ruleTitle">📊 {{ 'TABLE.BANK_ACCOUNTS' | translate }}</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.MONETARY_MASS_LABEL' | translate }}</span>
-								<b>{{ vm.gameState.currentMassMonetary | number: '1.2-2' }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.INTERESTS_EARNED' | translate }}</span>
-								<b>{{ vm.gameState.bankInterestEarned }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.GOODS_SEIZED_LABEL' | translate }}</span>
-								<b>{{ vm.gameState.bankGoodsEarned }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.MONEY_LOST' | translate }}</span>
-								<b>{{ vm.gameState.bankMoneyLost }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.MONEY_DESTROYED' | translate }}</span>
-								<b>{{ vm.gameState.bankMoneyDestroyed }}</b>
-							</div>
-						</div>
-
-						<div class="ruleGroup" *ngIf="vm.rules.typeMoney === JUNE">
-							<div class="ruleTitle">☀️ {{ 'TABLE.FREE_MONEY' | translate }}</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.CURRENT_DU' | translate }}</span>
-								<b>{{ vm.gameState.currentDU | number: '1.2-2' }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.GROWTH_RATE' | translate }}</span>
-								<b>{{ vm.rules.tauxCroissance }} %</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.STARTING_COINS' | translate }}</span>
-								<b>{{ vm.rules.startAmountCoins }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.UNEQUAL_START' | translate }}</span>
-								<b>
-									{{ (vm.rules.inequalityStart ? 'TABLE.YES' : 'TABLE.NO') | translate }} &middot;
-									{{ vm.rules.pctPoor }}% / {{ vm.rules.pctRich }}%
-								</b>
-							</div>
-						</div>
-
-						<div class="ruleGroup">
-							<div class="ruleTitle">ℹ️ {{ 'TABLE.SESSION' | translate }}</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.NAME' | translate }}</span>
-								<b>{{ vm.session.name }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.ANIMATOR' | translate }}</span>
-								<b>{{ vm.session.animator }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.LOCATION' | translate }}</span>
-								<b>{{ vm.session.location }}</b>
-							</div>
-							<div class="ruleRow">
-								<span>{{ 'TABLE.CODE' | translate }}</span>
-								<b>{{ vm.session.shortId }}</b>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="gamePanel">
-					<div class="decksPanel frame frame-glass">
-						<button class="panelHead" type="button" (click)="decksOpen = !decksOpen">
-							<span class="panelTitle contourText ombreText">
-								<span>
-									{{ decksOpen ? '▾ ' : '▸ ' }}
-								</span>
-								{{ 'TABLE.DECKS' | translate }}
-							</span>
-						</button>
 						<div class="decksRow" *ngIf="decksOpen">
 							<div *ngIf="vm.decks.length <= 0">
 								{{ 'TABLE.NO_DECKS' | translate }}
@@ -367,13 +179,17 @@
 
 					<!-- ── Bank frame: global bank interventions (debt game only) ── -->
 					<div class="bankPanel frame frame-glass" *ngIf="vm.rules.typeMoney === DEBT">
-						<button class="panelHead" type="button" (click)="bankOpen = !bankOpen">
-							<span class="panelTitle contourText ombreText">
-								<span>{{ bankOpen ? '▾ ' : '▸ ' }}</span>
-								🏦 {{ 'MASTER.BANK_BTN' | translate }}
-							</span>
-						</button>
-						<div class="d-flex flex-row flex-wrap gap-2 mt-2">
+						<div class="panelHeadRow">
+							<button
+								class="panelHead"
+								type="button"
+								[attr.aria-expanded]="bankOpen"
+								(click)="bankOpen = !bankOpen">
+								<span class="panelTitle contourText ombreText">
+									<span>{{ bankOpen ? '▾ ' : '▸ ' }}</span>
+									🏦 {{ 'MASTER.BANK_BTN' | translate }}
+								</span>
+							</button>
 							<div
 								class="chip frame frame-glass"
 								[class.good]="vm.avgCurrency >= 2"
@@ -659,6 +475,264 @@
 				</div>
 			</div>
 		</div>
+			<div class="sideBackdrop" *ngIf="sideTab" (click)="closeSide()"></div>
+			<aside class="sidePanel frame frame-glass" *ngIf="sideTab">
+				<div class="sideHead">
+					<div class="viewToggle frame frame-glass" role="tablist">
+						<button
+							type="button"
+							role="tab"
+							[attr.aria-selected]="sideTab === 'rules'"
+							[class.active]="sideTab === 'rules'"
+							(click)="openSide('rules')">
+							📋 {{ 'TABLE.RULES' | translate }}
+						</button>
+						<button
+							type="button"
+							role="tab"
+							[attr.aria-selected]="sideTab === 'events'"
+							[class.active]="sideTab === 'events'"
+							(click)="openSide('events')">
+							📜 {{ 'TABLE.EVENTS' | translate }}
+							<span class="unreadBadge" *ngIf="unreadEvents">{{ unreadEvents }}</span>
+						</button>
+					</div>
+					<button
+						mat-icon-button
+						type="button"
+						[matTooltip]="'CLOSE' | translate"
+						[attr.aria-label]="'CLOSE' | translate"
+						(click)="closeSide()">
+						<mat-icon>close</mat-icon>
+					</button>
+				</div>
+				<div class="rulesGrid" *ngIf="sideTab === 'rules'">
+					<div class="ruleGroup">
+						<div class="ruleTitle">🎲 {{ 'TABLE.GAME' | translate }}</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.STATUS' | translate }}</span>
+							<b>{{ vm.gameState.status }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.ROUND' | translate }}</span>
+							<b>
+								{{ vm.rules.roundMax }} &middot; {{ vm.rules.roundMinutes }}
+								{{ 'TABLE.MIN' | translate }}
+							</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.AUTO_DEATH' | translate }}</span>
+							<b>
+								{{ (vm.rules.autoDeath ? 'TABLE.YES' : 'TABLE.NO') | translate }} &middot;
+								{{ vm.rules.deathPassTimer }} {{ 'TABLE.MIN' | translate }}
+							</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.SURVEY' | translate }}</span>
+							<b>{{ (vm.rules.surveyEnabled ? 'TABLE.ENABLED' : 'TABLE.DISABLED') | translate }}</b>
+						</div>
+					</div>
+
+					<div class="ruleGroup">
+						<div class="ruleTitle">🀄 {{ 'TABLE.CARDS_AND_PRODUCTION' | translate }}</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.CARDS_TO_PRODUCE' | translate }}</span>
+							<b>{{ vm.rules.amountCardsForProd }} {{ 'TABLE.IDENTICAL' | translate }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.INITIAL_DISTRIBUTION' | translate }}</span>
+							<b>{{ vm.rules.distribInitCards }} {{ 'TABLE.CARDS' | translate }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.UNEQUAL_CARDS_START' | translate }}</span>
+							<b>
+								{{ (vm.rules.inequalityCards ? 'TABLE.YES' : 'TABLE.NO') | translate }} &middot;
+								{{ vm.rules.pctPoorCards }}% / {{ vm.rules.pctRichCards }}%
+							</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.LETTERS' | translate }}</span>
+							<b>
+								{{
+									vm.rules.generateLettersAuto
+										? ('TABLE.AUTO' | translate)
+										: vm.rules.generateLettersInDeck
+								}}
+								&middot; {{ vm.rules.generatedIdenticalLetters }}
+								{{ 'TABLE.IDENTICAL' | translate }}
+							</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'OPTION.LATENT_SQUARES' | translate }}</span>
+							<b>
+								{{ (vm.rules.latentSquares ? 'TABLE.YES' : 'TABLE.NO') | translate }}
+								<ng-container *ngIf="vm.rules.latentSquares">
+									&middot; {{ vm.rules.latentSquaresPct }}%
+								</ng-container>
+							</b>
+						</div>
+					</div>
+
+					<div class="ruleGroup">
+						<div class="ruleTitle">💶 {{ 'TABLE.LEVEL_PRICES' | translate }}</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.LEVEL' | translate }} 1</span>
+							<b>{{ vm.rules.priceWeight1 }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.LEVEL' | translate }} 2</span>
+							<b>{{ vm.rules.priceWeight2 }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.LEVEL' | translate }} 3</span>
+							<b>{{ vm.rules.priceWeight3 }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.LEVEL' | translate }} 4</span>
+							<b>{{ vm.rules.priceWeight4 }}</b>
+						</div>
+					</div>
+
+					<div class="ruleGroup">
+						<div class="ruleTitle">⚡ {{ 'TABLE.ACTIONS_COST' | translate }}</div>
+						<div class="ruleRow" *ngFor="let action of vm.rules.actions">
+							<ng-container *ngIf="action.enabled">
+								<span>{{ getActionIcon(action.key) }} {{ action.labelKey | translate }}</span>
+								<b>⚡ {{ action.cost }}</b>
+							</ng-container>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.STARTING_TOKENS' | translate }}</span>
+							<b>⚡ {{ vm.rules.startingTokens }}</b>
+						</div>
+					</div>
+
+					<div class="ruleGroup" *ngIf="vm.rules.typeMoney === DEBT">
+						<div class="ruleTitle">🏦 {{ 'TABLE.BANK_AND_CREDIT' | translate }}</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.DEFAULT_CREDIT' | translate }}</span>
+							<b>
+								{{ vm.rules.defaultCreditAmount }} + {{ vm.rules.defaultInterestAmount }}
+								{{ 'TABLE.INTEREST' | translate }}
+							</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.CREDIT_DURATION' | translate }}</span>
+							<b>{{ vm.rules.durationCredit }} {{ 'TABLE.MIN' | translate }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.PRISON' | translate }}</span>
+							<b>{{ vm.rules.timerPrison }} {{ 'TABLE.MIN' | translate }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.SEIZURE' | translate }}</span>
+							<b>
+								{{
+									vm.rules.seizureType === DECOTE
+										? ('TABLE.DECOTE' | translate)
+										: ('TABLE.FEES' | translate)
+								}}
+								{{
+									vm.rules.seizureType === DECOTE
+										? vm.rules.seizureDecote + '%'
+										: vm.rules.seizureCosts
+								}}
+							</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'OPTION.AUTO_SEIZURE' | translate }}</span>
+							<b>{{ (vm.rules.autoSeizure ? 'TABLE.YES' : 'TABLE.NO') | translate }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'OPTION.AUTO_BANK' | translate }}</span>
+							<b>{{ (vm.rules.autoBank ? 'TABLE.YES' : 'TABLE.NO') | translate }}</b>
+						</div>
+						<ng-container *ngIf="vm.rules.autoBank">
+							<div class="ruleRow">
+								<span>{{ 'OPTION.BANK_PROFILE' | translate }}</span>
+								<b>{{ 'OPTION.PROFILE_' + vm.rules.bankProfile.toUpperCase() | translate }}</b>
+							</div>
+							<div class="ruleRow" *ngFor="let tier of vm.rules.rateSchedule">
+								<span>&lt; {{ tier.threshold }}</span>
+								<b>{{ tier.amount }} + {{ tier.interest }} {{ 'TABLE.INTEREST' | translate }}</b>
+							</div>
+						</ng-container>
+					</div>
+
+					<div class="ruleGroup" *ngIf="vm.rules.typeMoney === DEBT">
+						<div class="ruleTitle">📊 {{ 'TABLE.BANK_ACCOUNTS' | translate }}</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.MONETARY_MASS_LABEL' | translate }}</span>
+							<b>{{ vm.gameState.currentMassMonetary | number: '1.2-2' }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.INTERESTS_EARNED' | translate }}</span>
+							<b>{{ vm.gameState.bankInterestEarned }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.GOODS_SEIZED_LABEL' | translate }}</span>
+							<b>{{ vm.gameState.bankGoodsEarned }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.MONEY_LOST' | translate }}</span>
+							<b>{{ vm.gameState.bankMoneyLost }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.MONEY_DESTROYED' | translate }}</span>
+							<b>{{ vm.gameState.bankMoneyDestroyed }}</b>
+						</div>
+					</div>
+
+					<div class="ruleGroup" *ngIf="vm.rules.typeMoney === JUNE">
+						<div class="ruleTitle">☀️ {{ 'TABLE.FREE_MONEY' | translate }}</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.CURRENT_DU' | translate }}</span>
+							<b>{{ vm.gameState.currentDU | number: '1.2-2' }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.GROWTH_RATE' | translate }}</span>
+							<b>{{ vm.rules.tauxCroissance }} %</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.STARTING_COINS' | translate }}</span>
+							<b>{{ vm.rules.startAmountCoins }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.UNEQUAL_START' | translate }}</span>
+							<b>
+								{{ (vm.rules.inequalityStart ? 'TABLE.YES' : 'TABLE.NO') | translate }} &middot;
+								{{ vm.rules.pctPoor }}% / {{ vm.rules.pctRich }}%
+							</b>
+						</div>
+					</div>
+
+					<div class="ruleGroup">
+						<div class="ruleTitle">ℹ️ {{ 'TABLE.SESSION' | translate }}</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.NAME' | translate }}</span>
+							<b>{{ vm.session.name }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.ANIMATOR' | translate }}</span>
+							<b>{{ vm.session.animator }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.LOCATION' | translate }}</span>
+							<b>{{ vm.session.location }}</b>
+						</div>
+						<div class="ruleRow">
+							<span>{{ 'TABLE.CODE' | translate }}</span>
+							<b>{{ vm.session.shortId }}</b>
+						</div>
+					</div>
+				</div>
+				<app-events-v2
+					*ngIf="sideTab === 'events'"
+					class="sideEvents"
+					[events]="events"
+					[players]="lives"
+					[embedded]="true"></app-events-v2>
+			</aside>
 	</div>
 
 	<!-- Shared per-player action menu (avatar trigger, both layouts) -->

@@ -16,8 +16,8 @@ export class Rules {
 	inequalityCards = false;
 	pctRichCards = 10;
 	pctPoorCards = 0;
-	latentSquares = false;
-	latentSquaresPct = 0;
+	latentSquares = true;
+	latentSquaresPct = 30;
 	surveyEnabled = false;
 	roundMax = 0;
 	roundMinutes = 0;

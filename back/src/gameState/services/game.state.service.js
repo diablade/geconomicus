@@ -31,6 +31,8 @@ const DEATH_INTERVAL = 4;
 const MAX_BUFFERED_EVENTS = 5000;
 const IDLE_EVICTION_MS = 30 * minute;
 
+GameStateManager.onAfterMutation((entry) => EventService.broadcast(entry.events));
+
 /**
  * Persist a resident game and drain its buffered events. Must be called under the game's queue.
  *

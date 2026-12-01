@@ -3,6 +3,7 @@
 		"TITLE": "Events",
 		"CREATE_GAME": "Game created",
 		"NEW_PLAYER": "New player",
+		"CHARACTER": "PLAYER",
 		"FROM": "FROM",
 		"TO": "TO",
 		"BUYER": "Buyer",

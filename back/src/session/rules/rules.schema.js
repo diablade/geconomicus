@@ -21,7 +21,7 @@ let RulesSchema = new Schema(
 		inequalityCards: { type: Boolean, required: true, default: false },
 		pctRichCards: { type: Number, required: true, default: 10 },
 		pctPoorCards: { type: Number, required: true, default: 0 },
-		latentSquares: { type: Boolean, required: true, default: false },
+		latentSquares: { type: Boolean, required: true, default: true },
 		latentSquaresPct: { type: Number, required: true, default: 30 },
 		surveyEnabled: { type: Boolean, required: true, default: true },
 		roundMinutes: { type: Number, required: true, default: 20 },

@@ -28,7 +28,7 @@ export const sanitize = {
 			inequalityCards: Joi.boolean().default(false),
 			pctRichCards: Joi.number().min(0).max(100).default(10),
 			pctPoorCards: Joi.number().min(0).max(100).default(0),
-			latentSquares: Joi.boolean().default(false),
+			latentSquares: Joi.boolean().default(true),
 			latentSquaresPct: Joi.number().min(0).max(100).default(30),
 			surveyEnabled: Joi.boolean().default(true),
 			roundMax: Joi.number().default(1),

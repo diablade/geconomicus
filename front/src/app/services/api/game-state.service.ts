@@ -26,6 +26,7 @@ import { SnackbarService } from '../snackbar.service';
 import { I18nService } from '../i18n.service';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
+import { GecoEventV2 } from '../../models/geco-event';
 
 @Injectable({
 	providedIn: 'root',
@@ -94,6 +95,8 @@ export class GameStateService {
 	// Emitted (to the animator cockpit) when a player dies and is reborn.
 	private reincarnationSubject = new Subject<{ avatarIdx: number; oldPlayerStateIdx: number; newPlayerStateIdx: number }>();
 	reincarnation$ = this.reincarnationSubject.asObservable();
+	private liveEventsSubject = new Subject<GecoEventV2[]>();
+	liveEvents$ = this.liveEventsSubject.asObservable();
 
 	private sessionId = '';
 	private gameStateId = '';
@@ -292,6 +295,10 @@ export class GameStateService {
 				}
 				return c;
 			});
+		});
+
+		this.wsService.on(IO.EVENT, (events: GecoEventV2 | GecoEventV2[]) => {
+			this.liveEventsSubject.next(([] as GecoEventV2[]).concat(events));
 		});
 
 		this.wsService.on(IO.PLAYER.REINCARNATED, (event: any) => {
@@ -521,6 +528,7 @@ export class GameStateService {
 		this.wsService.off(IO.PLAYER.PRISON_ENDED);
 		this.wsService.off(IO.PLAYER.STATE_SYNC);
 		this.wsService.off(IO.DECKS_STATE_SYNC);
+		this.wsService.off(IO.EVENT);
 	}
 
 	create(sessionId: string, ruleIdx: number): Observable<any> {

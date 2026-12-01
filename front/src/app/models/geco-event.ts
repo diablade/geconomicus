@@ -186,12 +186,14 @@ export interface EventFilter {
 	group: EventGroup;
 	emitter: string | null; // playerStateIdx / 'bank' / null = all
 	receiver: string | null;
+	characterLives: string[] | null;
 }
 
 /**
  * Apply the events panel's filter chips, testing group membership rather than equality.
  * Session-scoped events carry no gameStateId (session-started / -ended) and stay visible
  * under either game. Ids are compared as strings — they reach the client from two routes.
+ * `characterLives` keeps what any life of one character emitted or received, from or to anyone.
  */
 export function filterEvents(events: GecoEventV2[], f: EventFilter): GecoEventV2[] {
 	const sameId = (a?: string | null, b?: string | null) => String(a ?? '') === String(b ?? '');
@@ -200,6 +202,7 @@ export function filterEvents(events: GecoEventV2[], f: EventFilter): GecoEventV2
 			(!f.gameStateId || !ev.gameStateId || sameId(ev.gameStateId, f.gameStateId)) &&
 			(f.group === EVENT_GROUP.ALL || groupsOfEvent(ev.typeEvent).includes(f.group)) &&
 			(!f.emitter || sameId(ev.emitter, f.emitter)) &&
-			(!f.receiver || sameId(ev.receiver, f.receiver))
+			(!f.receiver || sameId(ev.receiver, f.receiver)) &&
+			(!f.characterLives || f.characterLives.some((idx) => sameId(ev.emitter, idx) || sameId(ev.receiver, idx)))
 	);
 }

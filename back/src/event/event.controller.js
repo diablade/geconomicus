@@ -1,5 +1,6 @@
 import EventService from './event.service.js';
 import log from '#config/log';
+import GameStateManager from '../gameState/managers/GameStateManager.js';
 
 const EventController = {};
 /**
@@ -30,7 +31,7 @@ EventController.getBySessionId = async (req, res) => {
 };
 
 /**
- * @description Get all events for a session and game
+ * @description Get all events of a game, the ones still buffered in memory included
  * @route GET /api/events/session/:sessionId/game/:gameStateId
  * @access Private
  */
@@ -39,7 +40,8 @@ EventController.getByGameStateId = async (req, res) => {
         const {
             gameStateId
         } = req.params;
-        const events = await EventService.getByGameStateId(gameStateId);
+        const persisted = await EventService.getByGameStateId(gameStateId);
+        const events = persisted.concat(GameStateManager.get(gameStateId)?.events ?? []);
         return res.status(200).json({
             count: events.length,
             data: events

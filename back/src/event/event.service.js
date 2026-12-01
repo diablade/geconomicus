@@ -2,8 +2,28 @@ import EventModel from './event.model.js';
 import mongoose from 'mongoose';
 import log from '#config/log';
 import LkGuard from '../gameState/helpers/lk.guard.js';
+import socket from '#config/socket';
+import { IO, ROOMS } from '@geco/shared';
 
 const EventService = {};
+const broadcasted = new WeakSet();
+
+/**
+ * Sends each event once to the table room of its game, stamping the `_id` it keeps in DB so the
+ * animator view can merge the live stream with a later fetch without duplicates.
+ * @param {object[]} events - buffered or freshly saved events; already-sent objects are skipped
+ */
+EventService.broadcast = (events) => {
+	const byGame = new Map();
+	for (const ev of events) {
+		if (broadcasted.has(ev) || !ev.gameStateId) continue;
+		broadcasted.add(ev);
+		ev._id ??= new mongoose.Types.ObjectId();
+		const gameStateId = String(ev.gameStateId);
+		byGame.set(gameStateId, [...(byGame.get(gameStateId) ?? []), ev]);
+	}
+	byGame.forEach((list, gameStateId) => socket.emitTo(ROOMS.gameStateTable(gameStateId), IO.EVENT, list));
+};
 
 /* Retrieve */
 /**
@@ -65,12 +85,15 @@ EventService.postNow = async (typeEvent, sessionId, gameStateId, emitter, receiv
 		receiver,
 		payload,
 	});
-	return await newEvent.save();
+	const saved = await newEvent.save();
+	EventService.broadcast([saved]);
+	return saved;
 };
 
 /* Post */
 /**
- * @description Post many events
+ * @description Post many events, live-broadcasting the ones not sent yet. Each keeps the `_id`
+ * stamped at broadcast, so a retry after a partial write skips what already landed.
  * @param {Array<object>} eventObjects - The array of event objects to post
  * @param {string} gameStateId - The ID of the game state
  * @returns {Promise<Array<EventModel>>} The created events
@@ -81,7 +104,9 @@ EventService.postMany = async (eventObjects, gameStateId) => {
 	if (!Array.isArray(eventObjects) || eventObjects.length === 0) {
 		return [];
 	}
+	EventService.broadcast(eventObjects);
 	const newEvents = eventObjects.map((eventObject) => ({
+		_id: eventObject._id,
 		typeEvent: eventObject.typeEvent,
 		sessionId: new mongoose.Types.ObjectId(eventObject.sessionId),
 		gameStateId: new mongoose.Types.ObjectId(eventObject.gameStateId),
@@ -90,7 +115,12 @@ EventService.postMany = async (eventObjects, gameStateId) => {
 		payload: eventObject.payload,
 		at: eventObject.at || new Date(),
 	}));
-	return await EventModel.insertMany(newEvents);
+	try {
+		return await EventModel.insertMany(newEvents, { ordered: false, throwOnValidationError: true });
+	} catch (err) {
+		if (err.writeErrors?.length && err.writeErrors.every((e) => e.code === 11000)) return err.insertedDocs ?? [];
+		throw err;
+	}
 };
 
 /* Remove */

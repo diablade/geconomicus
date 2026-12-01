@@ -5,7 +5,7 @@ import autoSeizureTimerManager from '../managers/AutoSeizureTimerManager.js';
 import socket from '#config/socket';
 import log from '#config/log';
 import Timer from '../../misc/Timer.js';
-import { CREDIT_STATUS, GAME_STATUS, GAME_TYPE, PLAYER_STATUS, CREDIT_ORIGIN, ROOMS, IO, DB_EVENTS } from '@geco/shared';
+import { CREDIT_STATUS, GAME_STATUS, GAME_TYPE, PLAYER_STATUS, CREDIT_ORIGIN, ROOMS, IO } from '@geco/shared';
 import BankEngine from '../engine/bank.engine.js';
 import SyncHelper from '../helpers/sync.helper.js';
 import { computeAverageMoney, computeEffectiveRate, isRateImprovement, rateAtTier } from '../helpers/bank.helper.js';
@@ -85,7 +85,6 @@ const _releasePlayer = async (entry, playerStateIdx) => {
 
 	log.info('[BankStateService] player released from prison', { playerStateIdx, cardsCount: newCards.length });
 
-	socket.emitTo(ROOMS.gameStateTable(gameStateId), IO.EVENT, event);
 	socket.emitAckTo(ROOMS.playerState(gameStateId, playerStateIdx), IO.PLAYER.PRISON_ENDED, {
 		cardsLK: playerState.cards,
 	});
@@ -155,7 +154,7 @@ const _creditTimeoutCallback = async (timerInstance) => {
 				return;
 			}
 
-			const { gameState, rules, events } = entry;
+			const { gameState, rules } = entry;
 			const playerRoom = ROOMS.playerState(gameStateId, playerState.idx);
 
 			if (outcome === 'settlement-call') {
@@ -175,7 +174,6 @@ const _creditTimeoutCallback = async (timerInstance) => {
 				return;
 			}
 
-			socket.emitTo(ROOMS.gameStateEvents(gameStateId), IO.EVENT, events[events.length - 1]);
 			socket.emitAckTo(playerRoom, IO.CREDIT.FAULT, { credit });
 			socket.emitTo(ROOMS.gameStateTable(gameStateId), IO.CREDIT.FAULT, { credit });
 
@@ -199,9 +197,8 @@ const _autoSeizureCallback = async (timerInstance) => {
 	await autoSeizureTimerManager.stopAndRemoveTimer(timerInstance.id);
 	try {
 		await GameStateManager.withQueue(gameStateId, async (entry) => {
-			const { gameState, events } = entry;
+			const { gameState } = entry;
 
-			const eventsBefore = events.length;
 			const outcome = BankEngine.applyAutoSeizure(entry, playerStateIdx);
 			if (!outcome) {
 				log.debug('[BankStateService] auto-seizure fired with nothing in fault', { gameStateId, playerStateIdx });
@@ -210,13 +207,6 @@ const _autoSeizureCallback = async (timerInstance) => {
 
 			const { playerState, resolvedCredits, seizedCards, coinsSeized } = outcome;
 
-			for (const event of events.slice(eventsBefore)) {
-				if (event.typeEvent === DB_EVENTS.CREDIT_SEIZURE) {
-					socket.emitTo(ROOMS.gameStateEvents(gameStateId), IO.EVENT, event);
-				} else if (event.typeEvent === DB_EVENTS.PRISON) {
-					socket.emitTo(ROOMS.gameStateTable(gameStateId), IO.EVENT, event);
-				}
-			}
 
 			log.info('[BankStateService] auto seizure completed', {
 				gameStateId,
@@ -495,8 +485,7 @@ BankStateService.extendCredit = async (gameStateId, creditId, playerStateIdx) =>
 BankStateService.seizure = async (gameStateId, creditId, playerStateIdx, seizure) => {
 	log.debug(`[BankStateService] Seizing credit:${creditId} from player:${playerStateIdx} in game:${gameStateId}`);
 	return await GameStateManager.withQueue(gameStateId, async (entry) => {
-		const { gameState, events } = entry;
-		const eventsBefore = entry.events.length;
+		const { gameState } = entry;
 		const result = BankEngine.seizure(entry, creditId, playerStateIdx, seizure);
 		const { credit, playerState, seizedCards, coinsSeized, unpaid, prisonMinutes } = result;
 
@@ -522,13 +511,6 @@ BankStateService.seizure = async (gameStateId, creditId, playerStateIdx, seizure
 			log.info('[BankStateService] player imprisoned', { gameStateId, playerStateIdx, prisonDuration: prisonMinutes });
 		}
 
-		for (const event of events.slice(eventsBefore)) {
-			if (event.typeEvent === DB_EVENTS.CREDIT_SEIZURE) {
-				socket.emitTo(ROOMS.gameStateEvents(gameStateId), IO.EVENT, event);
-			} else if (event.typeEvent === DB_EVENTS.PRISON) {
-				socket.emitTo(ROOMS.gameStateTable(gameStateId), IO.EVENT, event);
-			}
-		}
 
 		const payload = {
 			credit,

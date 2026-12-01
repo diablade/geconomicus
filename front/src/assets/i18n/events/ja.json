@@ -3,6 +3,7 @@
 		"TITLE": "イベント",
 		"CREATE_GAME": "ゲームが作成されました",
 		"NEW_PLAYER": "新しいプレイヤー",
+		"CHARACTER": "プレイヤー",
 		"FROM": "送信者",
 		"TO": "受信者",
 		"BUYER": "購入者",

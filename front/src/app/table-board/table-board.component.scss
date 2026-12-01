@@ -1,4 +1,6 @@
 .tableBoard {
+	display: flex;
+	flex-direction: row;
 	min-height: 100%;
 	width: 100%;
 }
@@ -366,127 +368,108 @@
 	}
 }
 
-// ── two-column board layout (left: decks + players, right: rules) ─────────────
+// ── two-column board layout (left: decks + players, right: rules & events) ────
 
 .boardLayout {
 	display: flex;
 	flex-direction: row;
+	align-items: flex-start;
 	gap: 12px;
-	transition: width 0.25s ease;
-}
-
-.rulesCollapsed {
-	width: 50px;
 }
 
 .gamePanel {
-	flex-grow: 1;
-	order: 1;
+	flex: 1 1 auto;
+	min-width: 0;
 }
 
-.decksPanel{
-	padding:10px;
-}
-
-.rulesPanel {
-	order: 2;
-	width: 300px;
-	overflow-y: auto;
-	align-self: start;
+.decksPanel {
 	padding: 10px;
 }
-.rulesCollapsed {
-	overflow: hidden;
-	padding: 0;
-	cursor: pointer;
-	width: 50px;
-	height: 100%;
 
-	.panelHead {
-		flex-direction: column;
-		justify-content: flex-start;
-		align-items: center;
-		gap: 14px;
-		padding: 12px 0;
+.boardScroll {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.sidePanel {
+	flex: 0 0 380px;
+	margin: 8px 8px 8px 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 10px;
+	overflow: hidden;
+
+	.rulesGrid {
+		grid-template-columns: 1fr;
+		overflow-y: auto;
+		min-height: 0;
 	}
 
-	.panelTitle {
-		writing-mode: sideways-lr;
-		text-orientation: mixed;
-		// font-size: 15px;
-		white-space: nowrap;
+	.sideEvents {
+		flex: 1 1 auto;
+		min-height: 0;
 	}
 }
 
-// collapse to a single column on narrow screens
+.sideHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	flex: none;
+}
+
+.unreadBadge {
+	margin-left: 4px;
+	padding: 0 6px;
+	border-radius: 9px;
+	background: #e53935;
+	color: #fff;
+	font-size: 11px;
+}
+
+.sideBackdrop {
+	display: none;
+}
+
+// narrow screens: the panel slides over the board instead of reflowing it
 @media (max-width: 1100px) {
-	.boardLayout {
-		width: 100%;
-		display: flex;
-		flex-direction: column;
-		flex-wrap: wrap;
+	.sidePanel {
+		position: fixed;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		width: min(420px, 92vw);
+		max-height: none;
+		z-index: 1001;
+		border-radius: 0 !important;
 	}
 
-	.rulesPanel {
-        order: 1;
-		padding: 10px;
-		width: 100%;
-	}
-
-	.gamePanel {
-        order: 2;
-		width: 100%;
-	}
-
-	.panelHead {
-		flex-direction: row;
-		justify-content: space-between;
-		align-items: center;
-		min-height: 0;
-		padding: 0;
-	}
-
-	.panelTitle {
-		writing-mode: horizontal-tb;
-	}
-
-	.rulesCollapsed {
-		overflow: hidden;
-		padding: 0;
-		cursor: pointer;
-		width: 100%;
-		height: unset !important;
-
-		.panelHead {
-			flex-direction: row;
-			justify-content: flex-start;
-			align-items: center;
-			gap: 14px;
-			padding: 12px 0;
-		}
-		.panelTitle {
-			writing-mode: horizontal-tb;
-            // font-size: 15px;
-            white-space: nowrap;
-		}
-        .rulesGrid {
-            height: 0;
-        }
-		// .panelTitle {
-		// writing-mode: sideways-lr;
-		// text-orientation: mixed;
-		// }
+	.sideBackdrop {
+		display: block;
+		position: fixed;
+		inset: 0;
+		z-index: 1000;
+		background: rgba(0, 0, 0, 0.4);
 	}
 }
 
 // ── row panels (decks / rules, collapsible) ───────────────────────────────────
+
+.panelHeadRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
 
 .panelHead {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 10px;
-	width: 100%;
+	width: auto;
 	border: none;
 	background: transparent;
 	padding: 0;
@@ -530,6 +513,7 @@
 	align-items: center;
 	gap: 4px;
 	padding: 4px !important;
+	border-radius: 999px !important;
 
 	button {
 		font-family: inherit;
@@ -537,7 +521,7 @@
 		font-weight: bold;
 		border: none;
 		background: transparent;
-		border-radius: 6px;
+		border-radius: 999px;
 		padding: 5px 11px;
 		cursor: pointer;
 

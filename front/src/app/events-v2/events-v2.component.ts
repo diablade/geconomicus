@@ -60,11 +60,15 @@ export class EventsV2Component {
 		if (id && !this.touched) this.filter = { ...this.filter, gameStateId: id };
 	}
 	@Input() collapsed = false;
+	/** inside a host panel that already carries the title: no head, no frame */
+	@Input() embedded = false;
 	@Output() collapsedChange = new EventEmitter<boolean>();
 	/** le parent peut réagir (ex: surligner les joueurs filtrés sur les graphes) */
 	@Output() filterChange = new EventEmitter<EventFilter>();
 
-	filter: EventFilter = { gameStateId: null, group: EVENT_GROUP.ALL, emitter: null, receiver: null };
+	filter: EventFilter = { gameStateId: null, group: EVENT_GROUP.ALL, emitter: null, receiver: null, characterLives: null };
+	character: number | null = null;
+	private charactersCache: { key: string; list: { avatarIdx: number; name: string; lives: string[] }[] } = { key: '', list: [] };
 	private touched = false;
 	private duSource: GecoEventV2[] = [];
 	private duSteps = new Map<string, { at: number; du: number }[]>();
@@ -96,6 +100,23 @@ export class EventsV2Component {
 		return this.players.filter((p) => String(p.gameStateId) === String(this.filter.gameStateId));
 	}
 
+	/** one entry per avatar of the shown game, gathering its lives; same array while the lives stay the same */
+	get characters(): { avatarIdx: number; name: string; lives: string[] }[] {
+		const lives = this.gamePlayers;
+		const key = lives.map((l) => `${l.avatarIdx}:${l.idx}:${l.name}`).join('|');
+		if (key !== this.charactersCache.key) {
+			const byAvatar = new Map<number, { avatarIdx: number; name: string; lives: string[] }>();
+			for (const l of lives) {
+				const entry = byAvatar.get(l.avatarIdx) ?? { avatarIdx: l.avatarIdx, name: l.name, lives: [] };
+				entry.lives.push(String(l.idx));
+				byAvatar.set(l.avatarIdx, entry);
+			}
+			const list = [...byAvatar.values()].sort((a, b) => a.name.localeCompare(b.name));
+			this.charactersCache = { key, list };
+		}
+		return this.charactersCache.list;
+	}
+
 	/** replie ou déplie le panneau, et le dit au parent qui lui réserve la place */
 	toggle(): void {
 		this.collapsed = !this.collapsed;
@@ -103,7 +124,16 @@ export class EventsV2Component {
 	}
 
 	/** change de partie ; les acteurs choisis appartenaient à l'autre, ils sautent */
-	setGame(id: string): void { this.patch({ gameStateId: id, emitter: null, receiver: null }); }
+	setGame(id: string): void {
+		this.character = null;
+		this.patch({ gameStateId: id, emitter: null, receiver: null, characterLives: null });
+	}
+	/** keeps everything any life of one character did or underwent */
+	setCharacter(avatarIdx: number | null): void {
+		this.character = avatarIdx;
+		const lives = this.characters.find((c) => c.avatarIdx === avatarIdx)?.lives ?? null;
+		this.patch({ characterLives: lives });
+	}
 	/** ne garde que les évènements du groupe cliqué */
 	setGroup(g: EventGroup): void { this.patch({ group: g }); }
 	/** ne garde que ce qu'un acteur a fait */

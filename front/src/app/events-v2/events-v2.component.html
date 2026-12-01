@@ -1,6 +1,6 @@
 <!-- Panneau évènements v2 — rendu cible : DC "Comparaison Résultats v2" option 2a -->
-<div class="ev2 frame frame-light box-shadowed" [class.collapsed]="collapsed">
-	<button class="ev2-head" type="button" (click)="toggle()">
+<div class="ev2" [class.frame]="!embedded" [class.frame-light]="!embedded" [class.box-shadowed]="!embedded" [class.embedded]="embedded" [class.collapsed]="collapsed">
+	<button class="ev2-head" type="button" *ngIf="!embedded" (click)="toggle()">
 		<span class="ev2-title">🧾 {{ 'EVENTS.TITLE' | translate }}</span>
 		<span class="ev2-count">{{ filtered.length }}</span>
 		<span class="ev2-fold">{{ (collapsed ? 'EVENTS.UNFOLD' : 'EVENTS.FOLD') | translate }}</span>
@@ -8,7 +8,7 @@
 
 	<ng-container *ngIf="!collapsed">
 		<!-- une partie à la fois -->
-		<div class="ev2-game-tabs">
+		<div class="ev2-game-tabs" *ngIf="games.length > 1">
 			<button
 				type="button"
 				*ngFor="let g of games; trackBy: trackById"
@@ -27,6 +27,16 @@
 				(click)="setGroup(g)">
 				{{ 'EVENTS.EVENT_GROUP.' + g | translate }}
 			</button>
+		</div>
+
+		<div class="ev2-actors single">
+			<label>
+				{{ 'EVENTS.CHARACTER' | translate }}
+				<select [ngModel]="character" (ngModelChange)="setCharacter($event)">
+					<option [ngValue]="null">{{ 'EVENTS.ALL' | translate }}</option>
+					<option *ngFor="let c of characters" [ngValue]="c.avatarIdx">{{ c.name }}</option>
+				</select>
+			</label>
 		</div>
 
 		<!-- filtre par émetteur / récepteur -->
