@@ -51,13 +51,31 @@ export class AvatarService {
 		}
 	};
 
+	/** Fetches the avatar, with its session when asked, and opens its socket or re-wires it for the same Seat. */
 	loadAvatar(
 		sessionId: string,
 		avatarIdx: number,
 		fetchSession = false,
 		assistMode: AssistMode | null = null
 	): Observable<any> {
-		return new Observable( (observer: any) => {
+		return new Observable((observer: any) => {
+			this.fetchAvatar(sessionId, avatarIdx, fetchSession, assistMode).subscribe(observer);
+			if (sessionId !== this.sessionId || avatarIdx !== this.avatarIdx) {
+				this.initializeSocket(sessionId, avatarIdx, assistMode);
+			} else {
+				this.setupSocketListeners();
+			}
+		});
+	}
+
+	/** Fetches the avatar, with its session when asked, into the service's streams without touching the socket. */
+	fetchAvatar(
+		sessionId: string,
+		avatarIdx: number,
+		fetchSession = false,
+		assistMode: AssistMode | null = null
+	): Observable<any> {
+		return new Observable((observer: any) => {
 			this.http
 				.get<any>(
 					environment.API_HOST + environment.AVATAR.GET + sessionId + '/' + avatarIdx + '/' + fetchSession
@@ -84,11 +102,6 @@ export class AvatarService {
 					observer.next({ success: true, data: fetchSession ? data.avatar : data });
 					observer.complete();
 				});
-			if (sessionId !== this.sessionId || avatarIdx !== this.avatarIdx) {
-				this.initializeSocket(sessionId, avatarIdx, assistMode);
-			} else {
-				this.setupSocketListeners();
-			}
 		});
 	}
 

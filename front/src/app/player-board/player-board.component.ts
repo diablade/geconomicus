@@ -31,6 +31,7 @@ import { ThemesService } from '../services/themes.service';
 import { getBackgroundStyle } from '../services/avatarTools';
 import { AvatarService } from '../services/api/avatar.service';
 import { PlayerStateService } from '../services/api/player-state.service';
+import { WebSocketService } from '../services/web-socket.service';
 import { DeckService } from '../services/api/deck.service';
 import { Rules } from '../models/rules';
 import { OverlayConfig, tradeOverlay } from '../components/overlay/overlay.component';
@@ -287,6 +288,8 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 	private deathSub: Subscription | undefined;
 	private tradeSub: Subscription | undefined;
 	private duReceivedSub: Subscription | undefined;
+	private reconnectSub: Subscription | undefined;
+	private wsService = inject(WebSocketService);
 	private duPopTimeout: ReturnType<typeof setTimeout> | undefined;
 	private firstCreditDialogRef: MatDialogRef<ContractDialogComponent> | null = null;
 	creditCountdown: CreditCountdown | null = null;
@@ -358,6 +361,7 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		if (this.deathSub) this.deathSub.unsubscribe();
 		if (this.tradeSub) this.tradeSub.unsubscribe();
 		if (this.duReceivedSub) this.duReceivedSub.unsubscribe();
+		if (this.reconnectSub) this.reconnectSub.unsubscribe();
 		clearTimeout(this.duPopTimeout);
 		window.removeEventListener('resize', this._resizeHandler);
 	}
@@ -443,6 +447,11 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 					this.playerStateIdx
 				);
 				this.avatarService.loadAvatar(this.sessionId, this.avatarIdx, true, this.assistMode).subscribe();
+			}
+		});
+		this.reconnectSub = this.wsService.reconnected$.subscribe(() => {
+			if (this.sessionId && this.gameStateId && this.avatarIdx != undefined && this.playerStateIdx != undefined) {
+				this.playerStateService.loadPlayerState(this.sessionId, this.gameStateId, this.avatarIdx, this.playerStateIdx);
 			}
 		});
 	}

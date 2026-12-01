@@ -4,7 +4,7 @@ import { environment } from '../../environments/environment';
 import { SnackbarService } from './snackbar.service';
 import { InformationDialogComponent } from '../dialogs/information-dialog/information-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 import { ConfirmDialogComponent } from '../dialogs/confirm-dialog/confirm-dialog.component';
 import { I18nService } from './i18n.service';
 import { LocalStorageService } from './local-storage/local-storage.service';
@@ -25,6 +25,10 @@ export class WebSocketService {
 	private currentQuery: any = null;
 	private eventHandlers: Map<string, Function[]> = new Map();
 	private joinedRooms: Set<string> = new Set();
+	private hasConnected = false;
+	private reconnectedSubject = new Subject<void>();
+	/** Fires each time the socket comes back after a drop, once its rooms are rejoined: screens reload their state here. */
+	reconnected$ = this.reconnectedSubject.asObservable();
 
 	constructor(
 		private snackbarService: SnackbarService,
@@ -73,6 +77,7 @@ export class WebSocketService {
 	private connect(query: any): void {
 		this.currentQuery = query;
 		this.kicked = false;
+		this.hasConnected = false;
 		this.socket?.disconnect();
 		this.socket?.removeAllListeners();
 
@@ -175,6 +180,11 @@ export class WebSocketService {
 		this.socket.on('connect', () => {
 			console.log('Socket connect');
 			handleConnectedState();
+			if (this.hasConnected) {
+				this.rejoinAllRooms();
+				this.reconnectedSubject.next();
+			}
+			this.hasConnected = true;
 		});
 		//this.socket.io.on('ping', () => console.log('ping sent'));
 		this.socket.on('connected', (data: any) => {

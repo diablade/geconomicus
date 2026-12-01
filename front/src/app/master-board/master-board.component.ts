@@ -84,7 +84,8 @@ export class MasterBoardComponent implements OnInit, OnDestroy {
 	}
 
 	ngOnInit(): void {
-		this.subscription = this.route.params.subscribe((params) => {
+		this.subscription = this.wsService.reconnected$.subscribe(() => this.gameStateService.refreshMasterState());
+		this.subscription.add(this.route.params.subscribe((params) => {
 			this.sessionId = params['sessionId'];
 			this.gameStateId = params['gameStateId'];
 
@@ -124,7 +125,7 @@ export class MasterBoardComponent implements OnInit, OnDestroy {
 					}
 				});
 			});
-		});
+		}));
 	}
 
 	playVideos() {

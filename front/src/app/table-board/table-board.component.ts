@@ -22,6 +22,7 @@ import { ReJoinQrDialogComponent } from '../dialogs/re-join-qr-dialog/re-join-qr
 import { AssistModeDialogComponent } from '../dialogs/assist-mode-dialog/assist-mode-dialog.component';
 import { formatAvatarCode } from '../services/avatarCode';
 import { EventService } from '../services/api/event.service';
+import { WebSocketService } from '../services/web-socket.service';
 import { GecoEventV2 } from '../models/geco-event';
 import { LifeRef } from '../services/session-results.service';
 
@@ -175,6 +176,7 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 		private snackbarService: SnackbarService,
 		private dialog: MatDialog,
 		private eventService: EventService,
+		private wsService: WebSocketService,
 	) {
 		this.i18nService.loadNamespace('action');
 		this.i18nService.loadNamespace('master');
@@ -201,6 +203,7 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 			}),
 		);
 		this.subscription.add(this.rows$.subscribe((rows) => this.updateLives(rows)));
+		this.subscription.add(this.wsService.reconnected$.subscribe(() => this.catchUpAfterReconnect()));
 
 		// Announce each death/reincarnation to the animator.
 		this.subscription.add(
@@ -226,6 +229,16 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 		if (this.eventsLoaded) return;
 		this.eventsLoaded = true;
 		this.eventService.getByGameStateId(this.gameStateId).subscribe((events) => this.mergeEvents(events));
+	}
+
+	/** Reloads the game and, once the events panel was opened, the events emitted while the socket was down. */
+	private catchUpAfterReconnect(): void {
+		this.gameStateService.refreshMasterState();
+		if (!this.eventsLoaded) return;
+		this.eventService.getByGameStateId(this.gameStateId).subscribe((events) => {
+			const added = this.mergeEvents(events);
+			if (this.sideTab !== 'events') this.unreadEvents += added;
+		});
 	}
 
 	/** Closes the side panel. */

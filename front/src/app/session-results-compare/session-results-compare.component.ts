@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
-import { forkJoin, of, catchError, switchMap } from 'rxjs';
+import { forkJoin, of, catchError, switchMap, Subscription } from 'rxjs';
 import { ChartConfiguration, ChartDataset } from 'chart.js';
 import 'chartjs-adapter-date-fns';
 import { BaseChartDirective } from 'ng2-charts';
@@ -191,6 +191,8 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 		private dialog: MatDialog
 	) {}
 
+	private reconnectSub: Subscription | undefined;
+
 	ngOnInit(): void {
 		this.sessionId = this.route.snapshot.params['sessionId'];
 		this.i18n.loadNamespace('results');
@@ -218,6 +220,7 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 
 	ngOnDestroy(): void {
 		this.wsService.off(IO.SESSION.NEW_FEEDBACK);
+		this.reconnectSub?.unsubscribe();
 		this.joinedRooms.forEach((room) => this.wsService.leaveRoom(room));
 		this.joinedRooms = [];
 	}
@@ -754,16 +757,20 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 		});
 	}
 
+	/** Re-reads the survey answers and redraws the feelings charts. */
+	private reloadAnswers(): void {
+		this.surveyService
+			.getBySessionId(this.sessionId)
+			.pipe(catchError(() => of([] as SurveyAnswer[])))
+			.subscribe((answers) => {
+				this.answers = answers ?? [];
+				this.buildFeelings();
+			});
+	}
+
 	private joinFeedbackRooms(): void {
-		this.wsService.on(IO.SESSION.NEW_FEEDBACK, () => {
-			this.surveyService
-				.getBySessionId(this.sessionId)
-				.pipe(catchError(() => of([] as SurveyAnswer[])))
-				.subscribe((answers) => {
-					this.answers = answers ?? [];
-					this.buildFeelings();
-				});
-		});
+		this.wsService.on(IO.SESSION.NEW_FEEDBACK, () => this.reloadAnswers());
+		this.reconnectSub = this.wsService.reconnected$.subscribe(() => this.reloadAnswers());
 		this.cards.forEach((card) => {
 			const room = ROOMS.gameState(card.id);
 			this.joinedRooms.push(room);

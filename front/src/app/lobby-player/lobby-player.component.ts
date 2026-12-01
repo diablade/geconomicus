@@ -1,5 +1,6 @@
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { WebSocketService } from '../services/web-socket.service';
 import { AvatarService } from '../services/api/avatar.service';
 import { combineLatest, Subscription } from 'rxjs';
 import { GAME_TYPE, GAME_STATUS } from '@geco/shared';
@@ -66,7 +67,8 @@ export class LobbyPlayerComponent implements OnInit, OnDestroy {
 		private snackbarService: SnackbarService,
 		public fullscreenService: FullscreenService,
 		private localStorageService: LocalStorageService,
-		private i18n: I18nService
+		private i18n: I18nService,
+		private wsService: WebSocketService
 	) {
 		this.i18n.loadNamespace('avatar');
 	}
@@ -79,6 +81,11 @@ export class LobbyPlayerComponent implements OnInit, OnDestroy {
 			// this.avatarService.initializeSocket(this.sessionId, this.avatarIdx);
 			this.avatarService.loadAvatar(this.sessionId, this.avatarIdx, true).subscribe();
 		});
+		this.subscription.add(
+			this.wsService.reconnected$.subscribe(() =>
+				this.avatarService.fetchAvatar(this.sessionId, this.avatarIdx, true).subscribe()
+			)
+		);
 		this.avatarService.surveyRedo$.subscribe((redo: boolean) => {
 			if (redo) {
 				this.allowEditFeedback = true;

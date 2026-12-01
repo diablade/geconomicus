@@ -202,17 +202,6 @@ export class GameStateService {
 			this.joinRooms();
 		});
 
-		this.wsService.on('disconnect', () => {
-			console.log('Master board disconnected, will reconnect...');
-			setTimeout(() => {
-				if (this.wsService.isConnected()) {
-					console.log('Master board reconnecting to rooms...');
-					this.joinRooms();
-					this.refreshMasterState();
-				}
-			}, 2000);
-		});
-
 		this.wsService.on(IO.GAME.DELETED, async (data: { gameStateId: string }) => {
 			console.log('game deleted ws:', data);
 			if (data.gameStateId === this.gameStateId) {
@@ -545,7 +534,8 @@ export class GameStateService {
 
 	/**
 	 * Re-pull the master's state (players, credits, deathQueue) without re-wiring sockets.
-	 * Used after a reincarnation, which appends a new life and shrinks the death queue.
+	 * Used after a reincarnation, which appends a new life and shrinks the death queue,
+	 * and after a socket reconnection, to catch up on whatever was emitted during the drop.
 	 */
 	refreshMasterState(): void {
 		if (!this.gameStateId) return;

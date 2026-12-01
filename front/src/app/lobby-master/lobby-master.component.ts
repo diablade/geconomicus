@@ -1,6 +1,7 @@
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { Session } from '../models/session';
 import { Avatar } from '../models/avatar';
+import { WebSocketService } from '../services/web-socket.service';
 import { SessionService } from '../services/api/session.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -80,7 +81,8 @@ export class LobbyMasterComponent implements OnInit, OnDestroy {
 		private snackbarService: SnackbarService,
 		private i18nService: I18nService,
 		private audioService: AudioService,
-		public dialog: MatDialog
+		public dialog: MatDialog,
+		private wsService: WebSocketService
 	) {
 		this.i18nService.loadNamespace('master');
 	}
@@ -91,6 +93,9 @@ export class LobbyMasterComponent implements OnInit, OnDestroy {
 			this.joinLink = environment.WEB_HOST + 'join/' + this.sessionId;
 			this.sessionService.loadSession(this.sessionId).subscribe();
 		});
+		this.subscription.add(
+			this.wsService.reconnected$.subscribe(() => this.sessionService.loadSession(this.sessionId).subscribe())
+		);
 
 		// Subscribe to session$ to track current session value
 		this.sessionSubscription = this.session$.subscribe((session) => {
