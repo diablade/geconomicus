@@ -1,0 +1,30 @@
+{
+	"ADMIN": {
+		"TITLE": "Administrare",
+		"PASSWORD": "Parolă de administrator",
+		"LOGIN": "Autentificare",
+		"EXPORT": "Exportă",
+		"SESSION": "Sesiune",
+		"ALL_SESSIONS": "Toate sesiunile",
+		"IMPORT": "Importă",
+		"IMPORT_HINT": "Alege un fișier exportat din această pagină. Documentele sunt adăugate sau înlocuite ca atare, nimic altceva nu este șters.",
+		"IMPORT_CONFIRM": "Importi acest fișier? Documentele cu același id vor fi suprascrise.",
+		"IMPORT_DONE": "Import finalizat — {{counts}}",
+		"CLEAN": "Curăță baza de date",
+		"CLEAN_HINT": "Șterge jocurile, evenimentele și sentimentele a căror sesiune nu mai există.",
+		"CLEAN_CONFIRM": "Ștergi definitiv datele orfane? Acțiunea este ireversibilă.",
+		"CLEAN_DONE": "Curățare finalizată — {{counts}}",
+		"DEV_MODE": "Mod dezvoltator",
+		"COLLECTION": {
+			"sessions": "Sesiuni",
+			"gameStates": "Jocuri",
+			"events": "Evenimente",
+			"surveys": "Sentimente"
+		},
+		"LOGOUT": "Deconectare",
+		"DELETE_SESSION": "Șterge o sesiune",
+		"DELETE_SESSION_HINT": "Șterge sesiunea aleasă împreună cu jocurile, evenimentele și sentimentele ei.",
+		"DELETE_SESSION_CONFIRM": "Ștergi definitiv această sesiune și toate datele ei? Acțiunea este ireversibilă.",
+		"DELETE_SESSION_DONE": "Sesiunea „{{name}}” a fost ștearsă"
+	}
+}

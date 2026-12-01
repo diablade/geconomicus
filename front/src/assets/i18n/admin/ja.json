@@ -1,0 +1,30 @@
+{
+	"ADMIN": {
+		"TITLE": "管理",
+		"PASSWORD": "管理者パスワード",
+		"LOGIN": "ログイン",
+		"EXPORT": "エクスポート",
+		"SESSION": "セッション",
+		"ALL_SESSIONS": "すべてのセッション",
+		"IMPORT": "インポート",
+		"IMPORT_HINT": "このページからエクスポートしたファイルを選んでください。ドキュメントはそのまま追加または置き換えられ、それ以外は削除されません。",
+		"IMPORT_CONFIRM": "このファイルをインポートしますか？同じIDのドキュメントは上書きされます。",
+		"IMPORT_DONE": "インポート完了 — {{counts}}",
+		"CLEAN": "データベースをクリーンアップ",
+		"CLEAN_HINT": "セッションが存在しないゲーム、イベント、感想を削除します。",
+		"CLEAN_CONFIRM": "孤立したデータを完全に削除しますか？元に戻せません。",
+		"CLEAN_DONE": "クリーンアップ完了 — {{counts}}",
+		"DEV_MODE": "開発者モード",
+		"COLLECTION": {
+			"sessions": "セッション",
+			"gameStates": "ゲーム",
+			"events": "イベント",
+			"surveys": "感想"
+		},
+		"LOGOUT": "ログアウト",
+		"DELETE_SESSION": "セッションを削除",
+		"DELETE_SESSION_HINT": "選んだセッションを、そのゲーム、イベント、感想とともに削除します。",
+		"DELETE_SESSION_CONFIRM": "このセッションとすべてのデータを完全に削除しますか？元に戻せません。",
+		"DELETE_SESSION_DONE": "セッション「{{name}}」を削除しました"
+	}
+}

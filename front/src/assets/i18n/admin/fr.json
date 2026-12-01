@@ -1,0 +1,30 @@
+{
+	"ADMIN": {
+		"TITLE": "Administration",
+		"PASSWORD": "Mot de passe administrateur",
+		"LOGIN": "Se connecter",
+		"EXPORT": "Exporter",
+		"SESSION": "Session",
+		"ALL_SESSIONS": "Toutes les sessions",
+		"IMPORT": "Importer",
+		"IMPORT_HINT": "Choisir un fichier exporté depuis cette page. Les documents sont ajoutés ou remplacés à l'identique, rien d'autre n'est supprimé.",
+		"IMPORT_CONFIRM": "Importer ce fichier ? Les documents de même identifiant seront écrasés.",
+		"IMPORT_DONE": "Import terminé — {{counts}}",
+		"CLEAN": "Nettoyer la base",
+		"CLEAN_HINT": "Supprime les parties, événements et ressentis dont la session n'existe plus.",
+		"CLEAN_CONFIRM": "Supprimer définitivement les données orphelines ? Cette action est irréversible.",
+		"CLEAN_DONE": "Nettoyage terminé — {{counts}}",
+		"DEV_MODE": "Mode développeur",
+		"COLLECTION": {
+			"sessions": "Sessions",
+			"gameStates": "Parties",
+			"events": "Événements",
+			"surveys": "Ressentis"
+		},
+		"LOGOUT": "Se déconnecter",
+		"DELETE_SESSION": "Supprimer une session",
+		"DELETE_SESSION_HINT": "Supprime la session choisie avec ses parties, événements et ressentis.",
+		"DELETE_SESSION_CONFIRM": "Supprimer définitivement cette session et toutes ses données ? Cette action est irréversible.",
+		"DELETE_SESSION_DONE": "Session « {{name}} » supprimée"
+	}
+}

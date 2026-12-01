@@ -16,6 +16,7 @@ import avatarRoutes from './session/avatar/avatar.routes.js';
 import rulesRoutes from './session/rules/rules.routes.js';
 import gameStateRoutes from './gameState/game.state.routes.js';
 import toolsRoutes from './tools/tools.routes.js';
+import adminRoutes from './admin/admin.routes.js';
 
 const app = express();
 // Enable trust proxy for correct client IP detection
@@ -43,7 +44,7 @@ app.use((req, res, next) => {
 
 // Middleware to allow only specific paths to be logged by Morgan (for better readability of logs)
 const acceptedPathToBeLogged =
-	/^\/(bank|game|player|session|rules|survey|event|avatar|game-state|bank-state|status)(\/|$)/;
+	/^\/(bank|game|player|session|rules|survey|event|avatar|game-state|bank-state|status|admin)(\/|$)/;
 app.use((req, res, next) => {
 	res.setHeader('Content-Type', 'application/json; charset=utf-8');
 	req.headers['accept-charset'] = 'utf-8';
@@ -81,6 +82,7 @@ app.use('/events', eventsRoutes);
 app.use('/avatar', avatarRoutes);
 app.use('/game-state', gameStateRoutes);
 app.use('/tools', toolsRoutes);
+app.use('/admin', adminRoutes);
 
 //api health routes
 app.get('/status', (req, res) => {

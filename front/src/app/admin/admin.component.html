@@ -1,0 +1,100 @@
+<div class="bgGradien8 bgFixedLayer"></div>
+<div class="admin-scroll aboveBg">
+	<div class="admin">
+		<header class="hero">
+			<button
+				class="glass-icon-btn"
+				mat-icon-button
+				routerLink="/"
+				[matTooltip]="'MODULE.BACK_HOME' | translate"
+				[attr.aria-label]="'MODULE.BACK_HOME' | translate">
+				<fa-icon [icon]="faArrowLeft"></fa-icon>
+			</button>
+			<h1 class="title contourText">{{ 'ADMIN.TITLE' | translate }}</h1>
+			<button *ngIf="adminService.logged" class="logout" mat-stroked-button (click)="adminService.logout()">
+				{{ 'ADMIN.LOGOUT' | translate }}
+			</button>
+		</header>
+
+		<form *ngIf="!adminService.logged" class="frame frame-glass login" (ngSubmit)="login()">
+			<label class="dlg-field-label" for="admin-password">{{ 'ADMIN.PASSWORD' | translate }}</label>
+			<input
+				id="admin-password"
+				name="password"
+				class="dlg-field"
+				type="password"
+				autocomplete="current-password"
+				[(ngModel)]="password" />
+			<button mat-raised-button color="primary" type="submit" [disabled]="!password">
+				{{ 'ADMIN.LOGIN' | translate }}
+			</button>
+		</form>
+
+		<ng-container *ngIf="adminService.logged">
+			<section class="frame frame-glass">
+				<h2>{{ 'ADMIN.EXPORT' | translate }}</h2>
+				<mat-form-field appearance="outline" class="wide">
+					<mat-label>{{ 'ADMIN.SESSION' | translate }}</mat-label>
+					<mat-select [(ngModel)]="exportSessionId">
+						<mat-option value="">{{ 'ADMIN.ALL_SESSIONS' | translate }}</mat-option>
+						<mat-option *ngFor="let session of sessions" [value]="session._id">
+							{{ session.name }} · {{ session.createdAt | date: 'short' }}
+						</mat-option>
+					</mat-select>
+				</mat-form-field>
+				<div class="checks">
+					<mat-checkbox *ngFor="let name of collections" [(ngModel)]="selected[name]">
+						{{ 'ADMIN.COLLECTION.' + name | translate }}
+					</mat-checkbox>
+				</div>
+				<button mat-raised-button color="primary" [disabled]="!chosenCollections.length" (click)="export()">
+					{{ 'ADMIN.EXPORT' | translate }}
+				</button>
+			</section>
+
+			<section class="frame frame-glass">
+				<h2>{{ 'ADMIN.IMPORT' | translate }}</h2>
+				<p class="hint">{{ 'ADMIN.IMPORT_HINT' | translate }}</p>
+				<input #file type="file" accept="application/json,.json" hidden (change)="import(file)" />
+				<button mat-raised-button color="primary" (click)="file.click()">{{ 'ADMIN.IMPORT' | translate }}</button>
+			</section>
+
+			<section class="frame frame-glass">
+				<h2>{{ 'ADMIN.CLEAN' | translate }}</h2>
+				<p class="hint">{{ 'ADMIN.CLEAN_HINT' | translate }}</p>
+				<button mat-raised-button color="warn" (click)="clean()">{{ 'ADMIN.CLEAN' | translate }}</button>
+			</section>
+
+			<section class="frame frame-glass">
+				<h2>{{ 'ADMIN.DELETE_SESSION' | translate }}</h2>
+				<p class="hint">{{ 'ADMIN.DELETE_SESSION_HINT' | translate }}</p>
+				<mat-form-field appearance="outline" class="wide">
+					<mat-label>{{ 'ADMIN.SESSION' | translate }}</mat-label>
+					<mat-select [(ngModel)]="deleteSessionId">
+						<mat-option *ngFor="let session of sessions" [value]="session._id">
+							{{ session.name }} · {{ session.createdAt | date: 'short' }}
+						</mat-option>
+					</mat-select>
+				</mat-form-field>
+				<button mat-raised-button color="warn" [disabled]="!deleteSessionId" (click)="deleteSession()">
+					{{ 'ADMIN.DELETE_SESSION' | translate }}
+				</button>
+			</section>
+
+			<section class="frame frame-glass">
+				<h2>{{ 'ADMIN.DEV_MODE' | translate }}</h2>
+				<ul class="sessions">
+					<li *ngFor="let session of sessions">
+						<span class="name">{{ session.name }}</span>
+						<span class="date">{{ session.createdAt | date: 'short' }}</span>
+						<mat-slide-toggle
+							#toggle
+							[checked]="session.devMode"
+							(change)="setDevMode(session, toggle)"
+							[attr.aria-label]="'ADMIN.DEV_MODE' | translate"></mat-slide-toggle>
+					</li>
+				</ul>
+			</section>
+		</ng-container>
+	</div>
+</div>

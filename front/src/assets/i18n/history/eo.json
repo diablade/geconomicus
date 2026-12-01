@@ -4,7 +4,6 @@
 		"GUNY_BUBBLE": "Retrovu ĉiujn seancojn luditajn ekde kiam mi ekzistas… mia memoro estas monŝranko!",
 		"LEGACY_TITLE": "Malnovaj seancoj (V1)",
 		"EMPTY": "Neniu seanco trovita.",
-		"DELETE_CONFIRM": "Forigi seancon?",
 		"JOIN_AS_NEW_PLAYER": "Aliĝi (nova ludanto)",
 		"JOIN_AS_MASTER": "Aliĝi kiel animanto",
 		"CREATED_ON": "Kreita je",
@@ -30,12 +29,6 @@
 			"ENDED": "Finita",
 			"OPEN": "Malfermita",
 			"IN_PROGRESS": "En okazo"
-		},
-		"DELETE_SESSION": "La seanco estas forigita",
-		"DELETE_GAME": "la seanco estas forigita",
-		"DELETE_DIALOG": {
-			"TITLE": "Ĉu vi konfirmas?",
-			"MESSAGE": "Ĉi tiu ago estas nemalfarebla."
 		}
 	}
 }

@@ -266,7 +266,13 @@
         "TRANSACTION": "Transazione fallita",
         "UNKNOWN_GAME_TYPE": "Tipo di partita sconosciuto",
         "WRONG_GAME": "Partita sbagliata",
-        "GAME_STATE_NOT_FOUND": "Gioco non trovato"
+        "GAME_STATE_NOT_FOUND": "Gioco non trovato",
+        "ADMIN_UNAUTHORIZED": "Password amministratore errata",
+        "ADMIN_EXPORT": "Esportazione fallita",
+        "ADMIN_IMPORT": "Importazione fallita",
+        "ADMIN_IMPORT_FORMAT": "File illeggibile: è previsto un export JSON",
+        "ADMIN_CLEAN": "Pulizia fallita",
+        "ADMIN_SESSION_EXPIRED": "Sessione amministratore scaduta, accedi di nuovo"
     },
     "SOCKET": {
         "KICKED": {
@@ -345,6 +351,7 @@
         "GALILEO": "Galileo",
         "GINI": "Gini",
         "FISCALITE": "Fiscalità",
-        "CARDS": "Carte"
+        "CARDS": "Carte",
+        "ADMIN": "Amministrazione"
     }
 }

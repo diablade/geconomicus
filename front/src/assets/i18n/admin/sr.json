@@ -1,0 +1,30 @@
+{
+	"ADMIN": {
+		"TITLE": "Administracija",
+		"PASSWORD": "Administratorska lozinka",
+		"LOGIN": "Prijava",
+		"EXPORT": "Izvezi",
+		"SESSION": "Sesija",
+		"ALL_SESSIONS": "Sve sesije",
+		"IMPORT": "Uvezi",
+		"IMPORT_HINT": "Izaberi datoteku izvezenu sa ove stranice. Dokumenti se dodaju ili zamenjuju takvi kakvi jesu, ništa drugo se ne briše.",
+		"IMPORT_CONFIRM": "Uvesti ovu datoteku? Dokumenti sa istim id-om biće prepisani.",
+		"IMPORT_DONE": "Uvoz završen — {{counts}}",
+		"CLEAN": "Očisti bazu",
+		"CLEAN_HINT": "Briše igre, događaje i osećanja čija sesija više ne postoji.",
+		"CLEAN_CONFIRM": "Trajno obrisati podatke bez sesije? Ovo se ne može poništiti.",
+		"CLEAN_DONE": "Čišćenje završeno — {{counts}}",
+		"DEV_MODE": "Programerski režim",
+		"COLLECTION": {
+			"sessions": "Sesije",
+			"gameStates": "Igre",
+			"events": "Događaji",
+			"surveys": "Osećanja"
+		},
+		"LOGOUT": "Odjava",
+		"DELETE_SESSION": "Obriši sesiju",
+		"DELETE_SESSION_HINT": "Briše izabranu sesiju sa njenim igrama, događajima i osećanjima.",
+		"DELETE_SESSION_CONFIRM": "Trajno obrisati ovu sesiju i sve njene podatke? Ovo se ne može poništiti.",
+		"DELETE_SESSION_DONE": "Sesija „{{name}}” je obrisana"
+	}
+}

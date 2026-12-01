@@ -10,7 +10,6 @@ export const environment = {
 		GET_BY_SHORT_ID: 'session/short/',
 		CREATE: 'session/create',
 		UPDATE: 'session/update',
-		DELETE: 'session/delete',
 		START: 'session/start',
 		REOPEN: 'session/reopen',
 		KILL_GAME: 'session/kill-game',
@@ -21,6 +20,14 @@ export const environment = {
 	},
 	TOOLS: {
 		SIMULATE: 'tools/simulate',
+	},
+	ADMIN: {
+		LOGIN: 'admin/login',
+		EXPORT: 'admin/export',
+		IMPORT: 'admin/import',
+		CLEAN: 'admin/clean',
+		DELETE_SESSION: 'admin/session/delete',
+		DEV_MODE: 'admin/session/dev-mode',
 	},
 	AVATAR: {
 		JOIN: 'avatar/join',

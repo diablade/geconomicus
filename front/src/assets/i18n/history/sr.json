@@ -4,7 +4,6 @@
 		"GUNY_BUBBLE": "Pronađi sve igre odigrane otkad postojim… pamćenje mi je kao sef!",
 		"LEGACY_TITLE": "Stare igre (V1)",
 		"EMPTY": "Nema pronađenih igara.",
-		"DELETE_CONFIRM": "Obrisati igru?",
 		"JOIN_AS_NEW_PLAYER": "Pridruži se (novi igrač)",
 		"JOIN_AS_MASTER": "Pridruži se kao animator",
 		"CREATED_ON": "Kreirano",
@@ -30,12 +29,6 @@
 			"ENDED": "Završeno",
 			"OPEN": "Otvoreno",
 			"IN_PROGRESS": "U toku"
-		},
-		"DELETE_SESSION": "Sesija je obrisana",
-		"DELETE_GAME": "sesija je obrisana",
-		"DELETE_DIALOG": {
-			"TITLE": "Da li potvrđuješ?",
-			"MESSAGE": "Ova radnja je nepovratna."
 		}
 	}
 }

@@ -1,0 +1,30 @@
+{
+	"ADMIN": {
+		"TITLE": "Verwaltung",
+		"PASSWORD": "Admin-Passwort",
+		"LOGIN": "Anmelden",
+		"EXPORT": "Exportieren",
+		"SESSION": "Sitzung",
+		"ALL_SESSIONS": "Alle Sitzungen",
+		"IMPORT": "Importieren",
+		"IMPORT_HINT": "Wähle eine von dieser Seite exportierte Datei. Dokumente werden unverändert hinzugefügt oder ersetzt, sonst wird nichts gelöscht.",
+		"IMPORT_CONFIRM": "Diese Datei importieren? Dokumente mit derselben ID werden überschrieben.",
+		"IMPORT_DONE": "Import abgeschlossen — {{counts}}",
+		"CLEAN": "Datenbank bereinigen",
+		"CLEAN_HINT": "Löscht Spiele, Ereignisse und Empfindungen, deren Sitzung nicht mehr existiert.",
+		"CLEAN_CONFIRM": "Verwaiste Daten endgültig löschen? Das kann nicht rückgängig gemacht werden.",
+		"CLEAN_DONE": "Bereinigung abgeschlossen — {{counts}}",
+		"DEV_MODE": "Entwicklermodus",
+		"COLLECTION": {
+			"sessions": "Sitzungen",
+			"gameStates": "Spiele",
+			"events": "Ereignisse",
+			"surveys": "Empfindungen"
+		},
+		"LOGOUT": "Abmelden",
+		"DELETE_SESSION": "Sitzung löschen",
+		"DELETE_SESSION_HINT": "Löscht die gewählte Sitzung mit ihren Spielen, Ereignissen und Empfindungen.",
+		"DELETE_SESSION_CONFIRM": "Diese Sitzung und alle ihre Daten endgültig löschen? Das kann nicht rückgängig gemacht werden.",
+		"DELETE_SESSION_DONE": "Sitzung „{{name}}“ gelöscht"
+	}
+}

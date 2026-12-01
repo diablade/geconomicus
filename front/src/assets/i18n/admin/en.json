@@ -1,0 +1,30 @@
+{
+	"ADMIN": {
+		"TITLE": "Admin",
+		"PASSWORD": "Admin password",
+		"LOGIN": "Log in",
+		"EXPORT": "Export",
+		"SESSION": "Session",
+		"ALL_SESSIONS": "All sessions",
+		"IMPORT": "Import",
+		"IMPORT_HINT": "Pick a file exported from this page. Documents are added or replaced as they are, nothing else is deleted.",
+		"IMPORT_CONFIRM": "Import this file? Documents with the same id will be overwritten.",
+		"IMPORT_DONE": "Import done — {{counts}}",
+		"CLEAN": "Clean the database",
+		"CLEAN_HINT": "Deletes the games, events and feelings whose session no longer exists.",
+		"CLEAN_CONFIRM": "Permanently delete the orphan data? This cannot be undone.",
+		"CLEAN_DONE": "Cleanup done — {{counts}}",
+		"DEV_MODE": "Developer mode",
+		"COLLECTION": {
+			"sessions": "Sessions",
+			"gameStates": "Games",
+			"events": "Events",
+			"surveys": "Feelings"
+		},
+		"LOGOUT": "Log out",
+		"DELETE_SESSION": "Delete a session",
+		"DELETE_SESSION_HINT": "Deletes the chosen session with its games, events and feelings.",
+		"DELETE_SESSION_CONFIRM": "Permanently delete this session and all its data? This cannot be undone.",
+		"DELETE_SESSION_DONE": "Session “{{name}}” deleted"
+	}
+}

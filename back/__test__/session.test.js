@@ -24,6 +24,9 @@ import EventModel from '../src/event/event.model.js';
 import SurveyModel from '../src/survey/survey.model.js';
 import mongoose from 'mongoose';
 import { GAME_STATUS } from '@geco/shared';
+import { signAdminToken } from '../src/misc/token.service.js';
+
+const ADMIN_AUTH = { Authorization: `Bearer ${signAdminToken()}` };
 
 /* ================= SETUP ================= */
 const agent = request.agent(app);
@@ -145,10 +148,7 @@ describe("SESSION controller tests", () => {
             ]);
             await SurveyModel.collection.insertOne({ sessionId, gameStateId: gameStateId.toString(), avatarIdx: '0' });
 
-            const res = await agent.post("/session/delete").send({
-                sessionId: sessionId,
-                password: "admin",
-            });
+            const res = await agent.post('/admin/session/delete').set(ADMIN_AUTH).send({ sessionId });
             expect(res.status).toBe(200);
             expect(res.body).toBeTruthy();
             expect(res.body.name).toBe("test-name-session-updated");

@@ -4,7 +4,6 @@
 		"GUNY_BUBBLE": "Encontra todas as partidas jogadas desde que eu existo… a minha memória é um cofre!",
 		"LEGACY_TITLE": "Partidas antigas (V1)",
 		"EMPTY": "Nenhuma partida encontrada.",
-		"DELETE_CONFIRM": "Excluir uma partida ?",
 		"JOIN_AS_NEW_PLAYER": "Entrar (novo jogador)",
 		"JOIN_AS_MASTER": "Entrar como animador",
 		"CREATED_ON": "Criado em",
@@ -30,12 +29,6 @@
 			"ENDED": "Encerrada",
 			"OPEN": "Aberta",
 			"IN_PROGRESS": "Em progresso"
-		},
-		"DELETE_SESSION": "A sessão foi excluída",
-		"DELETE_GAME": "a sessão foi excluída",
-		"DELETE_DIALOG": {
-			"TITLE": "Você confirma ?",
-			"MESSAGE": "Esta ação não pode ser desfeita."
 		}
 	}
 }

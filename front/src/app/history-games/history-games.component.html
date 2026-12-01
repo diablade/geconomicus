@@ -64,10 +64,6 @@
 					<fa-icon [icon]="sortOrder === 'asc' ? faArrowUpWideShort : faArrowDownShortWide"></fa-icon>
 				</button>
 			</div>
-
-			<mat-slide-toggle class="delete-toggle" [color]="'warn'" [(ngModel)]="deleteGames">
-				{{ 'HISTORY.DELETE_CONFIRM' | translate }}
-			</mat-slide-toggle>
 		</section>
 
 		<div *ngIf="!sessions" class="state">
@@ -136,14 +132,6 @@
 						[routerLink]="['/results', session._id]">
 						{{ 'HISTORY.VIEW_RESULTS' | translate }}
 					</button>
-					<button
-						*ngIf="deleteGames"
-						class="trash"
-						mat-icon-button
-						[attr.aria-label]="'DELETE' | translate"
-						(click)="onDeleteSession(session)">
-						<fa-icon [icon]="faTrashCan"></fa-icon>
-					</button>
 				</div>
 			</article>
 		</section>
@@ -180,14 +168,6 @@
 							class="ghost-btn"
 							[routerLink]="game.status === C.END_GAME ? ['/ogame', game._id, 'results'] : ['/ogame', game._id, 'master']">
 							{{ (game.status === C.END_GAME ? 'HISTORY.VIEW_RESULTS' : 'HISTORY.VIEW') | translate }}
-						</button>
-						<button
-							*ngIf="deleteGames"
-							class="trash"
-							mat-icon-button
-							[attr.aria-label]="'DELETE' | translate"
-							(click)="onDeleteGame(game)">
-							<fa-icon [icon]="faTrashCan"></fa-icon>
 						</button>
 					</div>
 				</li>

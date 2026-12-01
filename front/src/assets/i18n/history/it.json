@@ -4,7 +4,6 @@
 		"GUNY_BUBBLE": "Ritrova tutte le partite giocate da quando esisto… ho una memoria da cassaforte!",
 		"LEGACY_TITLE": "Partite precedenti (V1)",
 		"EMPTY": "Nessuna partita trovata.",
-		"DELETE_CONFIRM": "Eliminare un gioco?",
 		"JOIN_AS_NEW_PLAYER": "Unisciti (nuovo giocatore)",
 		"JOIN_AS_MASTER": "Unisciti come animatore",
 		"CREATED_ON": "Creato il",
@@ -30,12 +29,6 @@
 			"ENDED": "Terminato",
 			"OPEN": "Aperto",
 			"IN_PROGRESS": "In corso"
-		},
-		"DELETE_SESSION": "La sessione è stata eliminata",
-		"DELETE_GAME": "la sessione è stata eliminata",
-		"DELETE_DIALOG": {
-			"TITLE": "Confermi?",
-			"MESSAGE": "Questa azione è irreversibile."
 		}
 	}
 }

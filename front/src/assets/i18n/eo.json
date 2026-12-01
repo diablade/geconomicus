@@ -266,7 +266,13 @@
 		"TRANSACTION": "Malsukceso de la transakcio",
 		"UNKNOWN_GAME_TYPE": "Nekonata speco de partio",
 		"WRONG_GAME": "Malĝusta partio",
-		"GAME_STATE_NOT_FOUND": "Partio ne trovita"
+		"GAME_STATE_NOT_FOUND": "Partio ne trovita",
+		"ADMIN_UNAUTHORIZED": "Malĝusta administra pasvorto",
+		"ADMIN_EXPORT": "Eksporto malsukcesis",
+		"ADMIN_IMPORT": "Importo malsukcesis",
+		"ADMIN_IMPORT_FORMAT": "Nelegebla dosiero: JSON-eksporto estas atendata",
+		"ADMIN_CLEAN": "Purigado malsukcesis",
+		"ADMIN_SESSION_EXPIRED": "Administra seanco eksvalidiĝis, bonvolu ensaluti denove"
 	},
 	"SOCKET": {
 		"KICKED": {
@@ -345,6 +351,7 @@
 		"GALILEO": "Galileo",
 		"GINI": "Gini",
 		"FISCALITE": "Impostado",
-		"CARDS": "Kartoj"
+		"CARDS": "Kartoj",
+		"ADMIN": "Administrado"
 	}
 }

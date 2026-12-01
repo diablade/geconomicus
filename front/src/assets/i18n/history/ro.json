@@ -4,7 +4,6 @@
 		"GUNY_BUBBLE": "Găsește toate jocurile jucate de când exist… am o memorie de seif!",
 		"LEGACY_TITLE": "Jocuri vechi (V1)",
 		"EMPTY": "Niciun joc găsit.",
-		"DELETE_CONFIRM": "Ștergi jocul?",
 		"JOIN_AS_NEW_PLAYER": "Alătură-te (jucător nou)",
 		"JOIN_AS_MASTER": "Alătură-te ca animator",
 		"CREATED_ON": "Creat pe",
@@ -30,12 +29,6 @@
 			"ENDED": "Încheiat",
 			"OPEN": "Deschis",
 			"IN_PROGRESS": "În desfășurare"
-		},
-		"DELETE_SESSION": "Sesiunea a fost ștearsă",
-		"DELETE_GAME": "sesiunea a fost ștearsă",
-		"DELETE_DIALOG": {
-			"TITLE": "Confirmi?",
-			"MESSAGE": "Această acțiune este ireversibilă."
 		}
 	}
 }

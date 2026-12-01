@@ -1,4 +1,3 @@
-import env from '#config/env';
 import log from '#config/log';
 import socket from '#config/socket';
 import { IO, DB_EVENTS, PLAYER_TYPE, ROOMS, GAME_STATUS } from '@geco/shared';
@@ -8,7 +7,6 @@ import RulesService from './rules/rules.service.js';
 import EventService from '../event/event.service.js';
 import SurveyService from '../survey/survey.service.js';
 import GameStateService from '../gameState/services/game.state.service.js';
-import bcrypt from 'bcrypt';
 
 const SessionController = {};
 
@@ -109,34 +107,6 @@ SessionController.getAll = async (req, res, next) => {
 		});
 	}
 };
-/** Delete a session after its games, events and surveys, so a failure midway leaves the session in place and a retry finishes the job. */
-SessionController.delete = async (req, res, next) => {
-	try {
-		//todo rules manager to delete all rules associated
-		const password = req.body.password;
-		const sessionId = req.body.sessionId;
-		if (
-			(env.geco_environment === 'production' && bcrypt.compareSync(password, env.admin_password)) ||
-			(env.geco_environment !== 'production' && password === 'admin')
-		) {
-			await GameStateService.removeAllBySessionId(sessionId);
-			await EventService.removeAllBySessionId(sessionId);
-			await SurveyService.removeAllBySessionId(sessionId);
-			const deletedSession = await SessionService.delete(sessionId);
-			return res.status(200).json(deletedSession);
-		} else {
-			return res.status(500).json({
-				message: 'ERROR.SESSION_REMOVE_BY_ID',
-			});
-		}
-	} catch (err) {
-		log.error(`[SessionController] try remove session with error:`, err);
-		return res.status(500).json({
-			message: 'ERROR.SESSION_REMOVE_BY_ID',
-		});
-	}
-};
-
 /** Delete one game of a session with its events and surveys, and free its rule slot. */
 SessionController.killGame = async (req, res, next) => {
 	try {

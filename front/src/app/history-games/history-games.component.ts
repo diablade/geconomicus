@@ -6,15 +6,12 @@ import * as C from '../../../../back/config/constantes_deprecated.cjs';
 
 import * as _ from 'lodash-es';
 import {
-	faTrashCan,
 	faArrowUpWideShort,
 	faArrowDownShortWide,
 	faArrowLeft,
 	faMagnifyingGlass,
 	faChevronRight,
 } from '@fortawesome/free-solid-svg-icons';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { SnackbarService } from '../services/snackbar.service';
 import { I18nService } from '../services/i18n.service';
 import { SessionService } from '../services/api/session.service';
 import { Session } from '../models/session';
@@ -67,13 +64,11 @@ export class HistoryGamesComponent implements OnInit, AfterViewInit, OnDestroy {
 		{ value: SESSION_STATUS.ENDED, label: 'HISTORY.STATUS.ENDED' },
 	];
 	C = C;
-	faTrashCan = faTrashCan;
 	faArrowUpWideShort = faArrowUpWideShort;
 	faArrowDownShortWide = faArrowDownShortWide;
 	faArrowLeft = faArrowLeft;
 	faMagnifyingGlass = faMagnifyingGlass;
 	faChevronRight = faChevronRight;
-	deleteGames = false;
 	games: any;
 	sessions: Session[] | null = null;
 	statusCounts: Record<string, number> = {};
@@ -87,8 +82,6 @@ export class HistoryGamesComponent implements OnInit, AfterViewInit, OnDestroy {
 
 	constructor(
 		private backService: DeprecatedBackService,
-		public dialog: MatDialog,
-		private snackbarService: SnackbarService,
 		private i18nService: I18nService,
 		private themesService: ThemesService,
 		private sessionService: SessionService,
@@ -211,40 +204,4 @@ export class HistoryGamesComponent implements OnInit, AfterViewInit, OnDestroy {
 	getStatusClassLegacy(status: string): string {
 		return this.getStatusClass(this.legacyToSessionStatus(status));
 	}
-
-	/** Asks for the delete password, then deletes a legacy game. */
-	onDeleteGame(game: any) {
-		const dialogRef = this.dialog.open(GameDeleteDialog, {});
-		dialogRef.afterClosed().subscribe((dataRaw) => {
-			if (dataRaw) {
-				this.backService.deleteGame(game._id, dataRaw).subscribe(() => {
-					this.snackbarService.showSuccess(this.i18nService.instant('HISTORY.DELETE_GAME'));
-					this.games = _.filter(this.games, (g) => g._id !== game._id);
-				});
-			}
-		});
-	}
-
-	/** Asks for the delete password, then deletes a session. */
-	onDeleteSession(session: Session) {
-		const dialogRef = this.dialog.open(GameDeleteDialog, {});
-		dialogRef.afterClosed().subscribe((dataRaw) => {
-			if (dataRaw) {
-				this.sessionService.delete(session._id, dataRaw).subscribe(() => {
-					this.snackbarService.showSuccess(this.i18nService.instant('HISTORY.DELETE_SESSION'));
-					this.setSessions(_.filter(this.sessions, (s) => s._id !== session._id));
-				});
-			}
-		});
-	}
-}
-
-@Component({
-	selector: 'game-delete-dialog',
-	templateUrl: './game-delete-dialog.html',
-})
-export class GameDeleteDialog {
-	value = '';
-
-	constructor(public dialogRef: MatDialogRef<GameDeleteDialog>) {}
 }

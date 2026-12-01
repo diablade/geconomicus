@@ -175,15 +175,6 @@ export class SessionService {
 		});
 	}
 
-	delete(sessionId: string, password: string) {
-		return this.http
-			.post<any>(environment.API_HOST + environment.SESSION.DELETE, {
-				sessionId,
-				password,
-			})
-			.pipe(catchError((err) => this.errorService.handleError(err, ERROR, 'ERROR.DELETE')));
-	}
-
 	join(sessionId: string, name: string): Observable<any> {
 		return this.http
 			.post<any>(environment.API_HOST + environment.AVATAR.JOIN, {

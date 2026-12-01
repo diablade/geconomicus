@@ -1,0 +1,30 @@
+{
+	"ADMIN": {
+		"TITLE": "Administración",
+		"PASSWORD": "Contraseña de administrador",
+		"LOGIN": "Iniciar sesión",
+		"EXPORT": "Exportar",
+		"SESSION": "Sesión",
+		"ALL_SESSIONS": "Todas las sesiones",
+		"IMPORT": "Importar",
+		"IMPORT_HINT": "Elige un archivo exportado desde esta página. Los documentos se añaden o reemplazan tal cual, no se borra nada más.",
+		"IMPORT_CONFIRM": "¿Importar este archivo? Los documentos con el mismo id se sobrescribirán.",
+		"IMPORT_DONE": "Importación terminada — {{counts}}",
+		"CLEAN": "Limpiar la base de datos",
+		"CLEAN_HINT": "Borra las partidas, eventos y sentimientos cuya sesión ya no existe.",
+		"CLEAN_CONFIRM": "¿Borrar definitivamente los datos huérfanos? Esta acción es irreversible.",
+		"CLEAN_DONE": "Limpieza terminada — {{counts}}",
+		"DEV_MODE": "Modo desarrollador",
+		"COLLECTION": {
+			"sessions": "Sesiones",
+			"gameStates": "Partidas",
+			"events": "Eventos",
+			"surveys": "Sentimientos"
+		},
+		"LOGOUT": "Cerrar sesión",
+		"DELETE_SESSION": "Eliminar una sesión",
+		"DELETE_SESSION_HINT": "Elimina la sesión elegida con sus partidas, eventos y sentimientos.",
+		"DELETE_SESSION_CONFIRM": "¿Eliminar definitivamente esta sesión y todos sus datos? Esta acción es irreversible.",
+		"DELETE_SESSION_DONE": "Sesión «{{name}}» eliminada"
+	}
+}

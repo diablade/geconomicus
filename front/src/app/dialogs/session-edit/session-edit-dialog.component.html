@@ -21,12 +21,6 @@
 				<option *ngFor="let theme of themes" [ngValue]="theme">{{ theme | translate }}</option>
 			</select>
 		</label>
-		<div class="dlg-section">
-			<div class="dlg-row">
-				<span class="dlg-label">{{ 'MASTER.DEV_MODE' | translate }}</span>
-				<mat-slide-toggle [(ngModel)]="session.devMode"></mat-slide-toggle>
-			</div>
-		</div>
 	</div>
 	<footer class="dlg-actions">
 		<button mat-stroked-button [mat-dialog-close]="null">{{ 'CANCEL' | translate }}</button>

@@ -19,7 +19,6 @@ export const sanitize = {
 		name: Joi.string().required(),
 		animator: Joi.string().default('-'),
 		location: Joi.string().default('-'),
-		devMode: Joi.boolean().default(false),
 		theme: Joi.string().default('CLASSIC'),
 	}).required(),
 	start: Joi.object({
@@ -43,21 +42,10 @@ export const sanitize = {
 			name: Joi.string(),
 			animator: Joi.string(),
 			location: Joi.string(),
-			devMode: Joi.boolean(),
 			theme: Joi.string(),
 			status: Joi.string().valid(...Object.values(SESSION_STATUS)),
 		}).required(),
 	}).required(),
-	deleteSession: Joi.object({
-		sessionId: Joi.string().custom(isValidObjectId).required().messages({
-			'any.invalid': 'Invalid session ID format',
-			'any.required': 'Session ID is required',
-		}),
-		password: Joi.string().required().min(5).messages({
-			'any.required': 'Password is required',
-			'string.min': 'Password must be at least 5 characters long',
-		}),
-	}),
 	killGame: Joi.object({
 		sessionId: Joi.string().custom(isValidObjectId).required().messages({
 			'any.invalid': 'Invalid session ID format',

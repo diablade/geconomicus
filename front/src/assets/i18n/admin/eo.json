@@ -1,0 +1,30 @@
+{
+	"ADMIN": {
+		"TITLE": "Administrado",
+		"PASSWORD": "Administra pasvorto",
+		"LOGIN": "Ensaluti",
+		"EXPORT": "Eksporti",
+		"SESSION": "Seanco",
+		"ALL_SESSIONS": "Ĉiuj seancoj",
+		"IMPORT": "Importi",
+		"IMPORT_HINT": "Elektu dosieron eksportitan el ĉi tiu paĝo. La dokumentoj estas aldonitaj aŭ anstataŭigitaj senŝanĝe, nenio alia estas forigita.",
+		"IMPORT_CONFIRM": "Ĉu importi ĉi tiun dosieron? Dokumentoj kun la sama identigilo estos anstataŭigitaj.",
+		"IMPORT_DONE": "Importo finita — {{counts}}",
+		"CLEAN": "Purigi la datumbazon",
+		"CLEAN_HINT": "Forigas la ludojn, eventojn kaj impresojn kies seanco ne plu ekzistas.",
+		"CLEAN_CONFIRM": "Ĉu definitive forigi la orfajn datumojn? Ĉi tio ne estas malfarebla.",
+		"CLEAN_DONE": "Purigado finita — {{counts}}",
+		"DEV_MODE": "Programista reĝimo",
+		"COLLECTION": {
+			"sessions": "Seancoj",
+			"gameStates": "Ludoj",
+			"events": "Eventoj",
+			"surveys": "Impresoj"
+		},
+		"LOGOUT": "Elsaluti",
+		"DELETE_SESSION": "Forigi seancon",
+		"DELETE_SESSION_HINT": "Forigas la elektitan seancon kun ĝiaj ludoj, eventoj kaj impresoj.",
+		"DELETE_SESSION_CONFIRM": "Ĉu definitive forigi ĉi tiun seancon kaj ĉiujn ĝiajn datumojn? Ĉi tio ne estas malfarebla.",
+		"DELETE_SESSION_DONE": "Seanco “{{name}}” forigita"
+	}
+}

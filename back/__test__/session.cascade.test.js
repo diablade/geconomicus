@@ -8,6 +8,9 @@ import mongoose from 'mongoose';
 import GameStateModel from '../src/gameState/game.state.model.js';
 import EventService from '../src/event/event.service.js';
 import GameStateManager from '../src/gameState/managers/GameStateManager.js';
+import { signAdminToken } from '../src/misc/token.service.js';
+
+const ADMIN_AUTH = { Authorization: `Bearer ${signAdminToken()}` };
 
 const agent = request.agent(app);
 
@@ -37,7 +40,7 @@ describe('SESSION DELETE WHILE A GAME IS STILL WORKING', () => {
 			await EventService.postMany([{ typeEvent: 'late', sessionId, gameStateId }], gameStateId);
 		});
 
-		const deleted = await agent.post('/session/delete').send({ sessionId, password: 'admin' });
+		const deleted = await agent.post('/admin/session/delete').set(ADMIN_AUTH).send({ sessionId });
 		await slowJob;
 
 		expect(deleted.status).toBe(200);

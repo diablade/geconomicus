@@ -4,7 +4,6 @@
         "GUNY_BUBBLE": "Retrouve toutes les sessions jouées depuis que j’existe… j’ai une mémoire de coffre-fort !",
         "LEGACY_TITLE": "Anciennes sessions (V1)",
         "EMPTY": "Aucune session trouvée.",
-        "DELETE_CONFIRM": "Supprimer une session ?",
         "JOIN_AS_NEW_PLAYER": "Rejoindre (nouveau joueur)",
         "JOIN_AS_MASTER": "Rejoindre en tant qu'animateur",
         "CREATED_ON": "Créé le",
@@ -30,12 +29,6 @@
             "ENDED": "Terminé",
             "OPEN": "Ouvert",
             "IN_PROGRESS": "En cours"
-        },
-        "DELETE_SESSION": "La session est supprimée",
-        "DELETE_GAME": "la session est supprimée",
-        "DELETE_DIALOG": {
-            "TITLE": "Confirmez-vous ?",
-            "MESSAGE": "Cette action est irréversible."
         }
     }
 }

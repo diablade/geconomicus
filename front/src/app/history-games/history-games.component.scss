@@ -185,14 +185,6 @@ $text-muted: rgba(255, 255, 255, 0.65);
 	opacity: 0.7;
 }
 
-.delete-toggle {
-	margin-left: auto;
-}
-
-.delete-toggle ::ng-deep .mdc-form-field {
-	color: $text-muted;
-}
-
 
 
 
@@ -292,11 +284,6 @@ $text-muted: rgba(255, 255, 255, 0.65);
 	}
 }
 
-.trash {
-	margin-left: auto;
-	color: rgb(248, 113, 113);
-}
-
 .legacy {
 	summary {
 		display: flex;
@@ -386,10 +373,6 @@ $text-muted: rgba(255, 255, 255, 0.65);
 
 	.toolbar {
 		position: static;
-	}
-
-	.delete-toggle {
-		margin-left: 0;
 	}
 
 	.history {

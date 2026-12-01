@@ -4,7 +4,6 @@
 		"GUNY_BUBBLE": "Find every session played since I came to life… my memory is a vault!",
 		"LEGACY_TITLE": "Old games (V1)",
 		"EMPTY": "No game found.",
-		"DELETE_CONFIRM": "Delete a game?",
 		"JOIN_AS_NEW_PLAYER": "Join (new player)",
 		"JOIN_AS_MASTER": "Join as facilitator",
 		"CREATED_ON": "Created on",
@@ -30,12 +29,6 @@
 			"ENDED": "Ended",
 			"OPEN": "Open",
 			"IN_PROGRESS": "In progress"
-		},
-		"DELETE_SESSION": "The session has been deleted",
-		"DELETE_GAME": "the session has been deleted",
-		"DELETE_DIALOG": {
-			"TITLE": "Are you sure?",
-			"MESSAGE": "This action cannot be undone."
 		}
 	}
 }

@@ -40,7 +40,7 @@ import 'chartjs-plugin-zoom';
 import { ScannerQrCode } from './dialogs/scanner-qr-code/scanner-qr-code.component';
 import { MatListModule } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
-import { GameDeleteDialog, HistoryGamesComponent } from './history-games/history-games.component';
+import { HistoryGamesComponent } from './history-games/history-games.component';
 import { SurveyComponent } from './survey/survey.component';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatChipsModule } from '@angular/material/chips';
@@ -97,6 +97,7 @@ import { EventsV2Component } from './events-v2/events-v2.component';
 import { SessionResultsCompareComponent } from './session-results-compare/session-results-compare.component';
 import { SurveysComponent } from './surveys/surveys.component';
 import { ToolsComponent } from './tools/tools.component';
+import { AdminComponent } from './admin/admin.component';
 import { ToolsExplainComponent } from './tools/tools-explain.component';
 import { CardsComponent } from './cards/cards.component';
 import { OverlayModule } from '@angular/cdk/overlay';
@@ -146,7 +147,6 @@ LOAD_WASM().subscribe();
 		ActionDialogComponent,
 		ShortcodeDialogComponent,
 		AssistModeDialogComponent,
-		GameDeleteDialog,
 		MasterAdminComponent,
 		LanguageBtnComponent,
 		NoticeBtnComponent,
@@ -178,6 +178,7 @@ LOAD_WASM().subscribe();
         SessionResultsCompareComponent,
         SurveysComponent,
         ToolsComponent,
+        AdminComponent,
         ToolsExplainComponent,
 		CardsComponent,
 		OverlayComponent,

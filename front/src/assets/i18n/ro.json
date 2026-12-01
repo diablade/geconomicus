@@ -266,7 +266,13 @@
         "TRANSACTION": "Tranzacția a eșuat",
         "UNKNOWN_GAME_TYPE": "Tip de partidă necunoscut",
         "WRONG_GAME": "Partidă greșită",
-        "GAME_STATE_NOT_FOUND": "Partidă negăsită"
+        "GAME_STATE_NOT_FOUND": "Partidă negăsită",
+        "ADMIN_UNAUTHORIZED": "Parolă de administrator greșită",
+        "ADMIN_EXPORT": "Export eșuat",
+        "ADMIN_IMPORT": "Import eșuat",
+        "ADMIN_IMPORT_FORMAT": "Fișier ilizibil: se așteaptă un export JSON",
+        "ADMIN_CLEAN": "Curățare eșuată",
+        "ADMIN_SESSION_EXPIRED": "Sesiunea de administrator a expirat, autentifică-te din nou"
     },
     "SOCKET": {
         "KICKED": {
@@ -345,6 +351,7 @@
         "GALILEO": "Galileo",
         "GINI": "Gini",
         "FISCALITE": "Fiscalitate",
-        "CARDS": "Cărți"
+        "CARDS": "Cărți",
+        "ADMIN": "Administrare"
     }
 }

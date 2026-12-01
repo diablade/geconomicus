@@ -18,17 +18,24 @@ afterAll(async () => {
 	await db.close();
 });
 
-describe('SESSION DELETE IN PRODUCTION', () => {
-	test('refuses the dev password and deletes only with the admin password', async () => {
+describe('ADMIN LOGIN IN PRODUCTION', () => {
+	test('refuses the dev password, and only the issued token deletes a session', async () => {
 		const session = await SessionModel.create({ name: 'Atelier prod', shortId: 'prod' });
 		const sessionId = session._id.toString();
 
-		const withDevPassword = await agent.post('/session/delete').send({ sessionId, password: 'admin' });
-		expect(withDevPassword.status).toBe(500);
+		expect((await agent.post('/admin/login').send({ password: 'admin' })).status).toBe(401);
+
+		const noToken = await agent.post('/admin/session/delete').send({ sessionId });
+		expect(noToken.status).toBe(401);
 		expect(await SessionModel.findById(sessionId)).not.toBeNull();
 
-		const withAdminPassword = await agent.post('/session/delete').send({ sessionId, password: ADMIN_PASSWORD });
-		expect(withAdminPassword.status).toBe(200);
+		const login = await agent.post('/admin/login').send({ password: ADMIN_PASSWORD });
+		expect(login.status).toBe(200);
+		const deleted = await agent
+			.post('/admin/session/delete')
+			.set('Authorization', `Bearer ${login.body.token}`)
+			.send({ sessionId });
+		expect(deleted.status).toBe(200);
 		expect(await SessionModel.findById(sessionId)).toBeNull();
 	});
 });

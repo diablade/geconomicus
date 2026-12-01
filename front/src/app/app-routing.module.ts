@@ -19,6 +19,7 @@ import { SessionResultsCompareComponent } from './session-results-compare/sessio
 import { SurveysComponent } from './surveys/surveys.component';
 import { ToolsComponent } from './tools/tools.component';
 import { CardsComponent } from './cards/cards.component';
+import { AdminComponent } from './admin/admin.component';
 
 /** Refuses browser back/forward (swipe gesture, hardware back button) on player and animator pages, so navigation only follows the app's own buttons. */
 const blockBrowserHistory: CanDeactivateFn<unknown> = () => inject(Router).getCurrentNavigation()?.trigger !== 'popstate';
@@ -39,6 +40,7 @@ const routes: Routes = [
 	{ path: 'surveys', component: SurveysComponent, title: 'TAB_TITLE.SURVEYS' },
 	{ path: 'tools', component: ToolsComponent, title: 'TAB_TITLE.TOOLS' },
 	{ path: 'cards', component: CardsComponent, title: 'TAB_TITLE.CARDS' },
+	{ path: 'admin', component: AdminComponent, title: 'TAB_TITLE.ADMIN' },
 	{ path: 'module/galileo', component: ModuleGalileoComponent, title: 'TAB_TITLE.GALILEO' },
 	{ path: 'module/gini', component: ModuleWealthDistribComponent, title: 'TAB_TITLE.GINI' },
 	{ path: 'module/fiscalite', component: ModuleFiscaliteComponent, title: 'TAB_TITLE.FISCALITE' },

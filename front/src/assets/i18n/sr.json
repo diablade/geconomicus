@@ -266,7 +266,13 @@
         "TRANSACTION": "Transakcija nije uspela",
         "UNKNOWN_GAME_TYPE": "Nepoznat tip igre",
         "WRONG_GAME": "Pogrešna igra",
-        "GAME_STATE_NOT_FOUND": "Igra nije pronađena"
+        "GAME_STATE_NOT_FOUND": "Igra nije pronađena",
+        "ADMIN_UNAUTHORIZED": "Pogrešna administratorska lozinka",
+        "ADMIN_EXPORT": "Izvoz nije uspeo",
+        "ADMIN_IMPORT": "Uvoz nije uspeo",
+        "ADMIN_IMPORT_FORMAT": "Nečitljiva datoteka: očekuje se JSON izvoz",
+        "ADMIN_CLEAN": "Čišćenje nije uspelo",
+        "ADMIN_SESSION_EXPIRED": "Administratorska sesija je istekla, prijavi se ponovo"
     },
     "SOCKET": {
         "KICKED": {
@@ -345,6 +351,7 @@
         "GALILEO": "Galileo",
         "GINI": "Gini",
         "FISCALITE": "Oporezivanje",
-        "CARDS": "Karte"
+        "CARDS": "Karte",
+        "ADMIN": "Administracija"
     }
 }
