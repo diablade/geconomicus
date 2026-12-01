@@ -293,6 +293,14 @@ html {
 	}
 }
 
+.glass-icon-btn {
+	flex-shrink: 0;
+	color: white;
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	backdrop-filter: blur(12px);
+}
+
 .light-bg {
 	--ink: #1d1d1d;
 	--ink-muted: rgba(0, 0, 0, 0.62);
@@ -307,6 +315,11 @@ html {
 		border-color: rgba(0, 0, 0, 0.35) !important;
 		color: #1d1d1d !important;
 		background: rgba(255, 255, 255, 0.5) !important;
+	}
+
+	.glass-icon-btn {
+		color: var(--ink);
+		border-color: var(--line);
 	}
 }
 

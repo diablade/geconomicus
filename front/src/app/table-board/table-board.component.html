@@ -6,12 +6,12 @@
 			<header class="frame frame-glass topbar">
 				<div class="topbar-left">
 					<button
-						mat-stroked-button
-						 color="accent"
-						class="box-shadowed blur whiteBtn"
-						[routerLink]="['/master', sessionId, gameStateId]">
-						<mat-icon>arrow_back</mat-icon>
-						{{ 'TABLE.BACK_TO_MASTER_BOARD' | translate }}
+						mat-icon-button
+						class="glass-icon-btn"
+						[routerLink]="['/master', sessionId, gameStateId]"
+						[matTooltip]="'TABLE.BACK_TO_MASTER_BOARD' | translate"
+						[attr.aria-label]="'TABLE.BACK_TO_MASTER_BOARD' | translate">
+						<fa-icon [icon]="faArrowLeft"></fa-icon>
 					</button>
 					<!--					<img class="geco" src="./assets/images/geconomicus.png" alt="Geconomicus" />-->
 					<app-game-controls [gameStateId]="gameStateId"></app-game-controls>
@@ -39,7 +39,7 @@
 					<online-status [connection]="(masterConnection$ | async) || null"></online-status>
 					<button
 						mat-icon-button
-						class="box-shadowed blur whiteBtn"
+						class="glass-icon-btn"
 						[matTooltip]="'TABLE.REFRESH_VIEW' | translate"
 						[attr.aria-label]="'TABLE.REFRESH_VIEW' | translate"
 						(click)="refresh()">
@@ -49,7 +49,7 @@
 					<button
 						*ngIf="!sideTab"
 						mat-icon-button
-						class="box-shadowed blur whiteBtn"
+						class="glass-icon-btn"
 						[matTooltip]="'TABLE.RULES_AND_EVENTS' | translate"
 						[attr.aria-label]="'TABLE.RULES_AND_EVENTS' | translate"
 						[matBadge]="unreadEvents"

@@ -3,7 +3,7 @@ import { PLAYER_GAME_STATUS } from '../services/gameStatus';
 import { ActivatedRoute } from '@angular/router';
 import { BehaviorSubject, Subscription, combineLatest, map, take } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
-import { faCircleInfo } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faCircleInfo } from '@fortawesome/free-solid-svg-icons';
 import { GameStateService } from '../services/api/game-state.service';
 import { I18nService } from '../services/i18n.service';
 import { SnackbarService } from '../services/snackbar.service';
@@ -56,6 +56,7 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 	protected readonly getActionIcon = getActionIcon;
 	protected readonly LEVEL_EMOJIS = ['🟥', '🟨', '🟩', '🟦'];
 	faCircleInfo = faCircleInfo;
+	faArrowLeft = faArrowLeft;
 
 	getBackgroundStyle = getBackgroundStyle;
 
