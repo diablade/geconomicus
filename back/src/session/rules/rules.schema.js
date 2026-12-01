@@ -24,6 +24,7 @@ let RulesSchema = new Schema(
 		latentSquares: { type: Boolean, required: true, default: true },
 		latentSquaresPct: { type: Number, required: true, default: 30 },
 		surveyEnabled: { type: Boolean, required: true, default: true },
+		productionTiers: { type: Boolean, default: true },
 		roundMinutes: { type: Number, required: true, default: 20 },
 		autoDeath: { type: Boolean, required: true, default: true },
 		deathPassTimer: { type: Number, required: true, default: 5 },

@@ -38,6 +38,15 @@ import { OverlayConfig, tradeOverlay } from '../components/overlay/overlay.compo
 import { CreditCountdown, creditCountdownAt } from '../services/creditTools';
 import { makeFakeAvatar, makeFakeBundle } from '../fake/fake-data';
 
+const PRODUCTION_TIERS = [
+	{ at: 1, name: 'GREEN' },
+	{ at: 3, name: 'BLUE' },
+	{ at: 5, name: 'VIOLET' },
+	{ at: 7, name: 'BRONZE' },
+	{ at: 9, name: 'SILVER' },
+	{ at: 11, name: 'GOLD' },
+];
+
 @Component({
 	selector: 'app-player-board',
 	templateUrl: './player-board.component.html',
@@ -246,6 +255,24 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		})
 	);
 
+	/** Returns how many production tiers a player with this many squares has reached, from 0 to 6. */
+	tierOf(squares: number): number {
+		return PRODUCTION_TIERS.filter((tier) => squares >= tier.at).length;
+	}
+
+	/** Returns the tier after the one reached with this many squares, or undefined at the top. */
+	nextTierOf(squares: number) {
+		return PRODUCTION_TIERS[this.tierOf(squares)];
+	}
+
+	/** Returns how far the player is from their current tier to the next one, in percent. */
+	tierProgressOf(squares: number): number {
+		const next = this.nextTierOf(squares);
+		if (!next) return 100;
+		const from = PRODUCTION_TIERS[this.tierOf(squares) - 1]?.at ?? 0;
+		return ((squares - from) / (next.at - from)) * 100;
+	}
+
 	get warningCredit$() {
 		return this.credits$.pipe(map((credits) => credits.some((credit) => credit.status === CREDIT_STATUS.FAULT)));
 	}
@@ -266,6 +293,7 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 	);
 
 	actionTokens$ = inject(PlayerStateService).actionTokens$;
+	squares$ = inject(PlayerStateService).squares$;
 	sessionAvatars$ = inject(PlayerStateService).avatars$;
 
 	vm$ = combineLatest({
@@ -279,6 +307,7 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		session: this.session$,
 		typeTheme: this.typeTheme$,
 		actionTokens: this.actionTokens$,
+		squares: this.squares$,
 		sessionAvatars: this.sessionAvatars$,
 		rate: this.rate$,
 	});
@@ -466,7 +495,12 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		});
 		this.reconnectSub = this.wsService.reconnected$.subscribe(() => {
 			if (this.sessionId && this.gameStateId && this.avatarIdx != undefined && this.playerStateIdx != undefined) {
-				this.playerStateService.loadPlayerState(this.sessionId, this.gameStateId, this.avatarIdx, this.playerStateIdx);
+				this.playerStateService.loadPlayerState(
+					this.sessionId,
+					this.gameStateId,
+					this.avatarIdx,
+					this.playerStateIdx
+				);
 			}
 		});
 	}

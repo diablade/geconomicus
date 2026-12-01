@@ -61,6 +61,8 @@ export class PlayerStateService {
 	rawCards$ = this.cardsSubject.asObservable();
 	private actionTokensSubject = new BehaviorSubject<number>(1);
 	actionTokens$ = this.actionTokensSubject.asObservable();
+	private squaresSubject = new BehaviorSubject<number>(0);
+	squares$ = this.squaresSubject.asObservable();
 	private creditsSubject = new BehaviorSubject<Credit[]>([]);
 	credits$ = this.creditsSubject.asObservable();
 	private rateSubject = new BehaviorSubject<any>(null);
@@ -106,7 +108,7 @@ export class PlayerStateService {
 		newCards: Card[];
 	}>();
 	productionReveal$ = this.productionRevealSubject.asObservable();
-	private pendingProduction: { cardsLK: Card[]; actionTokens: number } | null = null;
+	private pendingProduction: { cardsLK: Card[]; actionTokens: number; squares?: number } | null = null;
 	private takenOverSubject = new BehaviorSubject<boolean>(false);
 	takenOver$ = this.takenOverSubject.asObservable();
 
@@ -232,6 +234,7 @@ export class PlayerStateService {
 				this.typeMoneySubject.next(data.playerState.typeMoney);
 				this.cardsSubject.next(data.playerState.cards);
 				this.actionTokensSubject.next(data.playerState.actionTokens ?? 1);
+				this.squaresSubject.next(data.playerState.squares ?? 0);
 				this.firstCreditPendingSubject.next(
 					data.playerState.firstCreditAnswer === CREDIT_QUESTION_ANSWER.PENDING
 				);
@@ -1137,8 +1140,8 @@ export class PlayerStateService {
 		this.deckService.produce(gameStateId, this.playerStateIdx.toString(), cardsForProd).subscribe({
 			next: (result: any) => {
 				if (result.status === 'ok') {
-					const { cardsLK, newCards, producedCard, actionTokens } = result.result;
-					this.pendingProduction = { cardsLK, actionTokens };
+					const { cardsLK, newCards, producedCard, actionTokens, squares } = result.result;
+					this.pendingProduction = { cardsLK, actionTokens, squares };
 					this.productionRevealSubject.next({ letter, weight, producedCard, newCards });
 				} else {
 					this.snackbarService.showError(this.i18nService.instant(result.error || 'ERROR.UNKNOWN'));
@@ -1175,6 +1178,11 @@ export class PlayerStateService {
 		this.rulesSubject.next(bundle.rules);
 	}
 
+	/** Sets the demo board's square count, to preview each production tier. */
+	setFakeSquares(squares: number): void {
+		this.squaresSubject.next(squares);
+	}
+
 	setFakeCreditRemaining(remainingTime: number): void {
 		const updatedCredits = this.creditsSubject.getValue().map((c) => {
 			if (c.status !== CREDIT_STATUS.RUNNING) return c;
@@ -1194,6 +1202,7 @@ export class PlayerStateService {
 		this.pendingProduction = {
 			cardsLK: this.cardsSubject.getValue(),
 			actionTokens: this.actionTokensSubject.getValue(),
+			squares: this.squaresSubject.getValue() + 1,
 		};
 		this.productionRevealSubject.next({ letter, weight, producedCard, newCards });
 	}
@@ -1203,6 +1212,9 @@ export class PlayerStateService {
 		this.cardsSubject.next(this.pendingProduction.cardsLK);
 		if (this.pendingProduction.actionTokens != null) {
 			this.actionTokensSubject.next(this.pendingProduction.actionTokens);
+		}
+		if (this.pendingProduction.squares != null) {
+			this.squaresSubject.next(this.pendingProduction.squares);
 		}
 		this.pendingProduction = null;
 	}

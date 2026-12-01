@@ -8,6 +8,8 @@
 		"SECTION_GENERAL": "Geral",
 		"PRICES": "Preços das cartas",
 		"EXPERIMENTAL": "experimental",
+		"PRODUCTION_TIERS": "Níveis de produção",
+		"PRODUCTION_TIERS_INFO": "Uma moldura colorida ao redor da tela do jogador conforme seus quadrados: verde 1, azul 3, violeta 5, bronze 7, prata 9, ouro 11.",
 		"SURVEY_Q": "Questionário de sentimentos ao término da rodada",
 		"WARNING": "⚠️ Atenção ⚠️, modificar unicamente se você sabe o que faz !!!!\nSenão, em caso de erro, clique em <span class=\"red\"> \"valor padrão\" </span> !",
 		"DURATION": "Duração da rodada em minutos",

@@ -239,6 +239,15 @@ describe('PlayerEngine — reincarnate', () => {
 		expect(gameState.playersStates[2].actionTokens).toBe(4);
 	});
 
+	it('keeps the squares produced by the avatar in the new Life', () => {
+		const gameState = makeGameState();
+		gameState.playersStates[0].squares = 4;
+
+		PlayerEngine.reincarnate(makeEntry(gameState), 0);
+
+		expect(gameState.playersStates[2].squares).toBe(4);
+	});
+
 	it('gives only the starting tokens when inheritance is off', () => {
 		const gameState = makeGameState();
 		gameState.playersStates[0].actionTokens = 3;

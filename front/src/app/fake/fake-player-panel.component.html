@@ -37,6 +37,13 @@
 	</div>
 
 	<div class="fake-section">
+		<span class="fake-label">Tiers</span>
+		<button type="button" class="fake-btn" *ngFor="let tier of productionTiers" (click)="setSquares(tier.squares)">
+			{{ tier.icon }} {{ tier.squares }}
+		</button>
+	</div>
+
+	<div class="fake-section">
 		<span class="fake-label">Credit</span>
 		<button type="button" class="fake-btn" (click)="setCreditRemaining(240)">🟢 4:00 left</button>
 		<button type="button" class="fake-btn" (click)="setCreditRemaining(120)">🟠 2:00 left</button>

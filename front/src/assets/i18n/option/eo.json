@@ -68,6 +68,8 @@
 		"ACTIONS_TITLE": "Agoj",
 		"ACTIONS_ENABLED": "Agoj ŝaltitaj",
 		"INHERIT_ACTION_TOKENS": "Transdoni la agajn ĵetonojn ĉe la morto",
+		"PRODUCTION_TIERS": "Produktaj niveloj",
+		"PRODUCTION_TIERS_INFO": "Kolora kadro ĉirkaŭ la ekrano de la ludanto laŭ liaj kvadratoj: verda 1, blua 3, viola 5, bronza 7, arĝenta 9, ora 11.",
 		"STARTING_TOKENS": "Komencaj ĵetonoj",
 		"COST": "Kosto"
 	},

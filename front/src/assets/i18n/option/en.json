@@ -68,6 +68,8 @@
 		"ACTIONS_TITLE": "Actions",
 		"ACTIONS_ENABLED": "Actions enabled",
 		"INHERIT_ACTION_TOKENS": "Pass action tokens on at death",
+		"PRODUCTION_TIERS": "Production tiers",
+		"PRODUCTION_TIERS_INFO": "A coloured frame around the player's screen based on their squares: green 1, blue 3, violet 5, bronze 7, silver 9, gold 11.",
 		"STARTING_TOKENS": "Starting tokens",
 		"COST": "Cost"
 	},

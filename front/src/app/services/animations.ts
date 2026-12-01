@@ -96,4 +96,16 @@ export const animations = [
 		transition('default => flipped', [animate('300ms')]),
 		transition('flipped => default', [animate('300ms')]),
 	]),
+	trigger('tierUp', [
+		transition(':increment', [
+			animate(
+				'900ms ease-out',
+				keyframes([
+					style({ filter: 'brightness(1)', offset: 0 }),
+					style({ filter: 'brightness(2.2)', offset: 0.25 }),
+					style({ filter: 'brightness(1)', offset: 1 }),
+				])
+			),
+		]),
+	]),
 ];

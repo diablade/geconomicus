@@ -19,6 +19,7 @@ export class Rules {
 	latentSquares = true;
 	latentSquaresPct = 30;
 	surveyEnabled = false;
+	productionTiers = true;
 	roundMax = 0;
 	roundMinutes = 0;
 	autoDeath = false;

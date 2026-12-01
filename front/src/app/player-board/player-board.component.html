@@ -45,6 +45,26 @@
 		[class.landscape]="isLandscape"
 		[ngClass]="vm.avatar?.boardConf"
 		[ngStyle]="getBackgroundStyle(vm.avatar?.boardConf, vm.avatar?.boardColor)">
+		<ng-container *ngIf="vm.rules.productionTiers !== false">
+			<div class="tier-frame" [ngClass]="'tier-' + tierOf(vm.squares)" [@tierUp]="tierOf(vm.squares)"></div>
+			<div class="tier-bar" [ngClass]="'tier-' + tierOf(vm.squares)">
+				<mat-icon class="tier-bar-icon">factory</mat-icon>
+				<b>{{ vm.squares }}</b>
+				<ng-container *ngIf="nextTierOf(vm.squares) as next; else maxTier">
+					<span class="tier-bar-track"><span [style.width.%]="tierProgressOf(vm.squares)"></span></span>
+					<span class="tier-bar-next">
+						{{
+							'PLAYER.TIER_NEXT'
+								| translate: { tier: ('PLAYER.TIERS.' + next.name | translate), count: next.at }
+						}}
+					</span>
+				</ng-container>
+				<ng-template #maxTier>
+					<span class="tier-bar-next">{{ 'PLAYER.TIER_MAX' | translate }}</span>
+				</ng-template>
+				<mat-icon class="tier-bar-medal" *ngIf="tierOf(vm.squares) > 0">military_tech</mat-icon>
+			</div>
+		</ng-container>
 		<!-- Title bar -->
 		<!-- Portrait: avatar left, coins right -->
 		<!-- Landscape: coins top, avatar bottom -->

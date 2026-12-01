@@ -68,6 +68,8 @@
 		"ACTIONS_TITLE": "Acțiuni",
 		"ACTIONS_ENABLED": "Acțiuni activate",
 		"INHERIT_ACTION_TOKENS": "Transmite jetoanele de acțiune la moarte",
+		"PRODUCTION_TIERS": "Niveluri de producție",
+		"PRODUCTION_TIERS_INFO": "Un cadru colorat în jurul ecranului jucătorului în funcție de pătratele sale: verde 1, albastru 3, violet 5, bronz 7, argint 9, aur 11.",
 		"STARTING_TOKENS": "Jetoane inițiale",
 		"COST": "Cost"
 	},

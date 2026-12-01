@@ -44,6 +44,15 @@ export class FakePlayerPanelComponent {
 
 	readonly soundKeys = SOUND_KEYS;
 	readonly hapticTiers = HAPTIC_TIERS;
+	readonly productionTiers = [
+		{ squares: 0, icon: '⬜' },
+		{ squares: 1, icon: '🟢' },
+		{ squares: 3, icon: '🔵' },
+		{ squares: 5, icon: '🟣' },
+		{ squares: 7, icon: '🥉' },
+		{ squares: 9, icon: '🥈' },
+		{ squares: 11, icon: '🥇' },
+	];
 	open = false;
 	isJune = false;
 	autoSeizure = false;
@@ -244,6 +253,11 @@ export class FakePlayerPanelComponent {
 				},
 			],
 		};
+	}
+
+	/** Jumps the demo board to a square count, to preview the matching production tier. */
+	setSquares(squares: number): void {
+		this.playerStateService.setFakeSquares(squares);
 	}
 
 	setCreditRemaining(seconds: number): void {

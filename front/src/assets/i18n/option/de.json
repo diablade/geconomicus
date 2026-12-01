@@ -68,6 +68,8 @@
 		"ACTIONS_TITLE": "Aktionen",
 		"ACTIONS_ENABLED": "Aktionen aktiviert",
 		"INHERIT_ACTION_TOKENS": "Aktionsjetons beim Tod vererben",
+		"PRODUCTION_TIERS": "Produktionsstufen",
+		"PRODUCTION_TIERS_INFO": "Ein farbiger Rahmen um den Bildschirm des Spielers je nach seinen Quadraten: Grün 1, Blau 3, Violett 5, Bronze 7, Silber 9, Gold 11.",
 		"STARTING_TOKENS": "Start-Jetons",
 		"COST": "Kosten"
 	},

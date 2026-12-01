@@ -34,6 +34,7 @@ export class PlayerState {
 	cards = [];
 	progressPrison = 0;
 	actionTokens = 1;
+	squares = 0;
 	firstCreditAnswer: CreditQuestionAnswer | null = null;
 }
 

@@ -70,6 +70,15 @@ describe('DecksEngine — produce', () => {
 		expect(entry.gameState.playersStates[0].actionTokens).toBe(3);
 	});
 
+	it('counts the square on the producer, starting from zero', () => {
+		const entry = makeEntry();
+
+		const result = DecksEngine.produce(entry, 0, completeRecipe('A', 0));
+
+		expect(result.squares).toBe(1);
+		expect(entry.gameState.playersStates[0].squares).toBe(1);
+	});
+
 	it('records exactly one production event, carrying the producer', () => {
 		const entry = makeEntry();
 

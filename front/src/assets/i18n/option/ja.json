@@ -68,6 +68,8 @@
 		"ACTIONS_TITLE": "アクション",
 		"ACTIONS_ENABLED": "アクションを有効にする",
 		"INHERIT_ACTION_TOKENS": "死亡時にアクショントークンを引き継ぐ",
+		"PRODUCTION_TIERS": "生産ランク",
+		"PRODUCTION_TIERS_INFO": "スクエアの数に応じてプレイヤー画面の周りに色付きの枠を表示：緑 1、青 3、紫 5、銅 7、銀 9、金 11。",
 		"STARTING_TOKENS": "開始時のトークン",
 		"COST": "コスト"
 	},

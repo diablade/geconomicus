@@ -68,6 +68,8 @@
 		"ACTIONS_TITLE": "Azioni",
 		"ACTIONS_ENABLED": "Azioni attive",
 		"INHERIT_ACTION_TOKENS": "Trasmetti i gettoni azione alla morte",
+		"PRODUCTION_TIERS": "Livelli di produzione",
+		"PRODUCTION_TIERS_INFO": "Una cornice colorata attorno allo schermo del giocatore in base ai suoi quadrati: verde 1, blu 3, viola 5, bronzo 7, argento 9, oro 11.",
 		"STARTING_TOKENS": "Gettoni iniziali",
 		"COST": "Costo"
 	},
