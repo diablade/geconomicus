@@ -187,7 +187,7 @@ BankEngine.requestCredit = (entry, playerStateIdx, amount, interest) => {
 	const { gameState, events } = entry;
 	const playerState = findLife(gameState, playerStateIdx);
 	if (playerState.status !== PLAYER_STATUS.ALIVE) throw new Error('ERROR.PLAYER_NOT_ALIVE');
-	const playable = [GAME_STATUS.PLAYING, GAME_STATUS.INITIALIZED, GAME_STATUS.PAUSED];
+	const playable = [GAME_STATUS.PLAYING, GAME_STATUS.PAUSED];
 	if (!playable.includes(gameState.status)) throw new Error('ERROR.GAME_NOT_PLAYING');
 
 	const solvency = BankEngine.solvencyOf(gameState, playerStateIdx, amount, interest);

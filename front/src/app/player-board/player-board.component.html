@@ -167,7 +167,11 @@
 				<div
 					*ngIf="panelCreditOpenState && vm.rules.autoBank && vm.playerStatus === ALIVE"
 					class="request-credit frame frame-light d-flex flex-column align-items-center justify-content-center">
-					<button mat-raised-button color="accent" (click)="requestCredit()">
+					<button
+						mat-raised-button
+						color="accent"
+						[disabled]="vm.gameState.status !== PLAYING && vm.gameState.status !== PAUSED"
+						(click)="requestCredit()">
 						<fa-icon [icon]="faFileSignature"></fa-icon>
 						{{ 'CREDIT.BORROW' | translate }}
 					</button>

@@ -218,6 +218,20 @@ describe('BankEngine — createCredit', () => {
 	});
 });
 
+describe('BankEngine — requestCredit waits for the game to start', () => {
+	it.each([GAME_STATUS.CREATED, GAME_STATUS.INITIALIZED, GAME_STATUS.STOPPED])('refuses while %s', (status) => {
+		const entry = makeEntry(makeGameState({ status }));
+
+		expect(() => BankEngine.requestCredit(entry, 0, 3, 1)).toThrow('ERROR.GAME_NOT_PLAYING');
+	});
+
+	it.each([GAME_STATUS.PLAYING, GAME_STATUS.PAUSED])('accepts while %s', (status) => {
+		const entry = makeEntry(makeGameState({ status }));
+
+		expect(BankEngine.requestCredit(entry, 0, 3, 1).refused).toBeDefined();
+	});
+});
+
 describe('BankEngine — settle, cancel and free money', () => {
 	it('destroys the principal and earns the interest on settlement', () => {
 		const gameState = makeGameState({ credits: [credit()] });

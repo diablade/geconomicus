@@ -46,6 +46,7 @@ import { makeFakeAvatar, makeFakeBundle } from '../fake/fake-data';
 })
 export class PlayerBoardComponent implements OnInit, OnDestroy {
 	protected readonly PLAYING = GAME_STATUS.PLAYING;
+	protected readonly PAUSED = GAME_STATUS.PAUSED;
 	protected readonly PRISON = PLAYER_STATUS.PRISON;
 	protected readonly DEAD = PLAYER_STATUS.DEAD;
 	protected readonly ALIVE = PLAYER_STATUS.ALIVE;
