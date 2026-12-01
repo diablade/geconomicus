@@ -35,6 +35,8 @@
 		"AUTO_BANK_INFO": "The bank sets the loan rate according to how scarce money is; players borrow whenever they want.",
 		"AUTO_SEIZURE": "Automatic seizure",
 		"AUTO_SEIZURE_INFO": "In case of payment default, the bank automatically seizes coins then cards (the most expensive first), without waiting for the facilitator.",
+		"INHERIT_MONEY": "Inherit leftover money",
+		"INHERIT_MONEY_INFO": "At death, once credits are repaid and seized, any money left goes to the grandchildren.",
 		"BANK_PROFILE": "Bank profile",
 		"PROFILE_NORMAL": "Normal (expansionary)",
 		"PROFILE_AGGRESSIVE": "Aggressive (scarcity)",

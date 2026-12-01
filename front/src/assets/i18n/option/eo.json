@@ -35,6 +35,8 @@
 		"AUTO_BANK_INFO": "La banko fiksas la kreditan procenton laŭ la malabundeco de la mono; la ludantoj pruntas kiam ili volas.",
 		"AUTO_SEIZURE": "Aŭtomata sekvestro",
 		"AUTO_SEIZURE_INFO": "Okaze de neplenumo de pago, la banko aŭtomate sekvestras la monerojn, poste la kartojn (la plej multekostajn unue), sen atendi la animanton.",
+		"INHERIT_MONEY": "Heredo de la restanta mono",
+		"INHERIT_MONEY_INFO": "Ĉe la morto, post repago kaj sekvestro de la kreditoj, la restanta mono iras al la genepoj.",
 		"BANK_PROFILE": "Profilo de banko",
 		"PROFILE_NORMAL": "Normala (ekspansiisma)",
 		"PROFILE_AGGRESSIVE": "Agresema (malabundeco)",

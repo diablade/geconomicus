@@ -35,6 +35,8 @@
 		"AUTO_BANK_INFO": "Banka određuje kamatnu stopu kredita prema oskudici novca; igrači pozajmljuju kad god žele.",
 		"AUTO_SEIZURE": "Automatska zaplena",
 		"AUTO_SEIZURE_INFO": "U slučaju neplaćanja, banka automatski zaplenjuje novčiće pa karte (najskuplje prve), bez čekanja na animatora.",
+		"INHERIT_MONEY": "Nasleđivanje preostalog novca",
+		"INHERIT_MONEY_INFO": "Pri smrti, posle otplate i zaplene kredita, preostali novac prelazi na unuke.",
 		"BANK_PROFILE": "Profil banke",
 		"PROFILE_NORMAL": "Normalan (ekspanzivan)",
 		"PROFILE_AGGRESSIVE": "Agresivan (oskudica)",

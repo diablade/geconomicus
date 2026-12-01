@@ -59,6 +59,7 @@ export const sanitize = {
 			seizureType: Joi.string().default(CREDIT_STATUS.DECOTE),
 			seizureCosts: Joi.number().default(2),
 			seizureDecote: Joi.number().default(33),
+			inheritMoney: Joi.boolean().default(true),
 			actionsEnabled: Joi.boolean().default(true),
 			inheritActionTokens: Joi.boolean().default(true),
 		}).required(),
@@ -122,6 +123,7 @@ export const sanitize = {
 			seizureType: Joi.string().optional(),
 			seizureCosts: Joi.number().optional(),
 			seizureDecote: Joi.number().optional(),
+			inheritMoney: Joi.boolean().optional(),
 
 			actionsEnabled: Joi.boolean().optional(),
 			inheritActionTokens: Joi.boolean().optional(),

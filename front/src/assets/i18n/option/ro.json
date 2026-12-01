@@ -35,6 +35,8 @@
 		"AUTO_BANK_INFO": "Banca stabilește rata creditului în funcție de raritatea monedei; jucătorii împrumută când vor.",
 		"AUTO_SEIZURE": "Sechestru automat",
 		"AUTO_SEIZURE_INFO": "În caz de neplată, banca sechestrează automat monedele, apoi cărțile (cele mai scumpe primele), fără să aștepte animatorul.",
+		"INHERIT_MONEY": "Moștenirea banilor rămași",
+		"INHERIT_MONEY_INFO": "La moarte, după rambursarea creditelor și sechestru, banii rămași trec la nepoți.",
 		"BANK_PROFILE": "Profil de bancă",
 		"PROFILE_NORMAL": "Normal (expansionist)",
 		"PROFILE_AGGRESSIVE": "Agresiv (raritate)",

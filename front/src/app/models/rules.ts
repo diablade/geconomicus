@@ -51,6 +51,7 @@ export class Rules {
 	seizureType = '';
 	seizureCosts = 0;
 	seizureDecote = 0;
+	inheritMoney = true;
 
 	//actions
 	actionsEnabled = true;

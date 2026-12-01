@@ -75,8 +75,8 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		],
 	};
 
-	/** The death-then-rebirth overlay; the rebirth line mentions the tokens handed down only when the rules give them. */
-	private readonly reincarnateOverlay = (rules: Rules | null): OverlayConfig => ({
+	/** The death-then-rebirth overlay; the rebirth lines mention tokens and coins handed down only when there are some. */
+	private readonly reincarnateOverlay = (rules: Rules | null, inheritedCoins: number): OverlayConfig => ({
 		phases: [
 			{
 				icon: '☠️',
@@ -88,11 +88,15 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 			{
 				icon: '👶',
 				title: 'PLAYER.GO_TO_SECOND_LIFE',
-				text:
-					rules?.actionsEnabled !== false && rules?.inheritActionTokens !== false
-						? 'PLAYER.GO_TO_SECOND_LIFE_TOKENS'
-						: 'PLAYER.GRANDCHILDREN_TAKE_OVER',
-				textParams: { tokens: rules?.startingTokens ?? 1 },
+				lines: [
+					{ key: 'PLAYER.GRANDCHILDREN_TAKE_OVER' },
+					...(rules?.actionsEnabled !== false && rules?.inheritActionTokens !== false
+						? [{ key: 'PLAYER.REBIRTH_TOKENS', params: { tokens: rules?.startingTokens ?? 1 } }]
+						: []),
+					...(inheritedCoins > 0
+						? [{ key: 'PLAYER.REBIRTH_MONEY', params: { amount: inheritedCoins.toFixed(2) } }]
+						: []),
+				],
 				bg: 'reincarnate-rebirth',
 				sound: 'angel',
 				durationMs: this.REINCARNATE_OVERLAY_MS,
@@ -384,7 +388,7 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		this.scanV3 = this.localStorageService.getItem('scanV3');
 
 		this.reincarnationSub = this.playerStateService.reincarnation$.subscribe((data) => {
-			this.playReincarnationOverlay(data.newPlayerStateIdx);
+			this.playReincarnationOverlay(data.newPlayerStateIdx, data.inheritedCoins ?? 0);
 		});
 
 		this.finalMinuteSub = this.playerStateService.finalMinute$.subscribe(({ flash }) => {
@@ -653,10 +657,11 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	private playReincarnationOverlay(newPlayerStateIdx: number) {
+	/** Plays the death-then-rebirth overlay once, remembering which Life to move to when it ends. */
+	private playReincarnationOverlay(newPlayerStateIdx: number, inheritedCoins: number) {
 		if (this.reincarnateConfig) return;
 		this.pendingReincarnateIdx = newPlayerStateIdx;
-		this.reincarnateConfig = this.reincarnateOverlay(this.rules);
+		this.reincarnateConfig = this.reincarnateOverlay(this.rules, inheritedCoins);
 	}
 
 	onReincarnateDone(): void {

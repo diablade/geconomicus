@@ -35,6 +35,8 @@
 		"AUTO_BANK_INFO": "La banque fixe le taux du crédit selon la rareté de la monnaie ; les joueurs empruntent quand ils veulent.",
 		"AUTO_SEIZURE": "Saisie automatique",
 		"AUTO_SEIZURE_INFO": "En cas de défaut de paiement, la banque saisit automatiquement les pièces puis les cartes (les plus chères en premier), sans attendre l'animateur.",
+		"INHERIT_MONEY": "Héritage de l'argent restant",
+		"INHERIT_MONEY_INFO": "À la mort, une fois les crédits remboursés et saisis, l'argent qui reste passe aux petits-enfants.",
 		"BANK_PROFILE": "Profil de banque",
 		"PROFILE_NORMAL": "Normal (expansionniste)",
 		"PROFILE_AGGRESSIVE": "Agressif (rareté)",

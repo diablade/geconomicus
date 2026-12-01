@@ -68,7 +68,7 @@
 		"BANK_21": "primer zaplene:",
 		"TITLE_DEATH": "Smrt u igri",
 		"DEATH_1": "Smrt je takođe deo simulacije",
-		"DEATH_2": "Povremeno smrt udara nasumično: igrač gubi karte i novac, a njegovi unuci odmah preuzimaju. Novac i karte se ne nasleđuju; prenose se samo žetoni akcije, ako je opcija uključena.",
+		"DEATH_2": "Povremeno smrt udara nasumično: igrač gubi karte i novac, a njegovi unuci odmah preuzimaju. Karte se ne nasleđuju. U dugovnoj valuti, novac koji ostane posle otplate i zaplene kredita prelazi na njih (ako je opcija uključena); u slobodnoj valuti, ništa. Žetoni akcije se prenose, ako je opcija uključena.",
 		"DEATH_3": "Vaši rezultati će biti dobro akumulirani, sa vašim drugim životom za statistiku na kraju igre. Normalno, svi prolaze kroz to ;)",
 		"TITLE_FOOTER": "Napomena",
 		"FOOTER_1": "Ako nedostaje karta ili se pojavi greška, prijavite animatoru.",

@@ -68,7 +68,7 @@
 		"BANK_21": "Ekzemplo de sekvestro:",
 		"TITLE_DEATH": "La morto en la ludo",
 		"DEATH_1": "La simulado de la ekonomia vivo inkluzivas la morton de la ludantoj, je malsamaj momentoj",
-		"DEATH_2": "Regule, la morto frapas hazarde: la ludanto perdas siajn kartojn kaj monon, kaj liaj genepoj tuj transprenas. Mono kaj kartoj ne estas heredataj; nur la agaj ĵetonoj transdoniĝas, se la opcio estas ŝaltita.",
+		"DEATH_2": "Regule, la morto frapas hazarde: la ludanto perdas siajn kartojn kaj monon, kaj liaj genepoj tuj transprenas. Kartoj ne estas heredataj. En ŝuldo-mono, la mono restanta post repago kaj sekvestro de la kreditoj iras al ili (se la opcio estas ŝaltita); en libera mono, nenio. La agaj ĵetonoj transdoniĝas, se la opcio estas ŝaltita.",
 		"DEATH_3": "La rezultoj de ambaŭ vivoj estos akumulitaj en la statistikoj ĉe la fino de la partio. Normale ĉiuj trapasas ;)",
 		"TITLE_FOOTER": "Piednoto",
 		"FOOTER_1": "Se karto mankas aŭ se cimo aperas, raportu tion al la animanto.",

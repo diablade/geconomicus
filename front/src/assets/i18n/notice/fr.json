@@ -68,7 +68,7 @@
 		"BANK_21": "Exemple de saisie :",
 		"TITLE_DEATH": "La mort dans le jeu",
 		"DEATH_1": "La simulation de la vie économique inclut la mort des joueurs, à des moments différents",
-		"DEATH_2": "Régulièrement, la mort frappe au hasard : le joueur perd ses cartes et son argent, et ses petits-enfants prennent aussitôt la relève. Pas d'héritage d'argent ni de cartes ; seuls les jetons d'action se transmettent, si l'option est activée.",
+		"DEATH_2": "Régulièrement, la mort frappe au hasard : le joueur perd ses cartes et son argent, et ses petits-enfants prennent aussitôt la relève. Les cartes ne s'héritent pas. En monnaie dette, l'argent qui reste après remboursement et saisie des crédits leur revient (si l'option est activée) ; en monnaie libre, rien. Les jetons d'action se transmettent, si l'option est activée.",
 		"DEATH_3": "Les résultats des deux vies seront cumulés dans les statistiques en fin de partie. Normalement tout le monde y passe ;)",
 		"TITLE_FOOTER": "Note de bas de page",
 		"FOOTER_1": "Si une carte manque ou si un bug apparaît, signalez-le à l'animateur.",

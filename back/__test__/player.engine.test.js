@@ -249,6 +249,40 @@ describe('PlayerEngine — reincarnate', () => {
 		expect(gameState.playersStates[2].actionTokens).toBe(1);
 	});
 
+	it('in a debt game, hands down the coins left once the credits are seized', () => {
+		const gameState = makeGameState({ typeMoney: GAME_TYPE.DEBT, credits: [makeCredit(0)] });
+		const entry = makeEntry(gameState);
+
+		const result = PlayerEngine.reincarnate(entry, 0);
+
+		expect(result.inheritedCoins).toBe(13);
+		expect(gameState.playersStates[0].coins).toBe(0);
+		expect(gameState.playersStates[2].coins).toBe(13);
+		const birthLk = entry.events.at(-1).payload[LK_KEYS.PLAYERS];
+		expect(birthLk['0'].coins).toBe(0);
+		expect(birthLk['2'].coins).toBe(13);
+	});
+
+	it('keeps the coins on the dead Life when money inheritance is off', () => {
+		const gameState = makeGameState({ typeMoney: GAME_TYPE.DEBT, credits: [makeCredit(0)] });
+		const entry = makeEntry(gameState, { inheritMoney: false });
+
+		PlayerEngine.reincarnate(entry, 0);
+
+		expect(gameState.playersStates[0].coins).toBe(13);
+		expect(gameState.playersStates[2].coins).toBe(0);
+	});
+
+	it('never hands coins down in a June game', () => {
+		const entry = makeEntry();
+
+		const result = PlayerEngine.reincarnate(entry, 0);
+
+		expect(result.inheritedCoins).toBe(0);
+		expect(entry.gameState.playersStates[0].coins).toBe(20);
+		expect(entry.gameState.playersStates[2].coins).toBe(0);
+	});
+
 	it('records the death and the birth, in that order', () => {
 		const entry = makeEntry();
 

@@ -68,7 +68,7 @@
 		"BANK_21": "exemplu de sechestrare:",
 		"TITLE_DEATH": "Moartea în joc",
 		"DEATH_1": "Moartea este de asemenea parte a simulării",
-		"DEATH_2": "Periodic, moartea lovește la întâmplare: jucătorul își pierde cărțile și banii, iar nepoții lui preiau imediat ștafeta. Banii și cărțile nu se moștenesc; se transmit doar jetoanele de acțiune, dacă opțiunea este activată.",
+		"DEATH_2": "Periodic, moartea lovește la întâmplare: jucătorul își pierde cărțile și banii, iar nepoții lui preiau imediat ștafeta. Cărțile nu se moștenesc. În moneda de datorie, banii rămași după rambursarea creditelor și sechestru trec la ei (dacă opțiunea este activată); în moneda liberă, nimic. Jetoanele de acțiune se transmit, dacă opțiunea este activată.",
 		"DEATH_3": "Rezultatele tale vor fi bine acumulate, cu a doua ta viață pentru statistici la sfârșitul jocului. Normal, toți trec prin asta ;)",
 		"TITLE_FOOTER": "Notă",
 		"FOOTER_1": "Dacă lipsește o carte sau apare o eroare, raportează animatorului.",

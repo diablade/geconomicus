@@ -96,6 +96,7 @@ export class PlayerStateService {
 		oldPlayerStateIdx: number;
 		newPlayerStateIdx: number;
 		avatarIdx: number;
+		inheritedCoins?: number;
 	}>();
 	reincarnation$ = this.reincarnationSubject.asObservable();
 	private productionRevealSubject = new Subject<{

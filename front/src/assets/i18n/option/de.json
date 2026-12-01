@@ -35,6 +35,8 @@
 		"AUTO_BANK_INFO": "Die Bank legt den Kreditzins nach der Knappheit des Geldes fest; die Spieler leihen sich, wann sie wollen.",
 		"AUTO_SEIZURE": "Automatische Pfändung",
 		"AUTO_SEIZURE_INFO": "Bei Zahlungsverzug pfändet die Bank automatisch zuerst die Münzen, dann die Karten (die teuersten zuerst), ohne auf den Spielleiter zu warten.",
+		"INHERIT_MONEY": "Restgeld vererben",
+		"INHERIT_MONEY_INFO": "Beim Tod geht das Geld, das nach Tilgung und Pfändung der Kredite übrig bleibt, an die Enkel.",
 		"BANK_PROFILE": "Bankprofil",
 		"PROFILE_NORMAL": "Normal (expansiv)",
 		"PROFILE_AGGRESSIVE": "Aggressiv (Knappheit)",

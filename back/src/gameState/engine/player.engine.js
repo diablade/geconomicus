@@ -131,7 +131,7 @@ PlayerEngine.endLife = (entry, player) => {
 };
 
 /**
- * End an avatar's current Life and open a fresh one for the same avatar, which gets the starting tokens plus, unless the rules turn inheritance off, the old Life's tokens.
+ * End an avatar's current Life and open a fresh one for the same avatar, which gets the starting tokens plus, unless the rules turn inheritance off, the old Life's tokens and, in a debt game, the coins left once its credits are seized.
  *
  * Returns null when the avatar has no living Life, which is how a death scheduled against an
  * already-terminal avatar becomes a no-op rather than an error.
@@ -139,7 +139,7 @@ PlayerEngine.endLife = (entry, player) => {
  * @param {{gameState: object, rules: object, events: object[]}} entry
  * @param {number} avatarIdx
  * @returns {{oldPlayerStateIdx: number, newPlayerStateIdx: number, newCards: object[], newLife: object,
- *            wasInPrison: boolean, death: object}|null}
+ *            inheritedCoins: number, wasInPrison: boolean, death: object}|null}
  */
 PlayerEngine.reincarnate = (entry, avatarIdx) => {
 	const { gameState, rules, events } = entry;
@@ -148,6 +148,8 @@ PlayerEngine.reincarnate = (entry, avatarIdx) => {
 
 	const oldPlayerStateIdx = current.idx;
 	const death = PlayerEngine.endLife(entry, current);
+	const inheritedCoins = gameState.typeMoney === GAME_TYPE.DEBT && rules.inheritMoney !== false ? current.coins : 0;
+	current.coins = Number((current.coins - inheritedCoins).toFixed(2));
 
 	const newPlayerStateIdx = gameState.playerStateIndexSeq;
 	gameState.playerStateIndexSeq += 1;
@@ -156,7 +158,7 @@ PlayerEngine.reincarnate = (entry, avatarIdx) => {
 		idx: newPlayerStateIdx,
 		avatarIdx,
 		status: PLAYER_STATUS.ALIVE,
-		coins: 0,
+		coins: inheritedCoins,
 		cards: newCards,
 		actionTokens: (rules.inheritActionTokens === false ? 0 : current.actionTokens ?? 0) + (rules.startingTokens ?? 1),
 	};
@@ -166,7 +168,8 @@ PlayerEngine.reincarnate = (entry, avatarIdx) => {
 		EventHelper.createEvent(DB_EVENTS.PLAYER_BIRTH, gameState, {
 			emitter: PLAYER_TYPE.MASTER,
 			receiver: newPlayerStateIdx,
-			payload: { cards: newCards, avatarIdx },
+			touched: [oldPlayerStateIdx, newPlayerStateIdx],
+			payload: { cards: newCards, avatarIdx, inheritedCoins },
 		})
 	);
 
@@ -175,6 +178,7 @@ PlayerEngine.reincarnate = (entry, avatarIdx) => {
 		newPlayerStateIdx,
 		newCards,
 		newLife,
+		inheritedCoins,
 		wasInPrison: death.wasInPrison,
 		death,
 	};
@@ -237,6 +241,7 @@ PlayerEngine.forceDeath = (entry, playerStateIdx) => {
 		death: result.death,
 		oldPlayerStateIdx: result.oldPlayerStateIdx,
 		newPlayerStateIdx: result.newPlayerStateIdx,
+		inheritedCoins: result.inheritedCoins,
 	};
 };
 

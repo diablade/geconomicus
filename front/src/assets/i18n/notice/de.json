@@ -68,7 +68,7 @@
 		"BANK_21": "Beispiel für eine Pfändung:",
 		"TITLE_DEATH": "Der Tod im Spiel",
 		"DEATH_1": "Die Simulation des Wirtschaftslebens schließt den Tod der Spieler zu verschiedenen Zeitpunkten ein",
-		"DEATH_2": "Regelmässig schlägt der Tod zufällig zu: Der Spieler verliert seine Karten und sein Geld, und seine Enkel übernehmen sofort. Geld und Karten werden nicht vererbt; nur die Aktionsjetons werden weitergegeben, wenn die Option aktiviert ist.",
+		"DEATH_2": "Regelmässig schlägt der Tod zufällig zu: Der Spieler verliert seine Karten und sein Geld, und seine Enkel übernehmen sofort. Karten werden nicht vererbt. Beim Schuldgeld geht das Geld, das nach Tilgung und Pfändung der Kredite übrig bleibt, an sie (wenn die Option aktiviert ist); beim Freigeld nichts. Die Aktionsjetons werden weitergegeben, wenn die Option aktiviert ist.",
 		"DEATH_3": "Die Ergebnisse der beiden Leben werden am Ende des Spiels in der Statistik zusammengefasst. Normalerweise triftt es jeden einmal ;)",
 		"TITLE_FOOTER": "Fussnote",
 		"FOOTER_1": "Falls eine Karte fehlt oder ein Fehler auftritt, melde dies dem Spielleiter.",

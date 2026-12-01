@@ -35,6 +35,8 @@
 		"AUTO_BANK_INFO": "La banca fissa il tasso del credito in base alla scarsità della moneta; i giocatori prendono in prestito quando vogliono.",
 		"AUTO_SEIZURE": "Pignoramento automatico",
 		"AUTO_SEIZURE_INFO": "In caso di insolvenza, la banca pignora automaticamente le monete e poi le carte (le più care per prime), senza aspettare l'animatore.",
+		"INHERIT_MONEY": "Eredità del denaro rimasto",
+		"INHERIT_MONEY_INFO": "Alla morte, dopo il rimborso e il pignoramento dei crediti, il denaro rimasto passa ai nipoti.",
 		"BANK_PROFILE": "Profilo di banca",
 		"PROFILE_NORMAL": "Normale (espansivo)",
 		"PROFILE_AGGRESSIVE": "Aggressivo (scarsità)",

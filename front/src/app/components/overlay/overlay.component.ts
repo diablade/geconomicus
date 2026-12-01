@@ -5,7 +5,7 @@ export interface OverlayPhase {
 	icon: string;
 	title?: string;
 	text?: string;
-	textParams?: Record<string, unknown>;
+	lines?: { key: string; params?: Record<string, unknown> }[];
 	durationMs?: number;
 	bg?: string;
 	sound?: string;

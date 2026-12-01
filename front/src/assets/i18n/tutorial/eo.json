@@ -27,7 +27,7 @@
 		},
 		"DEATH": {
 			"TITLE": "La morto 💀",
-			"DESC": "Kiel en la reala vivo, <b>la morto frapas hazarde</b>, kaj neniu eskapas ĝin. Sed la ludo daŭras: <b>viaj genepoj transprenas</b> 🐣 kiel la dua generacio.<ul><li>💀 Ĉe la fino, la rezultoj de ambaŭ generacioj estos akumulitaj</li><li>🐣 Viaj genepoj komencas kun novaj kartoj kaj 0 moneroj</li><li>⚡ Ili heredas viajn agajn ĵetonojn, +1 ĉe la naskiĝo</li></ul>Tio movas la ekonomion: nenio akumuliĝas eterne. Memoru tion, ĝi gravos por kompari la du monojn 😉"
+			"DESC": "Kiel en la reala vivo, <b>la morto frapas hazarde</b>, kaj neniu eskapas ĝin. Sed la ludo daŭras: <b>viaj genepoj transprenas</b> 🐣 kiel la dua generacio.<ul><li>💀 Ĉe la fino, la rezultoj de ambaŭ generacioj estos akumulitaj</li><li>🐣 Viaj genepoj komencas kun novaj kartoj kaj 0 moneroj (en ŝuldo-mono, ili heredas la monon restantan post repago de la kreditoj)</li><li>⚡ Ili heredas viajn agajn ĵetonojn, +1 ĉe la naskiĝo</li></ul>Tio movas la ekonomion: nenio akumuliĝas eterne. Memoru tion, ĝi gravos por kompari la du monojn 😉"
 		},
 		"JUNE": {
 			"TITLE": "Libera Mono",

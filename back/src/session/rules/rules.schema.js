@@ -80,6 +80,7 @@ let RulesSchema = new Schema(
 		},
 		seizureCosts: { type: Number, required: true, default: 2 },
 		seizureDecote: { type: Number, required: true, default: 33 },
+		inheritMoney: { type: Boolean, required: true, default: true },
 
 		//actions
 		actionsEnabled: { type: Boolean, required: true, default: true },

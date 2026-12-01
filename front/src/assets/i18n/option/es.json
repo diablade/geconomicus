@@ -35,6 +35,8 @@
 		"AUTO_BANK_INFO": "El banco fija el tipo del crédito según la escasez de la moneda; los jugadores piden prestado cuando quieren.",
 		"AUTO_SEIZURE": "Embargo automático",
 		"AUTO_SEIZURE_INFO": "En caso de impago, el banco embarga automáticamente las monedas y luego las cartas (las más caras primero), sin esperar al animador.",
+		"INHERIT_MONEY": "Herencia del dinero restante",
+		"INHERIT_MONEY_INFO": "Al morir, tras devolver y embargar los créditos, el dinero que queda pasa a los nietos.",
 		"BANK_PROFILE": "Perfil de banco",
 		"PROFILE_NORMAL": "Normal (expansivo)",
 		"PROFILE_AGGRESSIVE": "Agresivo (escasez)",
