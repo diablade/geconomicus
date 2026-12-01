@@ -26,6 +26,8 @@
 		"GAME_NOT_PLAYING": "La partio ne okazas",
 		"INSUFFICIENT_FUNDS": "Nesufiĉaj financoj",
 		"INSUFFICIENT_CARDS": "Ne sufiĉe da identaj kartoj por produkti",
+		"EMPTY_HAND_TITLE": "Kreu vian unuan kvadraton!",
+		"EMPTY_HAND_TEXT": "Aĉetu kartojn de aliaj ludantoj por kolekti {{count}} kartojn kun la sama litero. Provu la literon A…",
 		"SETTLE_FAILED": "Malsukceso de la repago de la kredito",
 		"EXTEND_FAILED": "Malsukceso de la plilongigo de la kredito",
 		"INVALID_STATE": "Tabulo ne ŝargita, aktualigu la paĝon",

@@ -26,6 +26,8 @@
 		"GAME_NOT_PLAYING": "La partida no está en curso",
 		"INSUFFICIENT_FUNDS": "Fondos insuficientes",
 		"INSUFFICIENT_CARDS": "No hay suficientes cartas idénticas para producir",
+		"EMPTY_HAND_TITLE": "¡Crea tu primer cuadrado!",
+		"EMPTY_HAND_TEXT": "Compra cartas a otros jugadores para reunir {{count}} cartas de la misma letra. Prueba con la letra A…",
 		"SETTLE_FAILED": "Error al devolver el crédito",
 		"EXTEND_FAILED": "Error al prolongar el crédito",
 		"INVALID_STATE": "Tablero no cargado, actualiza la página",

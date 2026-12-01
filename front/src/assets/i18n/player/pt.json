@@ -23,6 +23,8 @@
 		"GAME_NOT_PLAYING": "A partida não está em andamento",
 		"INSUFFICIENT_FUNDS": "Fundos insuficientes",
 		"INSUFFICIENT_CARDS": "Cartas idênticas insuficientes para produzir",
+		"EMPTY_HAND_TITLE": "Crie seu primeiro quadrado!",
+		"EMPTY_HAND_TEXT": "Compre cartas de outros jogadores para reunir {{count}} cartas da mesma letra. Experimente a letra A…",
 		"SETTLE_FAILED": "Falha no reembolso do empréstimo",
 		"EXTEND_FAILED": "Falha na prolongação do empréstimo",
 		"INVALID_STATE": "Tabuleiro não carregado, atualize a página",

@@ -26,6 +26,8 @@
 		"GAME_NOT_PLAYING": "ゲームは進行中ではありません",
 		"INSUFFICIENT_FUNDS": "資金が不足しています",
 		"INSUFFICIENT_CARDS": "生産するには同じカードが足りません",
+		"EMPTY_HAND_TITLE": "最初のスクエアを作ろう！",
+		"EMPTY_HAND_TEXT": "他のプレイヤーからカードを買って、同じ文字のカードを{{count}}枚集めましょう。まずは文字Aから…",
 		"SETTLE_FAILED": "クレジットの返済に失敗しました",
 		"EXTEND_FAILED": "クレジットの延長に失敗しました",
 		"INVALID_STATE": "ボードが読み込まれていません。ページを更新してください",

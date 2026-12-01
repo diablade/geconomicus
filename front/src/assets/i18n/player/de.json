@@ -26,6 +26,8 @@
 		"GAME_NOT_PLAYING": "Das Spiel läuft nicht",
 		"INSUFFICIENT_FUNDS": "Nicht genug Geld",
 		"INSUFFICIENT_CARDS": "Nicht genug gleiche Karten zum Produzieren",
+		"EMPTY_HAND_TITLE": "Bilde dein erstes Quadrat!",
+		"EMPTY_HAND_TEXT": "Kaufe Karten von anderen Spielern, um {{count}} Karten mit demselben Buchstaben zu sammeln. Versuch es mit dem Buchstaben A…",
 		"SETTLE_FAILED": "Rückzahlung des Kredits fehlgeschlagen",
 		"EXTEND_FAILED": "Verlängerung des Kredits fehlgeschlagen",
 		"INVALID_STATE": "Brett nicht geladen, lade die Seite neu",

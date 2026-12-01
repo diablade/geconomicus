@@ -26,6 +26,8 @@
 		"GAME_NOT_PLAYING": "La partie n'est pas en cours",
 		"INSUFFICIENT_FUNDS": "Fonds insuffisants",
 		"INSUFFICIENT_CARDS": "Pas assez de cartes identiques pour produire",
+		"EMPTY_HAND_TITLE": "Créez votre premier carré !",
+		"EMPTY_HAND_TEXT": "Achetez des cartes aux autres joueurs pour réunir {{count}} cartes de la même lettre. Essayez avec la lettre A…",
 		"SETTLE_FAILED": "Échec du remboursement du crédit",
 		"EXTEND_FAILED": "Échec de la prolongation du crédit",
 		"INVALID_STATE": "Plateau non chargé, rafraîchissez la page",
