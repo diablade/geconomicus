@@ -18,6 +18,7 @@ import {
 	computeAutoSeizureForCredit,
 	computeAutoSeizurePrisonMinutes,
 	computeManualSeizureUnpaid,
+	CLOSED_CREDIT,
 } from '../helpers/bank.helper.js';
 
 const minute = 60 * 1000;
@@ -679,7 +680,7 @@ BankEngine.sweepUnansweredFirstCredit = (entry) => {
 BankEngine.seizureOnDead = (entry, player) => {
 	const { gameState } = entry;
 	let cardsValue = _.reduce(player.cards, (acc, card) => card.price + acc, 0);
-	const credits = creditsOfPlayer(gameState, player.idx);
+	const credits = creditsOfPlayer(gameState, player.idx).filter((c) => !CLOSED_CREDIT.has(c.status));
 
 	let totalPayedInterest = 0;
 	let totalPayedAmount = 0;

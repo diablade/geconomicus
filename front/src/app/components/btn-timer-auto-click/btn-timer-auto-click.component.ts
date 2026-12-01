@@ -1,4 +1,5 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Optional, Output} from '@angular/core';
+import {MatDialogRef} from '@angular/material/dialog';
 
 @Component({
 	selector: 'button-timer',
@@ -13,13 +14,16 @@ export class BtnTimerAutoClickComponent implements OnInit, OnDestroy {
 	timer: any;
 	@Output() timerEnd = new EventEmitter<any>();
 
+	constructor(@Optional() private dialogRef: MatDialogRef<unknown>) {}
+
 	ngOnInit() {
 		this.startTimer();
 	}
 
-	// Called when user manually clicks
+	/** Handles a manual click: closes the surrounding dialog, if any, then emits so the parent's own close result wins. */
 	click() {
 		this.stopTimer();
+		this.dialogRef?.close(false);
 		this.timerEnd.emit(this.label);
 	}
 
@@ -56,7 +60,8 @@ export class BtnTimerAutoClickComponent implements OnInit, OnDestroy {
 		}
 	}
 
+	/** Stops the countdown so it never fires after the button is gone. */
 	ngOnDestroy() {
-		this.timer = null;
+		this.stopTimer();
 	}
 }

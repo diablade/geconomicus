@@ -2,7 +2,7 @@ import _ from 'lodash';
 import { PLAYER_STATUS, CREDIT_STATUS } from '@geco/shared';
 
 // Credit statuses that no longer count as an outstanding obligation.
-const CLOSED_CREDIT = new Set([CREDIT_STATUS.DONE, CREDIT_STATUS.CANCELED]);
+export const CLOSED_CREDIT = new Set([CREDIT_STATUS.DONE, CREDIT_STATUS.CANCELED]);
 
 // ─── Average money (the scarcity metric that drives the Auto-Bank) ─────────────
 

@@ -695,7 +695,9 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		}
 	}
 
+	/** Moves to the avatar's current life, unless the reincarnation overlay is already doing it. */
 	tryReincarnate() {
+		if (this.reincarnateConfig) return;
 		if (!this.sessionId || !this.gameStateId || this.avatarIdx == undefined) return;
 		this.avatarService.getCurrentPlayerStateIdx(this.sessionId, this.gameStateId, this.avatarIdx).subscribe({
 			next: (data) => {

@@ -515,6 +515,29 @@ describe('BankEngine — seizureOnDead', () => {
         expect(gameState.bankMoneyLost).toBe(7);
     });
 
+    it('ignores credits already settled, seized or canceled', () => {
+        const card = (key, price = 1) => ({ key, letter: key[0], weight: price - 1, price });
+        const player = makePlayer({
+            coins: 1,
+            cards: [card('F11', 2), card('K01'), card('K05'), card('K02'), card('A04'), card('G04'), card('C05'), card('B05')],
+        });
+        const seized = makeCredit({ id: 'c-seized', status: CREDIT_STATUS.DONE });
+        const canceled = makeCredit({ id: 'c-canceled', status: CREDIT_STATUS.CANCELED });
+        const open = makeCredit({ id: 'c-open' });
+        const gameState = makeGameState({ credits: [seized, canceled, open], bankMoneyLost: 0, bankGoodsEarned: 0 });
+
+        const result = BankEngine.seizureOnDead({ gameState, rules: makeRules() }, player);
+
+        expect(result.totalCoinSeized).toBe(1);
+        expect(result.totalSeizedCardsValue).toBe(3);
+        expect(result.totalNotPayed).toBe(0);
+        expect(player.cards).toHaveLength(6);
+        expect(gameState.bankGoodsEarned).toBe(3);
+        expect(result.credits).toEqual([open]);
+        expect(seized).toMatchObject({ amount: 3, interest: 1, status: CREDIT_STATUS.DONE });
+        expect(canceled.status).toBe(CREDIT_STATUS.CANCELED);
+    });
+
     it('reports nothing seized when the Life owed nothing, so the plain death event is chosen', () => {
         const player = makePlayer({ coins: 20 });
         const gameState = makeGameState({ credits: [] });
