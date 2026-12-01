@@ -146,7 +146,7 @@
 				<fa-icon [icon]="faFileContract"></fa-icon>
 			</ng-template>
 		</ng-template>
-		<div class="btn-action marginArround">
+		<div class="btn-action marginArround" *ngIf="vm.rules?.actionsEnabled !== false">
 			<button
 				class="styleBtn size box-shadowed z2"
 				mat-fab

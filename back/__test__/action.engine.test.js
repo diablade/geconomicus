@@ -91,6 +91,13 @@ describe('ActionEngine — give', () => {
 		expect(() => ActionEngine.give(entry, 0, 1, 'A01')).toThrow('ERROR.ACTION_DISABLED');
 	});
 
+	it('refuses every action when the game has actions turned off', () => {
+		const entry = makeEntry();
+		entry.rules.actionsEnabled = false;
+
+		expect(() => ActionEngine.give(entry, 0, 1, 'A01')).toThrow('ERROR.ACTION_DISABLED');
+	});
+
 	it('refuses an action the game does not configure at all', () => {
 		const entry = makeEntry(makeGameState(), []);
 

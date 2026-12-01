@@ -110,7 +110,7 @@
 					<b>{{ vm.gameState.currentMassMonetary | number: '1.2-2' }}</b>
 					{{ 'TABLE.MONETARY_MASS' | translate }}
 				</div>
-				<div class="chip frame frame-glass">
+				<div class="chip frame frame-glass" *ngIf="vm.rules.actionsEnabled !== false">
 					⚡
 					<b>{{ vm.totalTokens }}</b>
 					{{ 'TABLE.ACTION_TOKENS_IN_PLAY' | translate }}
@@ -338,7 +338,7 @@
 											[matMenuTriggerData]="{ row: row }"></avatar>
 									</div>
 									<div>
-										<div class="tokenPill" [title]="'TABLE.ACTION_TOKENS' | translate">
+										<div class="tokenPill" *ngIf="vm.rules.actionsEnabled !== false" [title]="'TABLE.ACTION_TOKENS' | translate">
 											⚡{{ row.actionTokens }}
 										</div>
 									</div>
@@ -426,7 +426,7 @@
 														: ('CURRENCY.EURO' | translate)
 												}}
 											</div>
-											<div class="tokenPill" [title]="'TABLE.ACTION_TOKENS' | translate">
+											<div class="tokenPill" *ngIf="vm.rules.actionsEnabled !== false" [title]="'TABLE.ACTION_TOKENS' | translate">
 												⚡{{ row.actionTokens }}
 											</div>
 										</div>
@@ -598,7 +598,7 @@
 						</div>
 					</div>
 
-					<div class="ruleGroup">
+					<div class="ruleGroup" *ngIf="vm.rules.actionsEnabled !== false">
 						<div class="ruleTitle">⚡ {{ 'TABLE.ACTIONS_COST' | translate }}</div>
 						<div class="ruleRow" *ngFor="let action of vm.rules.actions">
 							<ng-container *ngIf="action.enabled">

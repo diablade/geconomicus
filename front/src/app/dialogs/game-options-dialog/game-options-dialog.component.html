@@ -14,6 +14,14 @@
 				<span class="dlg-label">{{ 'OPTION.DURATION' | translate }}</span>
 				<input class="dlg-num" type="number" min="1" placeholder="25" [(ngModel)]="rules.roundMinutes" />
 			</label>
+			<div class="dlg-row">
+				<span class="dlg-label">{{ 'OPTION.ACTIONS_ENABLED' | translate }}</span>
+				<mat-slide-toggle [(ngModel)]="rules.actionsEnabled"></mat-slide-toggle>
+			</div>
+			<div class="dlg-row">
+				<span class="dlg-label">{{ 'OPTION.INHERIT_ACTION_TOKENS' | translate }}</span>
+				<mat-slide-toggle [disabled]="!rules.actionsEnabled" [(ngModel)]="rules.inheritActionTokens"></mat-slide-toggle>
+			</div>
 			<ng-container *ngIf="devMode">
 				<div class="dlg-row">
 					<span class="dlg-label">{{ 'OPTION.SURVEY_Q' | translate }}</span>

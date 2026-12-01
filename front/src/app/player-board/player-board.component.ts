@@ -75,7 +75,8 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		],
 	};
 
-	private readonly reincarnateOverlay: OverlayConfig = {
+	/** The death-then-rebirth overlay; the rebirth line mentions the tokens handed down only when the rules give them. */
+	private readonly reincarnateOverlay = (rules: Rules | null): OverlayConfig => ({
 		phases: [
 			{
 				icon: '☠️',
@@ -86,13 +87,18 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 			},
 			{
 				icon: '👶',
-				text: 'PLAYER.GO_TO_SECOND_LIFE',
+				title: 'PLAYER.GO_TO_SECOND_LIFE',
+				text:
+					rules?.actionsEnabled !== false && rules?.inheritActionTokens !== false
+						? 'PLAYER.GO_TO_SECOND_LIFE_TOKENS'
+						: 'PLAYER.GRANDCHILDREN_TAKE_OVER',
+				textParams: { tokens: rules?.startingTokens ?? 1 },
 				bg: 'reincarnate-rebirth',
 				sound: 'angel',
 				durationMs: this.REINCARNATE_OVERLAY_MS,
 			},
 		],
-	};
+	});
 
 	private readonly creditHalfwayOverlay: OverlayConfig = {
 		phases: [
@@ -299,6 +305,7 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 	prisonFreeConfig: OverlayConfig | null = null;
 	faultConfig: OverlayConfig | null = null;
 	reincarnateConfig: OverlayConfig | null = null;
+	private rules: Rules | null = null;
 	tradeConfig: OverlayConfig | null = null;
 
 	fakeMode = false;
@@ -404,7 +411,10 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 			.pipe(distinctUntilChanged())
 			.subscribe((fault) => this.onCreditFault(fault));
 
-		this.rulesSub = this.rules$.subscribe((r) => (this.autoSeizure = !!r?.autoSeizure));
+		this.rulesSub = this.rules$.subscribe((r) => {
+			this.rules = r;
+			this.autoSeizure = !!r?.autoSeizure;
+		});
 
 		this.creditCountdownSub = this.creditCountdown$.subscribe((countdown) => (this.creditCountdown = countdown));
 
@@ -646,7 +656,7 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 	private playReincarnationOverlay(newPlayerStateIdx: number) {
 		if (this.reincarnateConfig) return;
 		this.pendingReincarnateIdx = newPlayerStateIdx;
-		this.reincarnateConfig = this.reincarnateOverlay;
+		this.reincarnateConfig = this.reincarnateOverlay(this.rules);
 	}
 
 	onReincarnateDone(): void {

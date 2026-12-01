@@ -64,6 +64,8 @@
 		"LATENT_SQUARES_INFO": "After each build, the player who just produced draws first the card other players are missing to complete a square. The square becomes possible in play, but only through trade: people have to talk to each other. He receives at most one card per square, never two of the same — otherwise he would keep the pair instead of selling it.",
 		"LATENT_SQUARES_PCT": "% of players, i.e. {{count}} latent square(s) targeted at all times",
 		"ACTIONS_TITLE": "Actions",
+		"ACTIONS_ENABLED": "Actions enabled",
+		"INHERIT_ACTION_TOKENS": "Pass action tokens on at death",
 		"STARTING_TOKENS": "Starting tokens",
 		"COST": "Cost"
 	},

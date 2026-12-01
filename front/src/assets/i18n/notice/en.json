@@ -68,7 +68,7 @@
 		"BANK_21": "seizure example:",
 		"TITLE_DEATH": "Death in the game",
 		"DEATH_1": "Death is also part of the simulation",
-		"DEATH_2": "Every 4 minutes a victim is chosen at random, if it's you, you'll be invited to create a new character right away. The idea is to simulate the impact of an amount of money not transmitted",
+		"DEATH_2": "Regularly, death strikes at random: the player loses their cards and money, and their grandchildren take over right away. Money and cards are not inherited; only action tokens are passed on, if the option is enabled.",
 		"DEATH_3": "Your results will be well accumulated, with your second life for the statistics at the end of the game. Normally everyone goes through it ;)",
 		"TITLE_FOOTER": "Footnote",
 		"FOOTER_1": "If a card is missing or if a bug appears, report it to the animator.",

@@ -64,6 +64,8 @@
 		"LATENT_SQUARES_INFO": "Après chaque construction, le joueur qui vient de produire pioche en priorité la carte qui manque à d'autres joueurs pour compléter un carré. Le carré devient possible en jeu, mais seulement par l'échange : il faut aller se parler. Il ne reçoit qu'une seule carte par carré, jamais deux du même — sinon il garderait la paire au lieu de la vendre.",
 		"LATENT_SQUARES_PCT": "% des joueurs, soit {{count}} carré(s) latent(s) visé(s) en permanence",
 		"ACTIONS_TITLE": "Actions",
+		"ACTIONS_ENABLED": "Actions activées",
+		"INHERIT_ACTION_TOKENS": "Transmettre les jetons d'action à la mort",
 		"STARTING_TOKENS": "Jetons de départ",
 		"COST": "Coût"
 	},

@@ -59,6 +59,8 @@ export const sanitize = {
 			seizureType: Joi.string().default(CREDIT_STATUS.DECOTE),
 			seizureCosts: Joi.number().default(2),
 			seizureDecote: Joi.number().default(33),
+			actionsEnabled: Joi.boolean().default(true),
+			inheritActionTokens: Joi.boolean().default(true),
 		}).required(),
 		sessionId: Joi.string().custom(isValidObjectId).required().messages({
 			'any.invalid': 'Invalid session ID format',
@@ -121,6 +123,8 @@ export const sanitize = {
 			seizureCosts: Joi.number().optional(),
 			seizureDecote: Joi.number().optional(),
 
+			actionsEnabled: Joi.boolean().optional(),
+			inheritActionTokens: Joi.boolean().optional(),
 			startingTokens: Joi.number().optional(),
 			actions: Joi.array()
 				.items(

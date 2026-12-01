@@ -131,7 +131,7 @@ PlayerEngine.endLife = (entry, player) => {
 };
 
 /**
- * End an avatar's current Life and open a fresh one for the same avatar.
+ * End an avatar's current Life and open a fresh one for the same avatar, which gets the starting tokens plus, unless the rules turn inheritance off, the old Life's tokens.
  *
  * Returns null when the avatar has no living Life, which is how a death scheduled against an
  * already-terminal avatar becomes a no-op rather than an error.
@@ -158,7 +158,7 @@ PlayerEngine.reincarnate = (entry, avatarIdx) => {
 		status: PLAYER_STATUS.ALIVE,
 		coins: 0,
 		cards: newCards,
-		actionTokens: rules.startingTokens ?? 1,
+		actionTokens: (rules.inheritActionTokens === false ? 0 : current.actionTokens ?? 0) + (rules.startingTokens ?? 1),
 	};
 	gameState.playersStates.push(newLife);
 

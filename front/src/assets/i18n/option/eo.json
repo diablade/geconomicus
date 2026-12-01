@@ -64,6 +64,8 @@
 		"LATENT_SQUARES_INFO": "Post ĉiu konstruo, la ludanto kiu ĵus produktis prioritate ĉerpas la karton, kiu mankas al aliaj ludantoj por kompletigi kvadraton. La kvadrato fariĝas ebla en la ludo, sed nur per interŝanĝo: oni devas paroli unu kun la alia. Li ricevas nur unu karton por kvadrato, neniam du el la sama — alie li konservus la paron anstataŭ vendi ĝin.",
 		"LATENT_SQUARES_PCT": "% de la ludantoj, do {{count}} latenta(j) kvadrato(j) konstante celata(j)",
 		"ACTIONS_TITLE": "Agoj",
+		"ACTIONS_ENABLED": "Agoj ŝaltitaj",
+		"INHERIT_ACTION_TOKENS": "Transdoni la agajn ĵetonojn ĉe la morto",
 		"STARTING_TOKENS": "Komencaj ĵetonoj",
 		"COST": "Kosto"
 	},

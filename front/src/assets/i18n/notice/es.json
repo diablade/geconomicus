@@ -68,7 +68,7 @@
 		"BANK_21": "Ejemplo de embargo:",
 		"TITLE_DEATH": "La muerte en el juego",
 		"DEATH_1": "La simulación de la vida económica incluye la muerte de los jugadores, en diferentes momentos",
-		"DEATH_2": "Regularmente, la muerte golpea por azar. El jugador pierde sus bienes y resucita inmediátamente. Este juego no simula las herencias.",
+		"DEATH_2": "Regularmente, la muerte golpea al azar: el jugador pierde sus cartas y su dinero, y sus nietos toman el relevo enseguida. El dinero y las cartas no se heredan; solo se transmiten las fichas de acción, si la opción está activada.",
 		"DEATH_3": "Los resultados de las dos vidas se acumularán en las estadísticas finales de la partida. Normalmente todo el mundo pasa por ello ;)",
 		"TITLE_FOOTER": "Nota a pie de página",
 		"FOOTER_1": "Si falta una carta o aparece un error, informa al animador.",

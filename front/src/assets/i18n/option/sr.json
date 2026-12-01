@@ -64,6 +64,8 @@
 		"LATENT_SQUARES_INFO": "Posle svake izgradnje, igrač koji je upravo proizveo prvo vuče kartu koja nedostaje drugim igračima da upotpune kvadrat. Kvadrat postaje moguć u igri, ali samo kroz razmenu: morate razgovarati. Dobija najviše jednu kartu po kvadratu, nikada dve iste — inače bi zadržao par umesto da ga proda.",
 		"LATENT_SQUARES_PCT": "% igrača, odnosno {{count}} latentni kvadrat(i) koji se stalno ciljaju",
 		"ACTIONS_TITLE": "Akcije",
+		"ACTIONS_ENABLED": "Akcije uključene",
+		"INHERIT_ACTION_TOKENS": "Prenesi žetone akcije pri smrti",
 		"STARTING_TOKENS": "Početni žetoni",
 		"COST": "Cena"
 	},

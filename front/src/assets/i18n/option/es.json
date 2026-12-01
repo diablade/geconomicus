@@ -64,6 +64,8 @@
 		"LATENT_SQUARES_INFO": "Después de cada construcción, el jugador que acaba de producir roba con prioridad la carta que les falta a otros jugadores para completar un cuadrado. El cuadrado se vuelve posible en juego, pero solo mediante el intercambio: hay que hablarse. Recibe como máximo una carta por cuadrado, nunca dos del mismo — de lo contrario se quedaría con la pareja en vez de venderla.",
 		"LATENT_SQUARES_PCT": "% de los jugadores, es decir {{count}} cuadrado(s) latente(s) buscado(s) permanentemente",
 		"ACTIONS_TITLE": "Acciones",
+		"ACTIONS_ENABLED": "Acciones activadas",
+		"INHERIT_ACTION_TOKENS": "Heredar las fichas de acción al morir",
 		"STARTING_TOKENS": "Fichas iniciales",
 		"COST": "Coste"
 	},

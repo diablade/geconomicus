@@ -53,6 +53,8 @@ export class Rules {
 	seizureDecote = 0;
 
 	//actions
+	actionsEnabled = true;
+	inheritActionTokens = true;
 	startingTokens = 1;
 	actions: ActionConfig[] = [
 		{ key: 'whoHaveCard', labelKey: 'ACTION.WHO_HAVE_CARD.LABEL', descriptionKey: 'ACTION.WHO_HAVE_CARD.DESC', cost: 1, enabled: true },

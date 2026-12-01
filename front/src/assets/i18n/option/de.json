@@ -64,6 +64,8 @@
 		"LATENT_SQUARES_INFO": "Nach jedem Bau zieht der Spieler, der gerade produziert hat, vorrangig die Karte, die anderen Spielern zum Vervollständigen eines Quadrats fehlt. Das Quadrat wird im Spiel möglich, aber nur durch Tausch: man muss miteinander reden. Er erhält höchstens eine Karte pro Quadrat, nie zwei desselben — sonst würde er das Paar behalten, statt es zu verkaufen.",
 		"LATENT_SQUARES_PCT": "% der Spieler, also {{count}} latente(s) Quadrat(e) dauerhaft angestrebt",
 		"ACTIONS_TITLE": "Aktionen",
+		"ACTIONS_ENABLED": "Aktionen aktiviert",
+		"INHERIT_ACTION_TOKENS": "Aktionsjetons beim Tod vererben",
 		"STARTING_TOKENS": "Start-Jetons",
 		"COST": "Kosten"
 	},

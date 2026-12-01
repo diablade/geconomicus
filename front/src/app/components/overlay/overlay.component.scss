@@ -59,6 +59,12 @@
 .glyph-reincarnate-rebirth {
 	animation: reincarnate-bloom 1.2s ease-in;
 }
+.content-reincarnate-rebirth .text {
+	font-size: clamp(15px, 3.6vmin, 28px);
+	font-weight: 600;
+	line-height: 1.5;
+	white-space: pre-line;
+}
 
 // ── Halfway nudge ─────────────────────────────────────────────────────────────
 .bg-halfway {

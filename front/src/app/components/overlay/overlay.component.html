@@ -6,7 +6,7 @@
 		<div class="content" [ngClass]="'content-' + (p.bg || 'plain')">
 			<div class="glyph" [ngClass]="'glyph-' + (p.bg || 'plain')">{{ p.icon }}</div>
 			<div class="title" *ngIf="p.title">{{ p.title | translate }}</div>
-			<div class="text" *ngIf="p.text">{{ p.text | translate }}</div>
+			<div class="text" *ngIf="p.text">{{ p.text | translate: p.textParams }}</div>
 			<button *ngIf="p.button" type="button" class="overlay-btn" (click)="onButton($event)">
 				{{ p.button.labelKey | translate }}
 			</button>

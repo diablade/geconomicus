@@ -4,8 +4,9 @@ import EventHelper from '../helpers/event.helper.js';
 
 const ActionEngine = {};
 
-/** The per-game configuration of one action, or a throw when it is unknown or switched off. */
+/** The per-game configuration of one action, or a throw when it is unknown, switched off, or actions are off for the game. */
 const configOf = (rules, actionKey) => {
+	if (rules.actionsEnabled === false) throw new Error('ERROR.ACTION_DISABLED');
 	const action = (rules.actions || []).find((a) => a.key === actionKey);
 	if (!action) throw new Error('ERROR.ACTION_NOT_FOUND');
 	if (!action.enabled) throw new Error('ERROR.ACTION_DISABLED');

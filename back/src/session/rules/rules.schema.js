@@ -82,6 +82,8 @@ let RulesSchema = new Schema(
 		seizureDecote: { type: Number, required: true, default: 33 },
 
 		//actions
+		actionsEnabled: { type: Boolean, required: true, default: true },
+		inheritActionTokens: { type: Boolean, required: true, default: true },
 		startingTokens: { type: Number, required: true, default: 1 },
 		actions: {
 			type: [

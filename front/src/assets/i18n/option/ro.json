@@ -64,6 +64,8 @@
 		"LATENT_SQUARES_INFO": "După fiecare construcție, jucătorul care tocmai a produs trage cu prioritate cartea care le lipsește altor jucători pentru a completa un pătrat. Pătratul devine posibil în joc, dar numai prin schimb: trebuie să vorbiți între voi. Primește cel mult o carte per pătrat, niciodată două din același — altfel ar păstra perechea în loc să o vândă.",
 		"LATENT_SQUARES_PCT": "% dintre jucători, adică {{count}} pătrat(e) latent(e) vizate permanent",
 		"ACTIONS_TITLE": "Acțiuni",
+		"ACTIONS_ENABLED": "Acțiuni activate",
+		"INHERIT_ACTION_TOKENS": "Transmite jetoanele de acțiune la moarte",
 		"STARTING_TOKENS": "Jetoane inițiale",
 		"COST": "Cost"
 	},

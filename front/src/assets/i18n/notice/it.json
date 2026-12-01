@@ -68,7 +68,7 @@
 		"BANK_21": "Esempio di sequestro:",
 		"TITLE_DEATH": "La morte nel gioco",
 		"DEATH_1": "La simulazione della vita economica include la morte dei giocatori, in momenti diversi",
-		"DEATH_2": "Regolarmente viene scelta una vittima a caso. Il giocatore perde i suoi beni e viene immediatamente resuscitato. Questo gioco non simula l'eredità.",
+		"DEATH_2": "Regolarmente la morte colpisce a caso: il giocatore perde carte e denaro, e i suoi nipoti prendono subito il testimone. Denaro e carte non si ereditano; si trasmettono solo i gettoni azione, se l'opzione è attiva.",
 		"DEATH_3": "I risultati delle due vite saranno sommati nelle statistiche a fine partita. Di solito tutti ci passano ;)",
 		"TITLE_FOOTER": "Nota di chiusura",
 		"FOOTER_1": "Se manca una carta o se appare un bug, segnalalo all'animatore.",

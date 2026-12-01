@@ -64,6 +64,8 @@
 		"LATENT_SQUARES_INFO": "Dopo ogni costruzione, il giocatore che ha appena prodotto pesca per prima la carta che manca agli altri giocatori per completare un quadrato. Il quadrato diventa possibile in gioco, ma solo tramite lo scambio: bisogna parlarsi. Riceve al massimo una carta per quadrato, mai due dello stesso — altrimenti terrebbe la coppia invece di venderla.",
 		"LATENT_SQUARES_PCT": "% dei giocatori, ovvero {{count}} quadrato/i latente/i mantenuto/i in permanenza",
 		"ACTIONS_TITLE": "Azioni",
+		"ACTIONS_ENABLED": "Azioni attive",
+		"INHERIT_ACTION_TOKENS": "Trasmetti i gettoni azione alla morte",
 		"STARTING_TOKENS": "Gettoni iniziali",
 		"COST": "Costo"
 	},

@@ -229,6 +229,26 @@ describe('PlayerEngine — reincarnate', () => {
 		expect(newLife.cards).toHaveLength(4);
 	});
 
+	it('hands the old Life action tokens to the new one, plus the starting tokens', () => {
+		const gameState = makeGameState();
+		gameState.playersStates[0].actionTokens = 3;
+		const entry = makeEntry(gameState, { startingTokens: 1 });
+
+		PlayerEngine.reincarnate(entry, 0);
+
+		expect(gameState.playersStates[2].actionTokens).toBe(4);
+	});
+
+	it('gives only the starting tokens when inheritance is off', () => {
+		const gameState = makeGameState();
+		gameState.playersStates[0].actionTokens = 3;
+		const entry = makeEntry(gameState, { startingTokens: 1, inheritActionTokens: false });
+
+		PlayerEngine.reincarnate(entry, 0);
+
+		expect(gameState.playersStates[2].actionTokens).toBe(1);
+	});
+
 	it('records the death and the birth, in that order', () => {
 		const entry = makeEntry();
 
