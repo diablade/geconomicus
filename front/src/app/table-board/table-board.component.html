@@ -200,6 +200,11 @@
 								{{ 'BANK.AVG_PLAYERS' | translate }}
 								<fa-icon [icon]="faCircleInfo" [matTooltip]="'BANK.AVG_NOTICE' | translate"></fa-icon>
 							</div>
+							<div class="chip frame frame-glass" *ngIf="vm.currentRate as rate" [class.warn]="rate.tier >= 0">
+								💳
+								<b>{{ rate.amount }} + {{ rate.interest }}</b>
+								{{ 'TABLE.CURRENT_RATE' | translate }} &middot; {{ rate.pct }}%
+							</div>
 							<div class="chip frame frame-glass">
 								📈
 								<b>{{ vm.totalDebt }}</b>

@@ -10,7 +10,7 @@ import { SnackbarService } from '../services/snackbar.service';
 import { environment } from '../../environments/environment';
 import { Card, ConnectionStatus, Credit, PlayerState } from '../models/gameState';
 import { Avatar } from '../models/avatar';
-import { getActionIcon } from '../models/rules';
+import { getActionIcon, Rules } from '../models/rules';
 import { AssistMode, CREDIT_STATUS, GAME_TYPE, PLAYER_STATUS, SEIZURE_TYPE } from '@geco/shared';
 import * as _ from 'lodash-es';
 import { getBackgroundStyle } from '../services/avatarTools';
@@ -154,6 +154,9 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 				activeCreditsCount: vm.credits.filter((c) => this.isCreditActive(c)).length,
 				totalDebt,
 				avgCurrency: alive.length ? (vm.gameState.currentMassMonetary || 0) / alive.length : 0,
+				currentRate: vm.rules.autoBank
+					? this.autoBankRate(alive.length ? (vm.gameState.currentMassMonetary || 0) / alive.length : 0, vm.rules)
+					: null,
 				deathQueueRows,
 				deathQueueCount: deathQueue.length,
 				ghostMoney,
@@ -264,6 +267,23 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 				gameStateId: this.gameStateId,
 			};
 		});
+	}
+
+	/**
+	 * Terms the auto-bank offers at this average money: the deepest tier whose threshold the
+	 * average is below, else the default credit. Mirrors the back's `computeEffectiveRate`.
+	 */
+	private autoBankRate(avg: number, rules: Rules): { amount: number; interest: number; pct: number; tier: number } {
+		const schedule = [...(rules.rateSchedule ?? [])].sort((a, b) => b.threshold - a.threshold);
+		let tier = -1;
+		while (tier + 1 < schedule.length && avg < schedule[tier + 1].threshold) tier++;
+		const terms = tier >= 0 ? schedule[tier] : { amount: rules.defaultCreditAmount, interest: rules.defaultInterestAmount };
+		return {
+			amount: terms.amount,
+			interest: terms.interest,
+			pct: terms.amount > 0 ? Math.round((terms.interest / terms.amount) * 100) : 0,
+			tier,
+		};
 	}
 
 	/** mm:ss (or ss) countdown label for the next scheduled death. */
