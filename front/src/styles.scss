@@ -20,15 +20,20 @@ app-root {
 	right: 0;
 	bottom: 0;
 	box-sizing: border-box;
-	padding-top: env(safe-area-inset-top);
 	overflow: hidden;
 }
 
 app-root > div {
 	height: 100%;
+	box-sizing: border-box;
+	padding-top: env(safe-area-inset-top);
 	overflow-y: auto;
 	overflow-x: hidden;
 	-webkit-overflow-scrolling: touch;
+}
+
+app-root:has(.game) > div {
+	overflow: hidden;
 }
 
 * {

@@ -1,6 +1,6 @@
 .fake-fab {
 	position: fixed;
-	top: 6px;
+	top: calc(6px + env(safe-area-inset-top));
 	left: 50%;
 	transform: translateX(-50%);
 	z-index: 2600;
@@ -16,7 +16,7 @@
 
 .fake-panel {
 	position: fixed;
-	top: 54px;
+	top: calc(54px + env(safe-area-inset-top));
 	left: 50%;
 	transform: translateX(-50%);
 	z-index: 2550;

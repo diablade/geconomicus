@@ -3,6 +3,11 @@
 	inset: 0;
 	background-size: cover;
 	overflow: hidden;
+
+	@media (display-mode: standalone) {
+		border-radius: 40px;
+		box-shadow: 0 0 0 40px #000;
+	}
 }
 
 // ── Portrait layout ───────────────────────────────────────────────────────────
@@ -19,6 +24,7 @@
 		bottom: 0;
 		overflow-y: auto;
 		overflow-x: hidden;
+		overscroll-behavior: contain;
 		padding: 2.5vw;
 		padding-top: calc(clamp(50px, 8vmin, 80px) + 2.5vw + env(safe-area-inset-top));
 		padding-bottom: calc(clamp(44px, 10vmin, 60px) + 5vw);
@@ -107,6 +113,7 @@
 		bottom: 0;
 		overflow-y: auto;
 		overflow-x: hidden;
+		overscroll-behavior: contain;
 		padding: 2.5vh;
 		padding-left: calc(clamp(50px, 8vmin, 80px) + 2.5vh);
 		padding-right: calc(clamp(44px, 10vmin, 60px) + 5vh);
