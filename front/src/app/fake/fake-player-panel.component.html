@@ -4,6 +4,7 @@
 <div class="fake-panel" *ngIf="open">
 	<div class="fake-section fake-head">
 		<button type="button" class="fake-btn" routerLink="/cards">🃏 {{ 'RESSOURCES.ALL_CARDS' | translate }}</button>
+		<button type="button" class="fake-btn" (click)="openFakeSurvey()">📝 {{ 'TAB_TITLE.SURVEY' | translate }}</button>
 		<button type="button" class="fake-btn fake-quit" (click)="quit()">🚪 {{ 'QUIT' | translate }}</button>
 	</div>
 

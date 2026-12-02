@@ -33,6 +33,7 @@ const routes: Routes = [
 	{ path: 'avatar/:sessionId/:avatarIdx/settings', component: AvatarSettingsComponent, data: { avatarTitle: true }, canDeactivate: [blockBrowserHistory] },
 	{ path: 'player/:sessionId/:avatarIdx/:gameStateId/:playerStateIdx', component: PlayerBoardComponent, data: { avatarTitle: true }, canDeactivate: [blockBrowserHistory] },
 	{ path: 'fake', component: PlayerBoardComponent, data: { fake: true, avatarTitle: true } },
+	{ path: 'fake/survey', component: SurveyComponent, title: 'TAB_TITLE.SURVEY' },
 	{ path: 'survey/:sessionId/:gameStateId/:avatarIdx/:edit', component: SurveyComponent, title: 'TAB_TITLE.SURVEY', canDeactivate: [blockBrowserHistory] },
 	{ path: 'master/:sessionId/:gameStateId', component: MasterBoardComponent, title: 'TAB_TITLE.GAME_MASTER', canDeactivate: [blockBrowserHistory] },
 	{ path: 'table/:sessionId/:gameStateId', component: TableBoardComponent, title: 'TAB_TITLE.COCKPIT', canDeactivate: [blockBrowserHistory] },

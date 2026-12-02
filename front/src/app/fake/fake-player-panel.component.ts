@@ -93,6 +93,11 @@ export class FakePlayerPanelComponent {
 		this.reload();
 	}
 
+	/** Opens the survey in a new tab, with no session behind it so sending does nothing. */
+	openFakeSurvey(): void {
+		window.open(this.router.serializeUrl(this.router.createUrlTree(['/fake', 'survey'])), '_blank');
+	}
+
 	/** Asks to confirm, then leaves the demo board for the home page. */
 	quit(): void {
 		confirmQuit(this.dialog, this.router, 'DIALOG.QUIT.DEMO');
