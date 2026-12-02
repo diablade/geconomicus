@@ -63,9 +63,8 @@
 	}
 	.btn-action {
 		position: fixed;
-		top: 0;
+		bottom: 0;
 		right: 0;
-		z-index: 10;
 	}
 	.styleBtn-label {
 		display: block;
@@ -74,7 +73,7 @@
 	.sold-container {
 		position: fixed;
 		display: flex;
-		bottom: 0;
+		top: 0;
 		right: 0;
 		z-index: 10;
 	}
@@ -109,8 +108,8 @@
 		overflow-y: auto;
 		overflow-x: hidden;
 		padding: 2.5vh;
-		padding-left: calc(clamp(44px, 10vmin, 60px) + 5vh);
-		padding-right: calc(clamp(50px, 8vmin, 80px) + 2.5vh);
+		padding-left: calc(clamp(50px, 8vmin, 80px) + 2.5vh);
+		padding-right: calc(clamp(44px, 10vmin, 60px) + 5vh);
 		display: flex;
 		flex-direction: row;
 		flex-wrap: wrap;
@@ -153,7 +152,7 @@
 	.btn-action {
 		position: fixed;
 		top: 0;
-		left: 0;
+		right: 0;
 		z-index: 10;
 	}
 	.styleBtn-label {
@@ -162,7 +161,7 @@
 
 	.sold-container {
 		position: fixed;
-		right: 0;
+		left: 0;
 		top: 0;
 		z-index: 10;
 	}
@@ -172,8 +171,12 @@
 		bottom: 0;
 		z-index: 10;
 	}
+	.sold-1 {
+		order: 2;
+	}
 	.sold-2 {
-		margin-left: 5px;
+		order: 1;
+		margin-right: 5px;
 	}
 
 	.credits {
@@ -376,6 +379,10 @@
 	pointer-events: none;
 	z-index: 11;
 	animation: du-pop 1.5s ease-out forwards;
+}
+.game.landscape .du-pop {
+	right: auto;
+	left: 0;
 }
 @keyframes du-pop {
 	0% {

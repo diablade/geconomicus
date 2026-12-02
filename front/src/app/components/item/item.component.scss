@@ -103,6 +103,31 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 16px;
+
+    @media (orientation: landscape) and (max-height: 600px) {
+        display: grid;
+        grid-template-columns: auto minmax(180px, 260px);
+        grid-template-rows: auto auto;
+        grid-template-areas:
+            'card header'
+            'card footer';
+        align-items: center;
+        column-gap: 24px;
+
+        .flip-scene-wrapper {
+            grid-area: card;
+        }
+
+        .flip-header {
+            grid-area: header;
+            align-self: end;
+        }
+
+        .flip-footer {
+            grid-area: footer;
+            align-self: start;
+        }
+    }
 }
 
 .flip-scene-wrapper {
@@ -178,6 +203,8 @@
 	text-align: center;
 }
 .recipe-ingredients {
+	width: fit-content;
+	margin: 0 auto;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;

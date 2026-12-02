@@ -1,5 +1,9 @@
 .keyboard-dialog {
 	width: min(340px, 96vw);
+
+	@media (orientation: landscape) {
+		width: min(560px, 96vw);
+	}
 }
 
 .code-input {
@@ -13,4 +17,13 @@
 	letter-spacing: 0.08em;
 	color: #00da00;
 	background-color: #181818;
+
+	@media (orientation: landscape) {
+		padding: 0 0.5rem;
+
+		&::placeholder {
+			font-size: 16px;
+			letter-spacing: normal;
+		}
+	}
 }

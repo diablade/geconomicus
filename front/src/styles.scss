@@ -587,11 +587,22 @@ html {
 /* Target landscape mode */
 @media only screen and (orientation: landscape) {
 	.keyboard-dialog {
-		transform: scale(0.85) !important;
-	}
+		.dlg-body {
+			flex-direction: row;
+			align-items: center;
+		}
 
-	.keyboard-dialog input {
-		height: 57px !important;
+		.code-input {
+			flex: 0 0 40%;
+		}
+
+		.simple-keyboard {
+			flex: 1;
+		}
+
+		.hg-layout-numeric .hg-button {
+			height: 44px;
+		}
 	}
 }
 
