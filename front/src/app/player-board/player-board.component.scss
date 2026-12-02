@@ -1,9 +1,8 @@
 .game {
-	width: 100%;
-	height: 100%;
+	position: fixed;
+	inset: 0;
 	background-size: cover;
 	overflow: hidden;
-	position: relative;
 }
 
 // ── Portrait layout ───────────────────────────────────────────────────────────
@@ -21,7 +20,7 @@
 		overflow-y: auto;
 		overflow-x: hidden;
 		padding: 2.5vw;
-		padding-top: calc(clamp(50px, 8vmin, 80px) + 2.5vw);
+		padding-top: calc(clamp(50px, 8vmin, 80px) + 2.5vw + env(safe-area-inset-top));
 		padding-bottom: calc(clamp(44px, 10vmin, 60px) + 5vw);
 		display: flex;
 		flex-direction: row;
@@ -64,8 +63,9 @@
 	}
 	.btn-action {
 		position: fixed;
-		bottom: 0;
+		top: 0;
 		right: 0;
+		z-index: 10;
 	}
 	.styleBtn-label {
 		display: block;
@@ -74,7 +74,7 @@
 	.sold-container {
 		position: fixed;
 		display: flex;
-		top: 0;
+		bottom: 0;
 		right: 0;
 		z-index: 10;
 	}
@@ -109,8 +109,8 @@
 		overflow-y: auto;
 		overflow-x: hidden;
 		padding: 2.5vh;
-		padding-left: calc(clamp(50px, 8vmin, 80px) + 2.5vh);
-		padding-right: calc(clamp(44px, 10vmin, 60px) + 5vh);
+		padding-left: calc(clamp(44px, 10vmin, 60px) + 5vh);
+		padding-right: calc(clamp(50px, 8vmin, 80px) + 2.5vh);
 		display: flex;
 		flex-direction: row;
 		flex-wrap: wrap;
@@ -153,7 +153,7 @@
 	.btn-action {
 		position: fixed;
 		top: 0;
-		right: 0;
+		left: 0;
 		z-index: 10;
 	}
 	.styleBtn-label {
@@ -162,7 +162,7 @@
 
 	.sold-container {
 		position: fixed;
-		left: 0;
+		right: 0;
 		top: 0;
 		z-index: 10;
 	}
@@ -172,12 +172,8 @@
 		bottom: 0;
 		z-index: 10;
 	}
-	.sold-1 {
-		order: 2;
-	}
 	.sold-2 {
-		order: 1;
-		margin-right: 5px;
+		margin-left: 5px;
 	}
 
 	.credits {
@@ -381,10 +377,6 @@
 	z-index: 11;
 	animation: du-pop 1.5s ease-out forwards;
 }
-.game.landscape .du-pop {
-	right: auto;
-	left: 0;
-}
 @keyframes du-pop {
 	0% {
 		opacity: 1;
@@ -513,26 +505,22 @@
 	pointer-events: none;
 
 	@media (display-mode: standalone) {
-		border-radius: 0 0 40px 40px;
-	}
-
-	@media (display-mode: standalone) and (orientation: landscape) {
 		border-radius: 40px;
 	}
 
 	&.tier-1,
 	&.tier-2 {
-		box-shadow: inset 0 0 0 2px var(--tier);
+		box-shadow: inset 0 0 0 4px var(--tier);
 	}
 	&.tier-3 {
 		box-shadow:
-			inset 0 0 0 3px var(--tier),
-			inset 0 0 14px 2px var(--tier-glow);
+			inset 0 0 0 5px var(--tier),
+			inset 0 0 16px 4px var(--tier-glow);
 	}
 	&.tier-4,
 	&.tier-5,
 	&.tier-6 {
-		box-shadow: inset 0 0 18px 4px var(--tier-glow);
+		box-shadow: inset 0 0 20px 8px var(--tier-glow);
 	}
 
 	&.tier-4::before,
@@ -542,7 +530,7 @@
 		border-radius: inherit;
 		position: absolute;
 		inset: 0;
-		padding: 5px;
+		padding: 8px;
 		background: var(--tier-metal);
 		background-size: 300% 300%;
 		-webkit-mask:
@@ -565,7 +553,7 @@
 		border-radius: inherit;
 		position: absolute;
 		inset: 0;
-		box-shadow: inset 0 0 26px 6px var(--tier-glow);
+		box-shadow: inset 0 0 28px 10px var(--tier-glow);
 		opacity: 0;
 		animation: tier-breathe 3.5s ease-in-out infinite;
 	}
@@ -611,7 +599,7 @@
 	}
 
 	&-name {
-		max-width: 110px;
+		max-width: 130px;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
@@ -620,10 +608,12 @@
 }
 
 .game:not(.landscape) .card-area.with-tier-bar {
-	padding-top: calc(clamp(50px, 8vmin, 80px) + 2.5vw + 22px);
+	padding-top: calc(clamp(50px, 8vmin, 80px) + 2.5vw + 22px + env(safe-area-inset-top));
 }
 
 .tier-chip {
+	--tier-medal-track: calc(14px + (100% - 28px) * var(--tier-progress, 0));
+	position: relative;
 	display: flex;
 	align-items: center;
 	pointer-events: none;
@@ -632,10 +622,10 @@
 		position: relative;
 		display: flex;
 		align-items: center;
-		gap: 3px;
-		min-width: 74px;
+		justify-content: flex-end;
+		width: 150px;
 		height: 22px;
-		padding: 0 16px 0 7px;
+		padding: 0 10px;
 		border-radius: 999px;
 		overflow: hidden;
 		background: rgba(10, 10, 20, 0.55);
@@ -647,12 +637,6 @@
 		font-size: 0.8rem;
 		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 
-		mat-icon,
-		b,
-		.tier-chip-goal {
-			position: relative;
-			z-index: 1;
-		}
 
 		mat-icon {
 			width: 15px;
@@ -666,6 +650,18 @@
 		}
 	}
 
+	&-label {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		gap: 3px;
+	}
+
+	&.label-left .tier-chip-body {
+		justify-content: flex-start;
+	}
+
 	&-goal {
 		opacity: 0.7;
 		font-size: 0.7rem;
@@ -674,8 +670,9 @@
 	&-fill {
 		position: absolute;
 		inset: 0 auto 0 0;
-		background: linear-gradient(90deg, color-mix(in srgb, var(--tier) 25%, transparent), var(--tier));
-		opacity: 0.75;
+		width: var(--tier-medal-track);
+		background: linear-gradient(90deg, color-mix(in srgb, var(--tier) 60%, transparent), var(--tier));
+		opacity: 0.95;
 		transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 
 		&::after {
@@ -688,14 +685,33 @@
 		}
 	}
 
+	&-mark {
+		position: absolute;
+		z-index: 1;
+		top: 4px;
+		bottom: 4px;
+		left: calc(14px + (100% - 28px) * var(--tier-mark));
+		width: 2px;
+		transform: translateX(-50%);
+		border-radius: 1px;
+		background: rgba(255, 255, 255, 0.3);
+
+		&.reached {
+			background: rgba(0, 0, 0, 0.45);
+		}
+	}
+
 	&-medal {
-		position: relative;
-		z-index: 2;
+		position: absolute;
+		top: 50%;
+		left: var(--tier-medal-track);
+		z-index: 3;
+		transform: translate(-50%, -50%);
+		transition: left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 		display: grid;
 		place-items: center;
 		width: 28px;
 		height: 28px;
-		margin-left: -14px;
 		border-radius: 50%;
 		background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), transparent 55%), var(--tier);
 		box-shadow:
@@ -723,6 +739,12 @@
 	&.tier-4,
 	&.tier-5,
 	&.tier-6 {
+		.tier-chip-fill {
+			background: var(--tier-metal);
+			background-size: 300% 300%;
+			animation: tier-sheen 9s ease-in-out infinite;
+		}
+
 		.tier-chip-medal {
 			background: var(--tier-metal);
 			background-size: 300% 300%;

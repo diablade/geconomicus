@@ -56,6 +56,8 @@ const PRODUCTION_TIERS = [
 export class PlayerBoardComponent implements OnInit, OnDestroy {
 	protected readonly PLAYING = GAME_STATUS.PLAYING;
 	protected readonly PAUSED = GAME_STATUS.PAUSED;
+	protected readonly tierMax = PRODUCTION_TIERS[PRODUCTION_TIERS.length - 1].at;
+	protected readonly tierMarks = PRODUCTION_TIERS.slice(0, -1).map((tier) => tier.at);
 	protected readonly PRISON = PLAYER_STATUS.PRISON;
 	protected readonly DEAD = PLAYER_STATUS.DEAD;
 	protected readonly ALIVE = PLAYER_STATUS.ALIVE;
@@ -265,12 +267,9 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		return PRODUCTION_TIERS[this.tierOf(squares)];
 	}
 
-	/** Returns how far the player is from their current tier to the next one, in percent. */
+	/** Returns how far the player is along the whole tier track, from 0 to the top tier, in percent. */
 	tierProgressOf(squares: number): number {
-		const next = this.nextTierOf(squares);
-		if (!next) return 100;
-		const from = PRODUCTION_TIERS[this.tierOf(squares) - 1]?.at ?? 0;
-		return ((squares - from) / (next.at - from)) * 100;
+		return Math.min(squares / this.tierMax, 1) * 100;
 	}
 
 	get warningCredit$() {

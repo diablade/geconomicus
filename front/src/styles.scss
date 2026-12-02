@@ -8,6 +8,10 @@ body {
 	margin: 0;
 }
 
+html {
+	min-height: calc(100% + env(safe-area-inset-top));
+}
+
 app-root {
 	display: block;
 	position: fixed;

@@ -87,12 +87,24 @@
 					[connection]="playerConnection$ | async"></avatar>
 				<div class="avatar-head-info">
 					<span class="avatar-head-name contourText">{{ vm.avatar?.name }}</span>
-					<div class="tier-chip" *ngIf="vm.rules.productionTiers !== false" [ngClass]="'tier-' + tierOf(vm.squares)">
+					<div
+						class="tier-chip"
+						*ngIf="vm.rules.productionTiers !== false"
+						[ngClass]="'tier-' + tierOf(vm.squares)"
+						[class.label-left]="tierProgressOf(vm.squares) >= 50"
+						[style.--tier-progress]="tierProgressOf(vm.squares) / 100">
 						<div class="tier-chip-body">
-							<span class="tier-chip-fill" [style.width.%]="tierProgressOf(vm.squares)"></span>
-							<mat-icon>factory</mat-icon>
-							<b>{{ vm.squares }}</b>
-							<span class="tier-chip-goal" *ngIf="nextTierOf(vm.squares) as next">/{{ next.at }}</span>
+							<span class="tier-chip-fill"></span>
+							<span
+								*ngFor="let mark of tierMarks"
+								class="tier-chip-mark"
+								[class.reached]="vm.squares >= mark"
+								[style.--tier-mark]="mark / tierMax"></span>
+							<span class="tier-chip-label">
+								<mat-icon>factory</mat-icon>
+								<b>{{ vm.squares }}</b>
+								<span class="tier-chip-goal" *ngIf="nextTierOf(vm.squares) as next">/{{ next.at }}</span>
+							</span>
 						</div>
 						<span class="tier-chip-medal"><mat-icon>military_tech</mat-icon></span>
 					</div>
@@ -171,7 +183,7 @@
 				color="accent"
 				[matBadge]="vm.actionTokens"
 				matBadgeColor="warn"
-				[matBadgePosition]="isLandscape ? 'below before' : 'above before'"
+				[matBadgePosition]="isLandscape ? 'below after' : 'below before'"
 				(click)="openActionDialog(vm)">
 				<mat-icon class="fs-2">bolt</mat-icon>
 			</button>
