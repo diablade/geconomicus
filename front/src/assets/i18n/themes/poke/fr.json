@@ -50,7 +50,7 @@
   "I": "Roche",
   "I01": "Oeuf Roche", "I02": "Oeuf Roche", "I03": "Oeuf Roche", "I04": "Oeuf Roche", "I05": "Oeuf Roche",
   "I11": "Racaillou", "I12": "Nodulithe", "I13": "Embrylex", "I14": "Charbi", "I15": "Selutin",
-  "I21": "Gravalanch", "I22": "Géolithe", "I23": "Ymphect", "I24": "Wagonmine", "I25": "Seluninstack",
+  "I21": "Gravalanch", "I22": "Géolithe", "I23": "Ymphect", "I24": "Wagonmine", "I25": "Amassel",
   "I31": "Grolem", "I32": "Gigalithe", "I33": "Tyranocif", "I34": "Monthracite", "I35": "Gigansel",
 
   "J": "Sol",
@@ -62,13 +62,13 @@
   "K": "Acier",
   "K01": "Oeuf Acier", "K02": "Oeuf Acier", "K03": "Oeuf Acier", "K04": "Oeuf Acier", "K05": "Oeuf Acier",
   "K11": "Galekid", "K12": "Terhal", "K13": "Tic", "K14": "Monorpale", "K15": "Magnéti",
-  "K21": "Galegon", "K22": "Métang", "K23": "Clic", "K24": "Doublade", "K25": "Magnéton",
+  "K21": "Galegon", "K22": "Métang", "K23": "Clic", "K24": "Dimoclès", "K25": "Magnéton",
   "K31": "Galeking", "K32": "Métalosse", "K33": "Cliticlic", "K34": "Exagide", "K35": "Magnézone",
 
   "L": "Spectre",
   "L01": "Oeuf Spectre", "L02": "Oeuf Spectre", "L03": "Oeuf Spectre", "L04": "Oeuf Spectre", "L05": "Oeuf Spectre",
   "L11": "Fantominus", "L12": "Funécire", "L13": "Fantyrm", "L14": "Skelénox", "L15": "Polichombr",
-  "L21": "Spectrum", "L22": "Mélancolux", "L23": "Disparptil", "L24": "Téraclope", "L25": "Branette",
+  "L21": "Spectrum", "L22": "Mélancolux", "L23": "Dispareptil", "L24": "Téraclope", "L25": "Branette",
   "L31": "Ectoplasma", "L32": "Lugulabre", "L33": "Lanssorien", "L34": "Noctunoir", "L35": "Méga-Branette",
 
   "M": "Poison",

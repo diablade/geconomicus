@@ -26,7 +26,7 @@
   "D31": "florizarre.png", "D32": "jungko.png", "D33": "meganium.png", "D34": "torterra.png", "D35": "archeduc.png",
 
   "E": "electrik",
-  "E01": "oeuf-electrique.png", "E02": "oeuf-electrique.png", "E03": "oeuf-electrique.png", "E04": "oeuf-electrique.png", "E05": "oeuf-electrique.png",
+  "E01": "oeuf-electrik.png", "E02": "oeuf-electrik.png", "E03": "oeuf-electrik.png", "E04": "oeuf-electrik.png", "E05": "oeuf-electrik.png",
   "E11": "pichu.png", "E12": "wattouat.png", "E13": "elekid.png", "E14": "lixy.png", "E15": "anchwatt.png",
   "E21": "pikachu.png", "E22": "lainergie.png", "E23": "elektek.png", "E24": "luxio.png", "E25": "lamperoie.png",
   "E31": "raichu.png", "E32": "pharamp.png", "E33": "elekable.png", "E34": "luxray.png", "E35": "ohmassacre.png",
@@ -52,7 +52,7 @@
   "I": "roche",
   "I01": "oeuf-roche.png", "I02": "oeuf-roche.png", "I03": "oeuf-roche.png", "I04": "oeuf-roche.png", "I05": "oeuf-roche.png",
   "I11": "racaillou.png", "I12": "nodulithe.png", "I13": "embrylex.png", "I14": "charbi.png", "I15": "selutin.png",
-  "I21": "gravalanch.png", "I22": "geolithe.png", "I23": "ymphect.png", "I24": "wagomine.png", "I25": "amassel.png",
+  "I21": "gravalanch.png", "I22": "geolithe.png", "I23": "ymphect.png", "I24": "wagonmine.png", "I25": "amassel.png",
   "I31": "grolem.png", "I32": "gigalithe.png", "I33": "tyranocif.png", "I34": "monthracite.png", "I35": "gigansel.png",
 
   "J": "sol",
@@ -64,7 +64,7 @@
   "K": "acier",
   "K01": "oeuf-acier.png", "K02": "oeuf-acier.png", "K03": "oeuf-acier.png", "K04": "oeuf-acier.png", "K05": "oeuf-acier.png",
   "K11": "galekid.png", "K12": "terhal.png", "K13": "tic.png", "K14": "monorpale.png", "K15": "magneti.png",
-  "K21": "galegon.png", "K22": "metang.png", "K23": "clic.png", "K24": "dimocles.png", "K25": "magneton.png",
+  "K21": "galegon.png", "K22": "metang.png", "K23": "clic.png", "K24": "doublade.png", "K25": "magneton.png",
   "K31": "galeking.png", "K32": "metalosse.png", "K33": "cliticlic.png", "K34": "exagide.png", "K35": "magnezone.png",
 
   "L": "spectre",
@@ -98,7 +98,7 @@
   "P31": "papilusion.png", "P32": "dardargnan.png", "P33": "mega-cizayox.png", "P34": "charmillon.png", "P35": "lucanon.png",
 
   "Q": "tenebres",
-  "Q01": "oeuf-tenebre.png", "Q02": "oeuf-tenebre.png", "Q03": "oeuf-tenebre.png", "Q04": "oeuf-tenebre.png", "Q05": "oeuf-tenebre.png",
+  "Q01": "oeuf-tenebres.png", "Q02": "oeuf-tenebres.png", "Q03": "oeuf-tenebres.png", "Q04": "oeuf-tenebres.png", "Q05": "oeuf-tenebres.png",
   "Q11": "solochi.png", "Q12": "scalpion.png", "Q13": "grimalin.png", "Q14": "zigzaton-de-galar.png", "Q15": "flamiaou.png",
   "Q21": "diamat.png", "Q22": "scalproie.png", "Q23": "fourbelin.png", "Q24": "lineon-de-galar.png", "Q25": "matoufeu.png",
   "Q31": "trioxhydre.png", "Q32": "scalpereur.png", "Q33": "angoliath.png", "Q34": "ixon.png", "Q35": "felinferno.png",
