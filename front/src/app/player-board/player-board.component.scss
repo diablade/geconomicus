@@ -73,14 +73,14 @@
 	.sold-container {
 		position: fixed;
 		display: flex;
-		top: 0;
+		top: env(safe-area-inset-top);
 		right: 0;
 		z-index: 10;
 	}
 	.avatar-wrap {
 		position: fixed;
 		left: 0;
-		top: 0;
+		top: env(safe-area-inset-top);
 		z-index: 10;
 	}
 
@@ -151,7 +151,7 @@
 	}
 	.btn-action {
 		position: fixed;
-		top: 0;
+		top: env(safe-area-inset-top);
 		right: 0;
 		z-index: 10;
 	}
@@ -162,7 +162,7 @@
 	.sold-container {
 		position: fixed;
 		left: 0;
-		top: 0;
+		top: env(safe-area-inset-top);
 		z-index: 10;
 	}
 	.avatar-wrap {
