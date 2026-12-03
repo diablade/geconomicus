@@ -5,7 +5,7 @@
 	overflow: hidden;
 
 	@media (display-mode: standalone) {
-		border-radius: 40px;
+		border-radius: 64px;
 		box-shadow: 0 0 0 40px #000;
 	}
 }
@@ -519,7 +519,7 @@
 	pointer-events: none;
 
 	@media (display-mode: standalone) {
-		border-radius: 40px;
+		border-radius: 64px;
 	}
 
 	&.tier-1,
