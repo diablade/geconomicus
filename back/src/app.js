@@ -18,6 +18,9 @@ import gameStateRoutes from './gameState/game.state.routes.js';
 import toolsRoutes from './tools/tools.routes.js';
 import adminRoutes from './admin/admin.routes.js';
 
+const LOCAL_NETWORK_ORIGIN =
+	/^http:\/\/(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$/;
+
 const app = express();
 // Enable trust proxy for correct client IP detection
 app.set('trust proxy', true);
@@ -25,7 +28,12 @@ app.set('trust proxy', true);
 // app.use(cors())
 app.use(
 	cors({
-		origin: ['http://localhost:4200', 'https://geconomicus.fr', 'https://geco.ovh'],
+		origin: [
+			'http://localhost:4200',
+			'https://geconomicus.fr',
+			'https://geco.ovh',
+			...(process.env.GECO_NODE_ENV === 'production' ? [] : [LOCAL_NETWORK_ORIGIN]),
+		],
 		credentials: false,
 	})
 );
