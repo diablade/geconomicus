@@ -1,0 +1,40 @@
+:host {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 2rem;
+	height: 2rem;
+	margin-right: 0.625rem;
+	vertical-align: middle;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+	border-radius: 3px;
+}
+
+.mini-item {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	border-radius: 5px;
+	box-shadow: 2px 2px 6px -2px rgba(0, 0, 0, 0.5);
+
+	.emoji {
+		font-size: 1.25rem;
+	}
+}
+
+.mini-letter {
+	position: absolute;
+	right: 2px;
+	bottom: 0;
+	font-size: 0.625rem;
+	line-height: 1;
+}

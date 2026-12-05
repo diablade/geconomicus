@@ -15,6 +15,12 @@ export class ThemesService {
 		'THEME.CLASSIC': 'classic',
         'THEME.POKE':'poke'
 	};
+	themePreviews: Record<string, { icon?: string; png?: string }> = {
+		'THEME.TWEMOJIS': { icon: '🥕' },
+		'THEME.EMOJIS': { icon: '🥕' },
+		'THEME.CLASSIC': { png: 'assets/images/lvl1.png' },
+		'THEME.POKE': { png: 'assets/i18n/themes/poke/images/minidraco.png' },
+	};
 
 	private _typeTheme$ = new BehaviorSubject<string>('CARD');
 	readonly typeTheme$ = this._typeTheme$.asObservable();

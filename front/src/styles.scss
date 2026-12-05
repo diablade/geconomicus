@@ -995,6 +995,16 @@ mat-chip {
 	font-size: 1rem;
 }
 
+mat-select.dlg-field {
+	display: flex;
+	padding: 0;
+
+	.mat-mdc-select-trigger {
+		height: 100%;
+		padding: 0 0.875rem;
+	}
+}
+
 .dlg-field-label {
 	display: block;
 	margin: 0 0 0.375rem;

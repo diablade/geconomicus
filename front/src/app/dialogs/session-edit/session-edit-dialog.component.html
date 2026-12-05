@@ -17,9 +17,14 @@
 		</label>
 		<label>
 			<span class="dlg-field-label">🎨 {{ 'THEME.TITLE' | translate }}</span>
-			<select class="dlg-field" [(ngModel)]="session.theme">
-				<option *ngFor="let theme of themes" [ngValue]="theme">{{ theme | translate }}</option>
-			</select>
+			<mat-select class="dlg-field" [(ngModel)]="session.theme">
+				<mat-select-trigger>
+					<app-theme-preview [theme]="session.theme ?? ''"></app-theme-preview>{{ session.theme ?? '' | translate }}
+				</mat-select-trigger>
+				<mat-option *ngFor="let themeKey of themes" [value]="themeKey">
+					<app-theme-preview [theme]="themeKey"></app-theme-preview>{{ themeKey | translate }}
+				</mat-option>
+			</mat-select>
 		</label>
 		<mat-slide-toggle [(ngModel)]="session.fullscreen">{{ 'MASTER.FULLSCREEN' | translate }}</mat-slide-toggle>
 	</div>

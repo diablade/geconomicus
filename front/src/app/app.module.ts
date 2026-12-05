@@ -87,6 +87,7 @@ import { ReJoinQrDialogComponent } from './dialogs/re-join-qr-dialog/re-join-qr-
 import { AssistModeDialogComponent } from './dialogs/assist-mode-dialog/assist-mode-dialog.component';
 import { AvatarComponent } from './components/avatar/avatar.component';
 import { SessionEditDialogComponent } from './dialogs/session-edit/session-edit-dialog.component';
+import { ThemePreviewComponent } from './components/theme-preview/theme-preview.component';
 import { CoinComponent } from './components/coin/coin.component';
 import { PopEffectDirective } from './components/pop-effect/pop-effect.directive';
 import { BulleComponent } from './components/bulle/bulle.component';
@@ -131,6 +132,7 @@ LOAD_WASM().subscribe();
 		GameInfosDialog,
 		GameOptionsDialogComponent,
 		SessionEditDialogComponent,
+		ThemePreviewComponent,
 		InformationDialogComponent,
 		NgxKjuaComponent,
 		ScannerQrCode,

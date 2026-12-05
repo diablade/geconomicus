@@ -1,0 +1,5 @@
+<img *ngIf="preview.png" [src]="preview.png" alt="" />
+<div *ngIf="preview.icon" class="mini-item red">
+	<span class="emoji" [class.twemoji]="theme === 'THEME.TWEMOJIS'">{{ preview.icon }}</span>
+	<span class="mini-letter contour">A</span>
+</div>
