@@ -63,6 +63,8 @@
 		"MINUTES": "分",
 		"CARDS": "カード",
 		"COMPARE": {
+			"BACK_HISTORY": "履歴に戻る",
+			"BACK_SESSION": "セッションに戻る",
 			"TITLE_FALLBACK": "結果",
 			"GAME_JUNE": "自由通貨 {{n}}",
 			"GAME_DEBT": "負債 {{n}}",

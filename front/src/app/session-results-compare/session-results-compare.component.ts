@@ -27,7 +27,7 @@ import { Session } from '../models/session';
 import { Avatar } from '../models/avatar';
 import { I18nService } from '../services/i18n.service';
 import { AddGameDialogComponent, AddGamePick } from '../dialogs/add-game-dialog/add-game-dialog.component';
-import { faCircleInfo } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faCircleInfo } from '@fortawesome/free-solid-svg-icons';
 import { feelingsChartData, feelingsChartOptions } from '../services/feelings-chart';
 
 /** One indicator of one game, already formatted for display. */
@@ -140,6 +140,8 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 	eventsCollapsed = false;
 	secondaryOpen = new Set<string>();
 	faCircleInfo = faCircleInfo;
+	faArrowLeft = faArrowLeft;
+	back = { link: ['/'], label: 'MODULE.BACK_HOME' };
 	healthOpen = new Set<string>();
 
 	private rules: Rules[] = [];
@@ -195,6 +197,7 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.sessionId = this.route.snapshot.params['sessionId'];
+		this.back = this.backTarget(history.state?.from);
 		this.i18n.loadNamespace('results');
 		this.i18n.loadNamespace('events');
 		this.i18n.loadNamespace('survey');
@@ -223,6 +226,13 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 		this.reconnectSub?.unsubscribe();
 		this.joinedRooms.forEach((room) => this.wsService.leaveRoom(room));
 		this.joinedRooms = [];
+	}
+
+	/** Picks where the back button leads from the page that opened the results, home by default. */
+	private backTarget(from: string | undefined): { link: string[]; label: string } {
+		if (from === 'history') return { link: ['/history'], label: 'RESULTS.COMPARE.BACK_HISTORY' };
+		if (from === 'session') return { link: ['/session', this.sessionId], label: 'RESULTS.COMPARE.BACK_SESSION' };
+		return { link: ['/'], label: 'MODULE.BACK_HOME' };
 	}
 
 	private fetchGameState(gameStateId: string) {

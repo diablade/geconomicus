@@ -63,6 +63,8 @@
 		"MINUTES": "minutos",
 		"CARDS": "Cartas",
 		"COMPARE": {
+			"BACK_HISTORY": "Volver al historial",
+			"BACK_SESSION": "Volver a la sesión",
 			"TITLE_FALLBACK": "Resultados",
 			"GAME_JUNE": "Libre {{n}}",
 			"GAME_DEBT": "Deuda {{n}}",

@@ -63,6 +63,8 @@
 		"MINUTES": "minute",
 		"CARDS": "Cărți",
 		"COMPARE": {
+			"BACK_HISTORY": "Înapoi la istoric",
+			"BACK_SESSION": "Înapoi la sesiune",
 			"TITLE_FALLBACK": "Rezultate",
 			"GAME_JUNE": "Liber {{n}}",
 			"GAME_DEBT": "Datorie {{n}}",

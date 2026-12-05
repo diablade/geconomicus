@@ -2,6 +2,14 @@
 <div class="compare-page aboveBg">
 	<!-- ── header ── -->
 	<div class="cp-header">
+		<button
+			class="glass-icon-btn"
+			mat-icon-button
+			[routerLink]="back.link"
+			[matTooltip]="back.label | translate"
+			[attr.aria-label]="back.label | translate">
+			<fa-icon [icon]="faArrowLeft"></fa-icon>
+		</button>
 		<img src="assets/images/geconomicus.png" class="cp-logo glow" alt="Géconomicus" />
 		<div class="cp-titles">
 			<div class="cp-title geconomicusFont contourText ombreText">{{ sessionName || ('RESULTS.COMPARE.TITLE_FALLBACK' | translate) }}</div>

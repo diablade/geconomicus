@@ -189,7 +189,8 @@
 								color="accent"
 								mat-raised-button
 								[matTooltip]="'MASTER.WARNING_RESULTS' | translate"
-								[routerLink]="['/results', sessionId]">
+								[routerLink]="['/results', sessionId]"
+								[state]="{ from: 'session' }">
 								<mat-icon>analytics</mat-icon>
 								{{ 'MASTER.SHOW_RESULTS' | translate }}
 							</button>

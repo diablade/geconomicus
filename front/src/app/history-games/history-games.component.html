@@ -129,7 +129,8 @@
 						*ngIf="session.status === ENDED"
 						mat-flat-button
 						color="accent"
-						[routerLink]="['/results', session._id]">
+						[routerLink]="['/results', session._id]"
+						[state]="{ from: 'history' }">
 						{{ 'HISTORY.VIEW_RESULTS' | translate }}
 					</button>
 				</div>

@@ -371,7 +371,7 @@ export class LobbyMasterComponent implements OnInit, OnDestroy {
 		dialogRef.afterClosed().subscribe((results) => {
 			if (results === 'btnConfirm') {
 				this.sessionService.update(this.sessionId, { status: SESSION_STATUS.ENDED }).subscribe(() => {
-					this.router.navigate(['/results', this.sessionId]);
+					this.router.navigate(['/results', this.sessionId], { state: { from: 'session' } });
 				});
 			}
 		});

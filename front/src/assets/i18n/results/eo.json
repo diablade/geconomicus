@@ -63,6 +63,8 @@
 		"MINUTES": "minutoj",
 		"CARDS": "Kartoj",
 		"COMPARE": {
+			"BACK_HISTORY": "Reen al la historio",
+			"BACK_SESSION": "Reen al la seanco",
 			"TITLE_FALLBACK": "Rezultoj",
 			"GAME_JUNE": "Libera {{n}}",
 			"GAME_DEBT": "Ŝuldo {{n}}",
