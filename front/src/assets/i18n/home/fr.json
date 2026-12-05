@@ -31,7 +31,8 @@
 		"LOCATION": "Lieu",
 		"THEME": "Thème",
 		"BTN1": "Créer",
-		"BTN2": "Annuler"
+		"BTN2": "Annuler",
+		"FULLSCREEN": "Plein écran pour les joueurs"
 	},
 	"DIALOG_INSTALL": {
 		"MESSAGE1": "Dans Safari, ouvrez le menu de partage avec le bouton",

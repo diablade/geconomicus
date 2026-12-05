@@ -21,6 +21,7 @@
 				<option *ngFor="let theme of themes" [ngValue]="theme">{{ theme | translate }}</option>
 			</select>
 		</label>
+		<mat-slide-toggle [(ngModel)]="fullscreen">{{ 'DIALOG_CREATE_SESSION.FULLSCREEN' | translate }}</mat-slide-toggle>
 	</div>
 	<footer class="dlg-actions">
 		<button mat-stroked-button (click)="onNoClick()">{{ 'DIALOG_CREATE_SESSION.BTN2' | translate }}</button>
@@ -30,7 +31,7 @@
 			color="accent"
 			class="box-shadowed"
 			[disabled]="!name || !animator || !location || !theme"
-			[mat-dialog-close]="{ name, location, animator, theme }"
+			[mat-dialog-close]="{ name, location, animator, theme, fullscreen }"
 			cdkFocusInitial>
 			{{ 'DIALOG_CREATE_SESSION.BTN1' | translate }}
 		</button>

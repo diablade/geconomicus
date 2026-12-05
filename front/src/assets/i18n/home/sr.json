@@ -31,7 +31,8 @@
 		"LOCATION": "Mesto",
 		"THEME": "Tema",
 		"BTN1": "Napravi",
-		"BTN2": "Otkaži"
+		"BTN2": "Otkaži",
+		"FULLSCREEN": "Ceo ekran za igrače"
 	},
 	"DIALOG_INSTALL": {
 		"MESSAGE1": "U Safariju otvori meni za deljenje pomoću dugmeta",

@@ -5,6 +5,8 @@
 		"GUNY_INTRO2": "あなたのお名前は？",
 		"NAME_PROMPT": "あなたのニックネームは？",
 		"GO_BUTTON": "Ğo！",
-		"UNKNOWN_AVATAR_NOTICE": "入力された番号のアバターはありません。別の番号で新しいアバターを作成します。"
+		"UNKNOWN_AVATAR_NOTICE": "入力された番号のアバターはありません。別の番号で新しいアバターを作成します。",
+		"IN_APP_NOTICE": "アプリ内ブラウザで開いています。ゲームは Chrome、Firefox、Brave の方が快適です。ボタンが反応しない場合は、⋯ メニューから「ブラウザで開く」を選んでください。",
+		"OPEN_IN_BROWSER": "ブラウザで開く"
 	}
 }

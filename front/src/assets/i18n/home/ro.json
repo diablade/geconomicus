@@ -31,7 +31,8 @@
 		"LOCATION": "Loc",
 		"THEME": "Temă",
 		"BTN1": "Creează",
-		"BTN2": "Anulează"
+		"BTN2": "Anulează",
+		"FULLSCREEN": "Ecran complet pentru jucători"
 	},
 	"DIALOG_INSTALL": {
 		"MESSAGE1": "În Safari, deschide meniul de partajare cu butonul",

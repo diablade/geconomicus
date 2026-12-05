@@ -36,6 +36,7 @@ SessionService.create = async (sessionObject) => {
 		animator: sessionObject.animator || '',
 		location: sessionObject.location || '',
 		devMode: sessionObject.devMode || false,
+		fullscreen: sessionObject.fullscreen || false,
 		theme: sessionObject.theme || 'CLASSIC',
 		shortId: numbersId4(),
 	});

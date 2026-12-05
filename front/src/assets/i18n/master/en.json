@@ -84,7 +84,8 @@
 		"WARNING_RESULTS": "Both games must be finished to compare the results",
 		"END_SESSION": "End the session and show results",
 		"END_SESSION_CONFIRM": "⚠️ Do you really want to end the session?",
-		"END_SESSION_CONFIRM_2": "Once ended, it will no longer be possible to create or restart a game."
+		"END_SESSION_CONFIRM_2": "Once ended, it will no longer be possible to create or restart a game.",
+		"FULLSCREEN": "Fullscreen for players"
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Some hair colours are identical",

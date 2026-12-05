@@ -31,7 +31,8 @@
 		"LOCATION": "Local",
 		"THEME": "Tema",
 		"BTN1": "Criar",
-		"BTN2": "Cancelar"
+		"BTN2": "Cancelar",
+		"FULLSCREEN": "Tela cheia para os jogadores"
 	},
 	"DIALOG_INSTALL": {
 		"MESSAGE1": "No Safari, abra o menu de compartilhamento com o botão",

@@ -118,13 +118,14 @@ export class SessionService {
 			.pipe(catchError(() => of(null)));
 	}
 
-	create(name: string, location: string, animator: string, theme: string): Observable<any> {
+	create(name: string, location: string, animator: string, theme: string, fullscreen: boolean): Observable<any> {
 		return this.http
 			.post<any>(environment.API_HOST + environment.SESSION.CREATE, {
 				name,
 				location,
 				animator,
 				theme,
+				fullscreen,
 			})
 			.pipe(catchError((err) => this.errorService.handleError(err, ERROR, 'ERROR.CREATE')));
 	}

@@ -5,6 +5,8 @@
 		"GUNY_INTRO2": "și pe tine cum te cheamă?",
 		"NAME_PROMPT": "Porecla ta?",
 		"GO_BUTTON": "Ğo!",
-		"UNKNOWN_AVATAR_NOTICE": "Niciun avatar nu avea numărul pe care l-ai tastat: vei crea unul nou, cu un număr diferit."
+		"UNKNOWN_AVATAR_NOTICE": "Niciun avatar nu avea numărul pe care l-ai tastat: vei crea unul nou, cu un număr diferit.",
+		"IN_APP_NOTICE": "Ești în browserul integrat al unei aplicații: jocul merge mai bine în Chrome, Firefox sau Brave. Dacă butonul nu face nimic, deschide meniul ⋯ și alege „Deschide în browser”.",
+		"OPEN_IN_BROWSER": "Deschide în browser"
 	}
 }

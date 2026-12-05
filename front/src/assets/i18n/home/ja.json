@@ -31,7 +31,8 @@
 		"LOCATION": "場所",
 		"THEME": "テーマ",
 		"BTN1": "作成",
-		"BTN2": "キャンセル"
+		"BTN2": "キャンセル",
+		"FULLSCREEN": "プレイヤーを全画面表示にする"
 	},
 	"DIALOG_INSTALL": {
 		"MESSAGE1": "Safariで、共有メニューを次のボタンから開きます",

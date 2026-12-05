@@ -5,6 +5,8 @@
 		"GUNY_INTRO2": "e você, como se chama ?",
 		"NAME_PROMPT": "Seu apelido (nickname)?",
 		"GO_BUTTON": "Vai !",
-		"UNKNOWN_AVATAR_NOTICE": "Nenhum avatar tinha o número que você digitou : você vai criar um novo, com um número diferente."
+		"UNKNOWN_AVATAR_NOTICE": "Nenhum avatar tinha o número que você digitou : você vai criar um novo, com um número diferente.",
+		"IN_APP_NOTICE": "Você está no navegador interno de um app: o jogo funciona melhor no Chrome, Firefox ou Brave. Se o botão não fizer nada, abra o menu ⋯ e escolha “Abrir no navegador”.",
+		"OPEN_IN_BROWSER": "Abrir no navegador"
 	}
 }

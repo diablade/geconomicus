@@ -31,7 +31,8 @@
 		"LOCATION": "Luogo",
 		"THEME": "Tema",
 		"BTN1": "Crea",
-		"BTN2": "Annulla"
+		"BTN2": "Annulla",
+		"FULLSCREEN": "Schermo intero per i giocatori"
 	},
 	"DIALOG_INSTALL": {
 		"MESSAGE1": "In Safari, apri il menu di condivisione con il pulsante",

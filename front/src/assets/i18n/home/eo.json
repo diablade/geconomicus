@@ -31,7 +31,8 @@
 		"LOCATION": "Loko",
 		"THEME": "Etoso",
 		"BTN1": "Krei",
-		"BTN2": "Nuligi"
+		"BTN2": "Nuligi",
+		"FULLSCREEN": "Plena ekrano por la ludantoj"
 	},
 	"DIALOG_INSTALL": {
 		"MESSAGE1": "En Safari, malfermu la diskonigan menuon per la butono",

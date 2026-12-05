@@ -119,7 +119,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
 		dialogRef.afterClosed().subscribe((data) => {
 			if (data?.name) {
-				this.sessionService.create(data.name, data.location, data.animator, data.theme).subscribe((session) => {
+				this.sessionService.create(data.name, data.location, data.animator, data.theme, data.fullscreen).subscribe((session) => {
 					this.router.navigate(['session', session._id]);
 				});
 			}
@@ -200,6 +200,7 @@ export class CreateSessionDialog {
 	animator = '';
 	location = '';
 	theme = '';
+	fullscreen = true;
 	themes: string[];
 
 	constructor(

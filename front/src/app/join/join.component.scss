@@ -56,6 +56,12 @@
 	text-align: center;
 }
 
+.in-app {
+	display: flex;
+	flex-direction: column;
+	gap: 0.625rem;
+}
+
 .field-label {
 	font-weight: 600;
 }

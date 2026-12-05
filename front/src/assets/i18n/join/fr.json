@@ -5,6 +5,8 @@
 		"GUNY_INTRO2": "et toi tu t'appelles comment ?",
 		"NAME_PROMPT": "Votre petit nom ?",
 		"GO_BUTTON": "Ğo !",
-		"UNKNOWN_AVATAR_NOTICE": "Aucun avatar ne portait le numéro que tu as tapé : tu vas en créer un nouveau, avec un numéro différent."
+		"UNKNOWN_AVATAR_NOTICE": "Aucun avatar ne portait le numéro que tu as tapé : tu vas en créer un nouveau, avec un numéro différent.",
+		"IN_APP_NOTICE": "Tu es dans le navigateur intégré d'une appli : le jeu marche mieux dans Chrome, Firefox ou Brave. Si le bouton ne fait rien, ouvre le menu ⋯ et choisis « Ouvrir dans le navigateur ».",
+		"OPEN_IN_BROWSER": "Ouvrir dans le navigateur"
 	}
 }

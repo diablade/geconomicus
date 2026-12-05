@@ -84,7 +84,8 @@
 		"WARNING_RESULTS": "Ambele partide trebuie terminate pentru a compara rezultatele",
 		"END_SESSION": "Încheie sesiunea și arată rezultatele",
 		"END_SESSION_CONFIRM": "⚠️ Chiar vrei să închei sesiunea?",
-		"END_SESSION_CONFIRM_2": "Odată încheiată, nu va mai fi posibil să creezi sau să repornești o partidă."
+		"END_SESSION_CONFIRM_2": "Odată încheiată, nu va mai fi posibil să creezi sau să repornești o partidă.",
+		"FULLSCREEN": "Ecran complet pentru jucători"
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Unele culori de păr sunt identice",

@@ -8,6 +8,7 @@ export class Session {
 	location = "";
 	shortId = "";
 	devMode = false;
+	fullscreen = false;
 	status = "open";    //open, in_progress, closed
 	theme = "classic";
 	gamesRules: Rules[] = [];

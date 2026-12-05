@@ -5,6 +5,8 @@
 		"GUNY_INTRO2": "kaj kiel vi nomiĝas?",
 		"NAME_PROMPT": "Via kromnomo?",
 		"GO_BUTTON": "Ğo!",
-		"UNKNOWN_AVATAR_NOTICE": "Neniu avataro havis la numeron, kiun vi tajpis: vi kreos novan, kun alia numero."
+		"UNKNOWN_AVATAR_NOTICE": "Neniu avataro havis la numeron, kiun vi tajpis: vi kreos novan, kun alia numero.",
+		"IN_APP_NOTICE": "Vi estas en la enkonstruita retumilo de aplikaĵo: la ludo funkcias pli bone en Chrome, Firefox aŭ Brave. Se la butono faras nenion, malfermu la menuon ⋯ kaj elektu «Malfermi en retumilo».",
+		"OPEN_IN_BROWSER": "Malfermi en retumilo"
 	}
 }

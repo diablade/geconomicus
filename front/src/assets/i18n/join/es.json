@@ -5,6 +5,8 @@
 		"GUNY_INTRO2": "¿y tú cómo te llamas?",
 		"NAME_PROMPT": "¿Tu nombre de pila?",
 		"GO_BUTTON": "¡Ğo!",
-		"UNKNOWN_AVATAR_NOTICE": "Ningún avatar tenía el número que escribiste: vas a crear uno nuevo, con un número diferente."
+		"UNKNOWN_AVATAR_NOTICE": "Ningún avatar tenía el número que escribiste: vas a crear uno nuevo, con un número diferente.",
+		"IN_APP_NOTICE": "Estás en el navegador integrado de una app: el juego funciona mejor en Chrome, Firefox o Brave. Si el botón no hace nada, abre el menú ⋯ y elige «Abrir en el navegador».",
+		"OPEN_IN_BROWSER": "Abrir en el navegador"
 	}
 }

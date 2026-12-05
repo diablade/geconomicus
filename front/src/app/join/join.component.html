@@ -10,6 +10,12 @@
 		</div>
 
 		<form class="frame frame-glass join-form" (ngSubmit)="join()">
+			<div class="notice in-app" *ngIf="inAppBrowser">
+				{{ 'JOIN.IN_APP_NOTICE' | translate }}
+				<a mat-raised-button color="accent" *ngIf="openInBrowserUrl" [href]="openInBrowserUrl">
+					{{ 'JOIN.OPEN_IN_BROWSER' | translate }}
+				</a>
+			</div>
 			<div class="notice" *ngIf="fromUnknownAvatar">
 				{{ 'JOIN.UNKNOWN_AVATAR_NOTICE' | translate }}
 			</div>

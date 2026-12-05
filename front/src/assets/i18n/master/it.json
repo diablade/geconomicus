@@ -84,7 +84,8 @@
 		"WARNING_RESULTS": "Entrambe le partite devono essere terminate per confrontare i risultati",
 		"END_SESSION": "Terminare la sessione e vedere i risultati",
 		"END_SESSION_CONFIRM": "⚠️ Vuoi davvero terminare la sessione?",
-		"END_SESSION_CONFIRM_2": "Una volta terminata, non sarà più possibile creare o riavviare una partita."
+		"END_SESSION_CONFIRM_2": "Una volta terminata, non sarà più possibile creare o riavviare una partita.",
+		"FULLSCREEN": "Schermo intero per i giocatori"
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Alcuni colori di capelli sono identici",

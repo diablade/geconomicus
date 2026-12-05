@@ -84,9 +84,10 @@ SessionController.update = async (req, res, next) => {
 			animator: sessionUpdated.animator,
 			status: sessionUpdated.status,
 			theme: sessionUpdated.theme,
+			fullscreen: sessionUpdated.fullscreen,
 		};
 		log.info(`[SessionController] updated: ${sessionLight._id}`);
-		socket.emitTo(req.body.sessionId, IO.SESSION.UPDATED, sessionLight);
+		socket.emitTo(ROOMS.session(req.body.sessionId), IO.SESSION.UPDATED, sessionLight);
 		return res.status(200).json(sessionUpdated);
 	} catch (err) {
 		log.error(`[SessionController] update error:`, err);

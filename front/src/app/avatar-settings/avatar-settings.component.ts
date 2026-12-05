@@ -71,7 +71,7 @@ export class AvatarSettingsComponent implements OnInit, OnDestroy {
 		this.subscription = this.route.params.subscribe((params) => {
 			this.sessionId = params['sessionId'];
 			this.avatarIdx = params['avatarIdx'];
-			this.avatarService.loadAvatar(this.sessionId, this.avatarIdx, false).subscribe({
+			this.avatarService.loadAvatar(this.sessionId, this.avatarIdx, true).subscribe({
 				next: (result) => {
 					if (result.success && result.data) {
 						const avatar = result.data.avatar ?? result.data;

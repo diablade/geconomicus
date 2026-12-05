@@ -31,7 +31,8 @@
 		"LOCATION": "Ort",
 		"THEME": "Thema",
 		"BTN1": "Erstellen",
-		"BTN2": "Abbrechen"
+		"BTN2": "Abbrechen",
+		"FULLSCREEN": "Vollbild für die Spieler"
 	},
 	"DIALOG_INSTALL": {
 		"MESSAGE1": "Öffne in Safari das Teilen-Menü mit der Schaltfläche",

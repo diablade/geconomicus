@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { SessionService } from "../services/api/session.service";
 import { Subscription } from "rxjs";
 import { I18nService } from '../services/i18n.service';
+import { externalBrowserUrl, isInAppBrowser } from '../services/inAppBrowser';
 
 @Component({
 	selector: 'app-join',
@@ -14,6 +15,11 @@ export class JoinComponent implements OnInit, OnDestroy {
 	name = "";
 	fromUnknownAvatar = false;
 	joining = false;
+	inAppBrowser = isInAppBrowser(
+		navigator.userAgent,
+		!!(navigator as any).standalone || matchMedia('(display-mode: standalone)').matches
+	);
+	openInBrowserUrl = externalBrowserUrl(navigator.userAgent, location.href);
 	private subscription: Subscription | undefined;
 
 	constructor(private route: ActivatedRoute, private router: Router, private sessionService: SessionService, private i18n: I18nService) {

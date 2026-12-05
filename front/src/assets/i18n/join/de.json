@@ -5,6 +5,8 @@
 		"GUNY_INTRO2": "und wie heißt du?",
 		"NAME_PROMPT": "Dein Spitzname?",
 		"GO_BUTTON": "Ğo!",
-		"UNKNOWN_AVATAR_NOTICE": "Kein Avatar hatte die von dir eingegebene Nummer: Du legst einen neuen an, mit einer anderen Nummer."
+		"UNKNOWN_AVATAR_NOTICE": "Kein Avatar hatte die von dir eingegebene Nummer: Du legst einen neuen an, mit einer anderen Nummer.",
+		"IN_APP_NOTICE": "Du bist im eingebauten Browser einer App: Das Spiel läuft besser in Chrome, Firefox oder Brave. Wenn der Knopf nichts tut, öffne das ⋯-Menü und wähle „Im Browser öffnen“.",
+		"OPEN_IN_BROWSER": "Im Browser öffnen"
 	}
 }

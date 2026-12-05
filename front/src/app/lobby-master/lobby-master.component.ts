@@ -181,6 +181,7 @@ export class LobbyMasterComponent implements OnInit, OnDestroy {
 			animator: this.session.animator,
 			location: this.session.location,
 			theme: this.session.theme,
+			fullscreen: this.session.fullscreen,
 			devMode: this.session.devMode,
 		};
 		const dialogRef = this.dialog.open(SessionEditDialogComponent, {

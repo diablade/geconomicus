@@ -5,6 +5,8 @@
 		"GUNY_INTRO2": "a kako se ti zoveš?",
 		"NAME_PROMPT": "Vaš nadimak?",
 		"GO_BUTTON": "Ğo!",
-		"UNKNOWN_AVATAR_NOTICE": "Nijedan avatar nije imao broj koji si ukucao: napravićeš novi, sa drugim brojem."
+		"UNKNOWN_AVATAR_NOTICE": "Nijedan avatar nije imao broj koji si ukucao: napravićeš novi, sa drugim brojem.",
+		"IN_APP_NOTICE": "Nalaziš se u ugrađenom pregledaču aplikacije: igra bolje radi u Chrome-u, Firefox-u ili Brave-u. Ako dugme ništa ne uradi, otvori meni ⋯ i izaberi „Otvori u pregledaču”.",
+		"OPEN_IN_BROWSER": "Otvori u pregledaču"
 	}
 }

@@ -31,7 +31,8 @@
 		"LOCATION": "Place",
 		"THEME": "Theme",
 		"BTN1": "Create",
-		"BTN2": "Cancel"
+		"BTN2": "Cancel",
+		"FULLSCREEN": "Fullscreen for players"
 	},
 	"DIALOG_INSTALL": {
 		"MESSAGE1": "In Safari, open the share menu with the button",

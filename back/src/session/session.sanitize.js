@@ -20,6 +20,7 @@ export const sanitize = {
 		animator: Joi.string().default('-'),
 		location: Joi.string().default('-'),
 		theme: Joi.string().default('CLASSIC'),
+		fullscreen: Joi.boolean().default(false),
 	}).required(),
 	start: Joi.object({
 		sessionId: Joi.string().custom(isValidObjectId).required().messages({
@@ -43,6 +44,7 @@ export const sanitize = {
 			animator: Joi.string(),
 			location: Joi.string(),
 			theme: Joi.string(),
+			fullscreen: Joi.boolean(),
 			status: Joi.string().valid(...Object.values(SESSION_STATUS)),
 		}).required(),
 	}).required(),
