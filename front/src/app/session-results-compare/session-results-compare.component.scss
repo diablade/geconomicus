@@ -477,13 +477,17 @@
 		}
 		small {
 			font-family: 'GecoFont7';
-			color: rgba(20, 20, 43, 0.75);
+			font-weight: 800;
+			color: rgba(20, 20, 43, 0.85);
 			margin-bottom: 4px;
+			white-space: nowrap;
 		}
 		.block {
 			width: 100%;
 			display: flex;
-			justify-content: center;
+			flex-direction: column;
+			align-items: center;
+			justify-content: space-between;
 			padding-top: 6px;
 			border: 2px solid #14142b;
 			border-bottom: none;
@@ -497,19 +501,19 @@
 		&.rank1 {
 			order: 2;
 			.block {
-				height: 90px;
+				height: 96px;
 			}
 		}
 		&.rank2 {
 			order: 1;
 			.block {
-				height: 64px;
+				height: 74px;
 			}
 		}
 		&.rank3 {
 			order: 3;
 			.block {
-				height: 44px;
+				height: 58px;
 			}
 		}
 	}
@@ -701,8 +705,8 @@
 		padding: 6px 0;
 	}
 	.most-active {
-		margin-top: 8px;
-		font-size: 12.5px;
+		margin-top: 10px;
+		background-color: #fff3c4;
 	}
 	.cp-dev {
 		margin-top: 4px;

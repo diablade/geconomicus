@@ -157,6 +157,9 @@
 								<button type="button" class="cp-toggle" *ngIf="card.netRanking" (click)="toggleDebt(card)">
 									{{ 'RESULTS.COMPARE.DEDUCT_DEBT' | translate }} {{ debtDeducted.has(card.id) ? '✓' : '' }}
 								</button>
+								<button type="button" class="cp-toggle" *ngIf="card.duRanking" (click)="toggleDu(card)">
+									{{ 'RESULTS.COMPARE.SHOW_IN_DU' | translate }} {{ inDu.has(card.id) ? '✓' : '' }}
+								</button>
 								<button type="button" class="cp-toggle" (click)="toggleScoreBars(card)">
 									{{ (scoreBars.has(card.id) ? 'RESULTS.COMPARE.PODIUM' : 'RESULTS.COMPARE.ALL_SCORES') | translate }}
 								</button>
@@ -193,6 +196,7 @@
 <!--										<small>{{ num(p.score) }}</small>-->
 										<div class="block" [ngClass]="metalOf(p.rank)">
 											<span class="medal">{{ medalOf(p.rank) }}</span>
+											<small>{{ num(p.score) }} {{ moneyOf(card) | translate }}</small>
 										</div>
 									</div>
 								</div>
@@ -234,12 +238,34 @@
 							</div>
 
 							<div class="pod-empty" *ngIf="card.game.podium.length === 0">{{ 'RESULTS.COMPARE.NO_RANKING' | translate }}</div>
-							<div class="pod-legend" *ngIf="card.game.podium.length">
-								<span>💰 {{ 'RESULTS.COMPARE.LEGEND_COINS' | translate }}</span>
-								<span *ngIf="!card.isJune">🃏 {{ 'RESULTS.COMPARE.LEGEND_CARDS' | translate }}</span>
-								<span *ngIf="card.isJune">
-									🃏 {{ 'RESULTS.COMPARE.LEGEND_CARDS_JUNE' | translate: { du: num(card.game.synthesis.duFinal) } }}
+							<div class="pod-row most-active" *ngIf="card.game.mostActive as active">
+								<avatar [avatar]="active.avatar" width="38px" height="38px"></avatar>
+								<span class="name">
+									{{ 'RESULTS.COMPARE.MOST_ACTIVE' | translate }} {{ active.avatar.name }}
+									<small>{{ active.count }} {{ 'RESULTS.COMPARE.ACTIONS' | translate }}</small>
 								</span>
+								<span class="medal">⚡</span>
+							</div>
+							<div class="cp-dev" *ngIf="rankingOf(card).board as board">
+								{{ 'RESULTS.COMPARE.AVERAGE_SHORT' | translate }}
+								<b>{{ board.average }}</b>
+								· {{ 'RESULTS.COMPARE.DEVIATION_SHORT' | translate }}
+								<b>{{ board.deviation }}</b>
+							</div>
+							<div class="pod-legend" *ngIf="card.game.podium.length">
+								<ng-container *ngIf="!inDu.has(card.id); else duLegend">
+									<span>💰 {{ 'RESULTS.COMPARE.LEGEND_COINS' | translate }}</span>
+									<span *ngIf="!card.isJune">🃏 {{ 'RESULTS.COMPARE.LEGEND_CARDS' | translate }}</span>
+									<span *ngIf="card.isJune">
+										🃏 {{ 'RESULTS.COMPARE.LEGEND_CARDS_JUNE' | translate: { du: num(card.game.synthesis.duFinal) } }}
+									</span>
+								</ng-container>
+								<ng-template #duLegend>
+									<span>
+										💰 {{ 'RESULTS.COMPARE.LEGEND_COINS_IN_DU' | translate: { du: num(card.game.synthesis.duFinal) } }}
+									</span>
+									<span>🃏 {{ 'RESULTS.COMPARE.LEGEND_CARDS_IN_DU' | translate }}</span>
+								</ng-template>
 								<ng-container *ngIf="!card.isJune">
 									<span>🏦 {{ 'RESULTS.COMPARE.LEGEND_CREDITS' | translate }}</span>
 									<span>
@@ -255,17 +281,6 @@
 								<p *ngIf="card.game.synthesis.lives > card.game.synthesis.avatars">
 									💓 {{ 'RESULTS.COMPARE.LEGEND_LIVES' | translate }}
 								</p>
-							</div>
-							<div class="most-active" *ngIf="card.game.mostActive">
-								⚡ {{ 'RESULTS.COMPARE.MOST_ACTIVE' | translate }}
-								<b>{{ card.game.mostActive.avatar.name }}</b>
-								— {{ card.game.mostActive.count }} {{ 'RESULTS.COMPARE.ACTIONS' | translate }}
-							</div>
-							<div class="cp-dev" *ngIf="rankingOf(card).board as board">
-								{{ 'RESULTS.COMPARE.AVERAGE_SHORT' | translate }}
-								<b>{{ board.average }}</b>
-								· {{ 'RESULTS.COMPARE.DEVIATION_SHORT' | translate }}
-								<b>{{ board.deviation }}</b>
 							</div>
 						</div>
 

@@ -90,6 +90,7 @@ interface GameCard {
 	secondary: MetricRow[];
 	ranking: Ranking;
 	netRanking?: Ranking;
+	duRanking?: Ranking;
 	charts: ChartBlock[];
 	feelings?: ChartConfiguration<'bubble'>['data'];
 	feelingsOpts: ChartConfiguration<'bubble'>['options'];
@@ -135,6 +136,7 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 
 	scoreBars = new Set<string>();
 	debtDeducted = new Set<string>();
+	inDu = new Set<string>();
 	chartChoice: { [gameStateId: string]: string } = {};
 	legends: { [chart: string]: boolean } = {};
 	eventsCollapsed = false;
@@ -298,6 +300,8 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 			secondary: this.tidy(this.secondaryRows(game, isJune)),
 			ranking: this.ranking(game.podium, false),
 			netRanking: game.podium.some((e) => e.debt > 0) ? this.ranking(game.podium, true) : undefined,
+			duRanking:
+				isJune && game.synthesis.duFinal ? this.inDuRanking(game.podium, game.synthesis.duFinal) : undefined,
 			charts: this.chartsFor(game, isJune),
 			feelings: undefined,
 			feelingsOpts: {},
@@ -661,14 +665,30 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 		return { podium, board: this.scoreBoard(podium) };
 	}
 
-	/** The ranking a fiche currently shows, with or without the debt still owed taken off. */
+	/** The same June ranking counted in final DU: every figure divided by it, so the order never moves. */
+	private inDuRanking(entries: PodiumEntry[], du: number): Ranking {
+		return this.ranking(
+			entries.map((e) => ({ ...e, coins: e.coins / du, cardsValue: e.cardsValue / du, score: e.score / du })),
+			false
+		);
+	}
+
+	/** The ranking a fiche currently shows: in DU or Ğ1, with or without the debt still owed taken off. */
 	rankingOf(card: GameCard): Ranking {
+		if (this.inDu.has(card.id) && card.duRanking) return card.duRanking;
 		return this.debtDeducted.has(card.id) && card.netRanking ? card.netRanking : card.ranking;
 	}
 
 	/** Returns the i18n key of the currency a fiche's scores are counted in. */
 	moneyOf(card: GameCard): string {
-		return card.isJune ? 'CURRENCY.JUNE' : 'CURRENCY.EURO';
+		if (!card.isJune) return 'CURRENCY.EURO';
+		return this.inDu.has(card.id) ? 'CURRENCY.DU' : 'CURRENCY.JUNE';
+	}
+
+	/** Switches one June fiche's ranking between Ğ1 and final DU. */
+	toggleDu(card: GameCard): void {
+		if (this.inDu.has(card.id)) this.inDu.delete(card.id);
+		else this.inDu.add(card.id);
 	}
 
 	/** Returns the i18n key of the sentence saying what the shown score counts, debt included or not. */
