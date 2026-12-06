@@ -1,11 +1,11 @@
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { combineLatest, Subscription, take } from 'rxjs';
+import { combineLatest, map, scan, startWith, Subscription, take } from 'rxjs';
 import { GameStateService } from '../services/api/game-state.service';
 import { environment } from '../../environments/environment';
 import { MatDialog } from '@angular/material/dialog';
 import { SnackbarService } from '../services/snackbar.service';
-import { GAME_STATUS, GAME_TYPE, PLAYER_STATUS, IO, CREDIT_QUESTION_ANSWER } from '@geco/shared';
+import { GAME_STATUS, GAME_TYPE, PLAYER_STATUS, IO, CREDIT_QUESTION_ANSWER, DB_EVENTS } from '@geco/shared';
 import { InformationDialogComponent } from '../dialogs/information-dialog/information-dialog.component';
 import { ConfirmDialogComponent } from '../dialogs/confirm-dialog/confirm-dialog.component';
 import { I18nService } from '../services/i18n.service';
@@ -15,6 +15,9 @@ import { ReJoinQrDialogComponent } from '../dialogs/re-join-qr-dialog/re-join-qr
 import { TranslateService } from '@ngx-translate/core';
 import { MASTER_GAME_STATUS } from '../services/gameStatus';
 import * as _ from 'lodash-es';
+import { GecoEventV2 } from '../models/geco-event';
+import { creditOffer, formatCountdown, isCreditActive, nextDUInMs } from '../services/economy';
+import { FEED_LINES, feedEvents } from './feed';
 
 @Component({
 	selector: 'app-master-board',
@@ -35,11 +38,8 @@ export class MasterBoardComponent implements OnInit, OnDestroy {
 	protected readonly environment = environment;
 	protected readonly GAME_STATUS_DISPLAY = MASTER_GAME_STATUS;
 
-	@ViewChild('videoPlayerL') videoPlayerL!: ElementRef;
-	@ViewChild('videoPlayerLT') videoPlayerLT!: ElementRef;
-	@ViewChild('videoPlayerR') videoPlayerR!: ElementRef;
-	@ViewChild('videoPlayerRT') videoPlayerRT!: ElementRef;
 	coinRotate = false;
+	ringDiameter = this.ringDiameterForViewport();
 
 	sessionId = '';
 	gameStateId = '';
@@ -63,6 +63,31 @@ export class MasterBoardComponent implements OnInit, OnDestroy {
 		minutes: this.minutes$,
 		seconds: this.seconds$,
 	});
+
+	lives$ = this.playersAC$.pipe(
+		map((players) =>
+			players
+				.filter((p) => p.status !== PLAYER_STATUS.DEAD)
+				.map((p) => ({ ...p, secondLife: players.some((o) => o.avatarIdx === p.avatarIdx && o.idx < p.idx) }))
+		)
+	);
+
+	economy$ = combineLatest({
+		gameState: this.gameState$,
+		rules: this.rules$,
+		players: this.playersAC$,
+		credits: this.gameStateService.credits$,
+		minutes: this.minutes$,
+		seconds: this.seconds$,
+	}).pipe(map((vm) => this.economyOf(vm)));
+
+	feed$ = combineLatest([
+		this.gameStateService.liveEvents$.pipe(
+			scan((kept: GecoEventV2[], incoming: GecoEventV2[]) => feedEvents([...incoming, ...kept]), []),
+			startWith([] as GecoEventV2[])
+		),
+		this.playersAC$,
+	]).pipe(map(([events, players]) => events.map((e) => this.feedLine(e, players))));
 
 	constructor(
 		private route: ActivatedRoute,
@@ -90,13 +115,7 @@ export class MasterBoardComponent implements OnInit, OnDestroy {
 			this.gameStateId = params['gameStateId'];
 
 			// Load game state through the service (fetches data + initializes socket)
-			this.gameStateService.loadForMaster(this.sessionId, this.gameStateId);
-
-			this.subscription?.add(
-				this.gameStateService.timerTick$.subscribe(() => {
-					this.playVideos();
-				})
-			);
+			this.gameStateService.loadForMaster(this.sessionId, this.gameStateId, true);
 
 			this.subscription?.add(
 				this.session$.subscribe((session: any) => {
@@ -128,11 +147,38 @@ export class MasterBoardComponent implements OnInit, OnDestroy {
 		}));
 	}
 
-	playVideos() {
-		this.videoPlayerL?.nativeElement?.play();
-		this.videoPlayerLT?.nativeElement?.play();
-		this.videoPlayerR?.nativeElement?.play();
-		this.videoPlayerRT?.nativeElement?.play();
+	/** Live economy figures for the projected side panel, in euros for debt money and in DU for free money. */
+	private economyOf(vm: { gameState: any; rules: any; players: any[]; credits: any[]; minutes: string; seconds: string }) {
+		const alive = vm.players.filter((p) => p.status !== PLAYER_STATUS.DEAD).length;
+		const massCoins = vm.gameState?.currentMassMonetary || 0;
+		const du = vm.gameState?.currentDU || 0;
+		const isJune = vm.rules.typeMoney === GAME_TYPE.JUNE;
+		const mass = isJune && du > 0 ? massCoins / du : massCoins;
+		const remainingMs = ((parseInt(vm.minutes, 10) || 0) * 60 + (parseInt(vm.seconds, 10) || 0)) * 1000;
+		const nextDuMs = nextDUInMs(vm.rules, remainingMs);
+		const duIntervalMs = (vm.rules.timerDUInterval || 60) * 1000;
+		return {
+			mass,
+			avg: alive ? mass / alive : 0,
+			currencyKey: isJune ? 'CURRENCY.DU' : 'CURRENCY.EURO',
+			terms: creditOffer(alive ? massCoins / alive : 0, vm.rules),
+			creditsCount: vm.credits.filter((c) => isCreditActive(c)).length,
+			nextDuLabel: formatCountdown(nextDuMs),
+			nextDuProgress: nextDuMs ? Math.round((1 - nextDuMs / duIntervalMs) * 100) : 0,
+		};
+	}
+
+	/** Turns a raw game event into one short translated line, naming players by their avatar. */
+	private feedLine(event: GecoEventV2, players: any[]): { key: string; params: Record<string, string>; tone: string } {
+		const nameOf = (idx?: string) => players.find((p) => String(p.idx) === String(idx))?.avatar?.name || '?';
+		return {
+			...FEED_LINES[event.typeEvent],
+			params: {
+				name: nameOf(event.typeEvent === DB_EVENTS.PRODUCTION ? event.emitter : event.receiver),
+				buyer: nameOf(event.emitter),
+				seller: nameOf(event.receiver),
+			},
+		};
 	}
 
 	resetGame(rulesIdx: number) {
@@ -195,8 +241,17 @@ export class MasterBoardComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	spinnerDiameter(): number {
-		return window.innerWidth < 850 ? 200 : 300;
+	/** Recomputes the timer ring when the window is resized or the screen is rotated. */
+	@HostListener('window:resize')
+	onResize(): void {
+		this.ringDiameter = this.ringDiameterForViewport();
+	}
+
+	/** Timer ring size: a share of the width (larger when the timer has its own row), capped by the height. */
+	private ringDiameterForViewport(): number {
+		const ownRow = window.innerHeight > window.innerWidth || window.innerWidth < 1100;
+		const byWidth = window.innerWidth * (ownRow ? 0.46 : 0.22);
+		return Math.round(Math.max(200, Math.min(byWidth, window.innerHeight * 0.38, 520)));
 	}
 
 	goToAdmin() {

@@ -25,6 +25,7 @@ import { EventService } from '../services/api/event.service';
 import { WebSocketService } from '../services/web-socket.service';
 import { GecoEventV2 } from '../models/geco-event';
 import { LifeRef } from '../services/session-results.service';
+import { autoBankRate, formatCountdown, isCreditActive, nextDUInMs } from '../services/economy';
 
 type SortKey = 'coins' | 'cards' | 'name';
 type ViewMode = 'table' | 'boards';
@@ -139,9 +140,6 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 				deathProgress = intoInterval / deathIntervalMs;
 			}
 
-			const duIntervalMs = (vm.rules.timerDUInterval || 60) * 1000;
-			const nextDUInMs = remainingMs > 0 ? duIntervalMs - (Math.max(0, totalRoundMs - remainingMs) % duIntervalMs) : 0;
-
 			return {
 				...vm,
 				alive,
@@ -152,18 +150,18 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 					(sum, r) => (r.status !== PLAYER_STATUS.DEAD ? sum + (r.actionTokens ?? 0) : sum),
 					0,
 				),
-				activeCreditsCount: vm.credits.filter((c) => this.isCreditActive(c)).length,
+				activeCreditsCount: vm.credits.filter((c) => isCreditActive(c)).length,
 				totalDebt,
 				avgCurrency: alive.length ? (vm.gameState.currentMassMonetary || 0) / alive.length : 0,
 				currentRate: vm.rules.autoBank
-					? this.autoBankRate(alive.length ? (vm.gameState.currentMassMonetary || 0) / alive.length : 0, vm.rules)
+					? autoBankRate(alive.length ? (vm.gameState.currentMassMonetary || 0) / alive.length : 0, vm.rules)
 					: null,
 				deathQueueRows,
 				deathQueueCount: deathQueue.length,
 				ghostMoney,
 				ghostMoneyDU,
-				nextDeathLabel: this.formatDeathCountdown(nextDeathInMs),
-				nextDULabel: this.formatDeathCountdown(nextDUInMs),
+				nextDeathLabel: formatCountdown(nextDeathInMs),
+				nextDULabel: formatCountdown(nextDUInMs(vm.rules, remainingMs)),
 				deathProgressPct: Math.round(deathProgress * 100),
 			};
 		}),
@@ -282,32 +280,6 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	/**
-	 * Terms the auto-bank offers at this average money: the deepest tier whose threshold the
-	 * average is below, else the default credit. Mirrors the back's `computeEffectiveRate`.
-	 */
-	private autoBankRate(avg: number, rules: Rules): { amount: number; interest: number; pct: number; tier: number } {
-		const schedule = [...(rules.rateSchedule ?? [])].sort((a, b) => b.threshold - a.threshold);
-		let tier = -1;
-		while (tier + 1 < schedule.length && avg < schedule[tier + 1].threshold) tier++;
-		const terms = tier >= 0 ? schedule[tier] : { amount: rules.defaultCreditAmount, interest: rules.defaultInterestAmount };
-		return {
-			amount: terms.amount,
-			interest: terms.interest,
-			pct: terms.amount > 0 ? Math.round((terms.interest / terms.amount) * 100) : 0,
-			tier,
-		};
-	}
-
-	/** mm:ss (or ss) countdown label for the next scheduled death. */
-	formatDeathCountdown(ms: number): string {
-		if (!ms || ms <= 0) return '';
-		const total = Math.ceil(ms / 1000);
-		const m = Math.floor(total / 60);
-		const s = total % 60;
-		return m > 0 ? `${m}:${s.toString().padStart(2, '0')}` : `${s}s`;
-	}
-
 	/** Best-effort avatar display name for snackbars. */
 	private avatarName(avatarIdx: number): string {
 		return this.avatars.find((a) => a.idx === avatarIdx)?.name || `#${avatarIdx}`;
@@ -318,7 +290,7 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 	private buildRows(players: any[], credits: Credit[], sortBy: SortKey): TableRow[] {
 		const rows: TableRow[] = players.map((ps) => {
 			const playerCredits = credits.filter((c) => c.playerStateIdx === ps.idx);
-			const active = playerCredits.filter((c) => this.isCreditActive(c));
+			const active = playerCredits.filter((c) => isCreditActive(c));
 			const closed = playerCredits
 				.filter((c) => c.status === CREDIT_STATUS.DONE || c.status === CREDIT_STATUS.CANCELED)
 				.sort((a, b) => new Date(b.endAt).getTime() - new Date(a.endAt).getTime());
@@ -359,16 +331,6 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 	}
 
 	// ── credits ──────────────────────────────────────────────────────────────────
-
-	isCreditActive(credit: Credit): boolean {
-		return (
-			credit.status === CREDIT_STATUS.RUNNING ||
-			credit.status === CREDIT_STATUS.REQUESTING ||
-			credit.status === CREDIT_STATUS.PAUSED ||
-			credit.status === CREDIT_STATUS.IDLE ||
-			credit.status === CREDIT_STATUS.FAULT
-		);
-	}
 
 	private alivePlayers$() {
 		return this.gameStateService.playersAC$.pipe(map((players) => players.filter((p) => p.status === this.ALIVE)));

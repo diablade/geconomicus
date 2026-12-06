@@ -87,20 +87,43 @@
 		"END_SESSION_CONFIRM_2": "Odată încheiată, nu va mai fi posibil să creezi sau să repornești o partidă.",
 		"FULLSCREEN": "Ecran complet pentru jucători",
 		"REMINDER": {
-			"GOAL": "Obiectiv: să ai cea mai mare valoare (cărți + bani) la sfârșitul cronometrului",
+			"TITLE": "Ce poți face",
 			"BUY": "Cumpără",
 			"BUY_DESC": "Apasă Cumpără, apoi scanează QR-ul vânzătorului sau tastează cele 3 cifre",
 			"SELL": "Vinde",
 			"SELL_DESC": "Atinge cartea ta și arată QR-ul cumpărătorului",
 			"SQUARE": "Fă un pătrat",
 			"SQUARE_DESC": "{{count}} cărți identice dau o carte de nivel superior",
+			"TOKENS": "Fiecare pătrat aduce 1 jeton de acțiune",
 			"BANK": "Banca",
 			"BANK_DESC": "Nu ai bani? Cere un credit de la bancă",
 			"DU": "Dividend Universal",
 			"DU_DESC": "Fiecare jucător primește 1 D.U la intervale regulate",
-			"TOKENS": "Fiecare pătrat aduce 1 jeton de acțiune",
-			"CREDIT_DUE": "După {{count}} min, rambursează creditul sau prelungește-l plătind dobânda"
-		}
+			"CHAIN": "De la cartea cea mai ieftină la cea mai scumpă"
+		},
+		"ECONOMY": {
+			"TITLE": "Economia în direct",
+			"CREDIT_OFFER": "Credit oferit de bancă",
+			"LOAN": "Împrumut",
+			"INTEREST": "Dobândă",
+			"RATE": "Dobândă de {{pct}} % · de rambursat în {{minutes}} min",
+			"NEXT_DU": "Următorul dividend în",
+			"NEXT_DU_SUB": "+1 D.U pentru fiecare jucător",
+			"MASS": "Masă monetară",
+			"AVG": "Media pe jucător",
+			"CREDITS": "Credite în curs"
+		},
+		"FEED": {
+			"TITLE": "Ultimele evenimente",
+			"BOUGHT": "{{buyer}} a cumpărat o carte de la {{seller}}",
+			"SQUARE": "{{name}} a făcut un pătrat",
+			"CREDIT": "Credit acordat lui {{name}}",
+			"FAULT": "{{name}} este în incapacitate de plată",
+			"DU": "Dividend plătit: +1 D.U pentru toți",
+			"EMPTY": "Schimburile vor apărea aici"
+		},
+		"SECOND_LIFE": "A doua viață",
+		"PAUSED": "În pauză"
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Unele culori de păr sunt identice",

@@ -87,20 +87,43 @@
 		"END_SESSION_CONFIRM_2": "Post la fino, ne plu eblos krei aŭ rekomenci partion.",
 		"FULLSCREEN": "Plena ekrano por la ludantoj",
 		"REMINDER": {
-			"GOAL": "Celo: havi la plej grandan valoron (kartoj + mono) kiam la tempo finiĝas",
+			"TITLE": "Kion vi povas fari",
 			"BUY": "Aĉeti",
 			"BUY_DESC": "Premu Aĉeti, poste skanu la QR-kodon de la vendanto aŭ tajpu ĝiajn 3 ciferojn",
 			"SELL": "Vendi",
 			"SELL_DESC": "Tuŝu vian karton kaj montru la QR-kodon al la aĉetanto",
 			"SQUARE": "Fari kvadraton",
 			"SQUARE_DESC": "{{count}} identaj kartoj donas karton de pli alta nivelo",
+			"TOKENS": "Ĉiu kvadrato donas 1 agan ĵetonon",
 			"BANK": "Banko",
 			"BANK_DESC": "Ĉu sen mono? Petu krediton de la banko",
 			"DU": "Universala dividendo",
 			"DU_DESC": "Ĉiu ludanto ricevas 1 DU je regulaj intervaloj",
-			"TOKENS": "Ĉiu kvadrato donas 1 agan ĵetonon",
-			"CREDIT_DUE": "Post {{count}} min, repagu la krediton aŭ plilongigu ĝin pagante la interezon"
-		}
+			"CHAIN": "De la plej malmultekosta al la plej valora karto"
+		},
+		"ECONOMY": {
+			"TITLE": "Ekonomio en rekta tempo",
+			"CREDIT_OFFER": "Kredito proponita de la banko",
+			"LOAN": "Prunto",
+			"INTEREST": "Intereso",
+			"RATE": "{{pct}} % da intereso · repagi ene de {{minutes}} min",
+			"NEXT_DU": "Sekva dividendo post",
+			"NEXT_DU_SUB": "+1 DU por ĉiu ludanto",
+			"MASS": "Mona maso",
+			"AVG": "Meznombro por ludanto",
+			"CREDITS": "Kurantaj kreditoj"
+		},
+		"FEED": {
+			"TITLE": "Lastaj eventoj",
+			"BOUGHT": "{{buyer}} aĉetis karton de {{seller}}",
+			"SQUARE": "{{name}} faris kvadraton",
+			"CREDIT": "Kredito donita al {{name}}",
+			"FAULT": "{{name}} ne povas repagi",
+			"DU": "Dividendo pagita: +1 DU por ĉiuj",
+			"EMPTY": "La interŝanĝoj aperos ĉi tie"
+		},
+		"SECOND_LIFE": "Dua vivo",
+		"PAUSED": "Paŭzo"
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Kelkaj harkoloroj estas identaj",

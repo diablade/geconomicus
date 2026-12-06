@@ -87,20 +87,43 @@
 		"END_SESSION_CONFIRM_2": "Nach dem Beenden kann kein Spiel mehr erstellt oder neu gestartet werden.",
 		"FULLSCREEN": "Vollbild für die Spieler",
 		"REMINDER": {
-			"GOAL": "Ziel: am Ende der Zeit den größten Wert besitzen (Karten + Geld)",
+			"TITLE": "Was du tun kannst",
 			"BUY": "Kaufen",
 			"BUY_DESC": "Tippe auf Kaufen, scanne dann den QR-Code des Verkäufers oder gib seine 3 Ziffern ein",
 			"SELL": "Verkaufen",
 			"SELL_DESC": "Tippe auf deine Karte und zeige dem Käufer den QR-Code",
 			"SQUARE": "Ein Quadrat bilden",
 			"SQUARE_DESC": "{{count}} gleiche Karten ergeben eine Karte der nächsten Stufe",
+			"TOKENS": "Jedes Quadrat bringt 1 Aktionsjeton",
 			"BANK": "Bank",
 			"BANK_DESC": "Kein Geld? Frag die Bank nach einem Kredit",
 			"DU": "Grundeinkommen",
 			"DU_DESC": "Jeder Spieler erhält regelmäßig 1 DU",
-			"TOKENS": "Jedes Quadrat bringt 1 Aktionsjeton",
-			"CREDIT_DUE": "Nach {{count}} Min. zahlst du den Kredit zurück oder verlängerst ihn gegen Zinsen"
-		}
+			"CHAIN": "Von der günstigsten zur wertvollsten Karte"
+		},
+		"ECONOMY": {
+			"TITLE": "Wirtschaft live",
+			"CREDIT_OFFER": "Kreditangebot der Bank",
+			"LOAN": "Kredit",
+			"INTEREST": "Zinsen",
+			"RATE": "Zinssatz {{pct}} % · Rückzahlung in {{minutes}} Min.",
+			"NEXT_DU": "Nächstes Grundeinkommen in",
+			"NEXT_DU_SUB": "+1 DU für jeden Spieler",
+			"MASS": "Geldmenge",
+			"AVG": "Durchschnitt pro Spieler",
+			"CREDITS": "Laufende Kredite"
+		},
+		"FEED": {
+			"TITLE": "Letzte Ereignisse",
+			"BOUGHT": "{{buyer}} hat eine Karte von {{seller}} gekauft",
+			"SQUARE": "{{name}} hat ein Quadrat gebildet",
+			"CREDIT": "Kredit an {{name}} vergeben",
+			"FAULT": "{{name}} ist im Zahlungsverzug",
+			"DU": "Grundeinkommen ausgezahlt: +1 DU für alle",
+			"EMPTY": "Hier erscheinen die Tauschgeschäfte"
+		},
+		"SECOND_LIFE": "Zweites Leben",
+		"PAUSED": "Pausiert"
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Einige Haarfarben sind identisch",

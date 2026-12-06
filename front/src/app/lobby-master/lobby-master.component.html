@@ -169,12 +169,7 @@
 								{{ 'MASTER.CREATE_GAME' | translate }}
 							</button>
 							<button
-								*ngIf="
-									rule.gameStatus === CREATED ||
-									rule.gameStatus === INITIALIZED ||
-									rule.gameStatus === PLAYING ||
-									rule.gameStatus === PAUSED
-								"
+								*ngIf="rule.gameStatus !== NONE"
 								class="box-shadowed"
 								mat-raised-button
 								color="primary"

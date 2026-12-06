@@ -87,20 +87,43 @@
 		"END_SESSION_CONFIRM_2": "Once ended, it will no longer be possible to create or restart a game.",
 		"FULLSCREEN": "Fullscreen for players",
 		"REMINDER": {
-			"GOAL": "Goal: hold the most value (cards + money) when the timer runs out",
+			"TITLE": "What you can do",
 			"BUY": "Buy",
 			"BUY_DESC": "Tap Buy, then scan the seller's QR code or type its 3 digits",
 			"SELL": "Sell",
 			"SELL_DESC": "Tap your card and show the QR code to the buyer",
 			"SQUARE": "Build a square",
 			"SQUARE_DESC": "{{count}} identical cards make one card of the next level",
+			"TOKENS": "Each square earns 1 action token",
 			"BANK": "Bank",
 			"BANK_DESC": "No money? Ask the bank for a loan",
 			"DU": "Universal Dividend",
 			"DU_DESC": "Every player receives 1 U.D at regular intervals",
-			"TOKENS": "Each square earns 1 action token",
-			"CREDIT_DUE": "After {{count}} min, repay the loan or extend it by paying the interest"
-		}
+			"CHAIN": "From the cheapest card to the most valuable"
+		},
+		"ECONOMY": {
+			"TITLE": "Live economy",
+			"CREDIT_OFFER": "The bank's current offer",
+			"LOAN": "Loan",
+			"INTEREST": "Interest",
+			"RATE": "{{pct}} % rate · repay within {{minutes}} min",
+			"NEXT_DU": "Next dividend in",
+			"NEXT_DU_SUB": "+1 U.D for every player",
+			"MASS": "Money supply",
+			"AVG": "Average per player",
+			"CREDITS": "Active loans"
+		},
+		"FEED": {
+			"TITLE": "Latest events",
+			"BOUGHT": "{{buyer}} bought a card from {{seller}}",
+			"SQUARE": "{{name}} built a square",
+			"CREDIT": "Loan granted to {{name}}",
+			"FAULT": "{{name}} defaulted on a loan",
+			"DU": "Dividend paid: +1 U.D for everyone",
+			"EMPTY": "Trades will show up here"
+		},
+		"SECOND_LIFE": "Second life",
+		"PAUSED": "Paused"
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Some hair colours are identical",

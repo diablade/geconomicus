@@ -37,3 +37,7 @@ Every state-changing operation broadcasts the **affected entities' current absol
 - Player-facing events are **unchanged** — `TRANSACTION_DONE`, `ACTION_DONE/ROBBED`, per-player `DISTRIB_DU`, production's RPC result still drive the player's own device and animations. The sync events are Table-only, emitted in addition.
 - The `results` and `events` rooms are untouched.
 - Avatar changes on the Table stop doing `window.location.reload()` — the `AVATAR.UPDATED` payload already carries the full `updatedAvatar`, so the row is patched in place like `SessionService` already does.
+
+## Amendment (2026-12-06): Master also listens to the table room
+
+The projected Master board now shows live economy figures (current credit offer, money supply, average per player, active credits) and a short feed of recent events, so it calls `loadForMaster(..., true)` and joins the `table` room like the Table does. No emit site changed and nothing is dual-emitted: the Master is simply one more listener on the same three rooms.

@@ -332,6 +332,16 @@ html {
 	}
 }
 
+.frame-glass.glass-dark,
+.light-bg .frame-glass.glass-dark {
+	--ink: #fff;
+	--ink-muted: rgba(255, 255, 255, 0.82);
+	--line: rgba(255, 255, 255, 0.18);
+	color: #fff;
+	background: rgba(6, 8, 36, 0.55);
+	border-color: rgba(255, 255, 255, 0.16);
+}
+
 .tone-waiting {
 	--tone-rgb: 203, 213, 225;
 }

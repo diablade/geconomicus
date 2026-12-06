@@ -87,20 +87,43 @@
 		"END_SESSION_CONFIRM_2": "Una volta terminata, non sarà più possibile creare o riavviare una partita.",
 		"FULLSCREEN": "Schermo intero per i giocatori",
 		"REMINDER": {
-			"GOAL": "Obiettivo: avere il valore più alto (carte + moneta) allo scadere del tempo",
+			"TITLE": "Cosa puoi fare",
 			"BUY": "Acquista",
 			"BUY_DESC": "Premi Acquista, poi scansiona il QR del venditore o digita le sue 3 cifre",
 			"SELL": "Vendi",
 			"SELL_DESC": "Tocca la tua carta e mostra il QR all'acquirente",
 			"SQUARE": "Fai un quadrato",
 			"SQUARE_DESC": "{{count}} carte identiche danno una carta del livello superiore",
+			"TOKENS": "Ogni quadrato fa guadagnare 1 gettone azione",
 			"BANK": "Banca",
 			"BANK_DESC": "Niente soldi? Chiedi un prestito alla banca",
 			"DU": "Dividendo Universale",
 			"DU_DESC": "Ogni giocatore riceve 1 DU a intervalli regolari",
-			"TOKENS": "Ogni quadrato fa guadagnare 1 gettone azione",
-			"CREDIT_DUE": "Dopo {{count}} min, rimborsa il prestito o prolungalo pagando gli interessi"
-		}
+			"CHAIN": "Dalla carta meno cara alla più cara"
+		},
+		"ECONOMY": {
+			"TITLE": "L'economia in diretta",
+			"CREDIT_OFFER": "Prestito offerto dalla banca",
+			"LOAN": "Prestito",
+			"INTEREST": "Interesse",
+			"RATE": "Tasso del {{pct}} % · da rimborsare entro {{minutes}} min",
+			"NEXT_DU": "Prossimo dividendo tra",
+			"NEXT_DU_SUB": "+1 DU per ogni giocatore",
+			"MASS": "Massa monetaria",
+			"AVG": "Media per giocatore",
+			"CREDITS": "Prestiti in corso"
+		},
+		"FEED": {
+			"TITLE": "Ultimi eventi",
+			"BOUGHT": "{{buyer}} ha comprato una carta da {{seller}}",
+			"SQUARE": "{{name}} ha fatto un quadrato",
+			"CREDIT": "Prestito concesso a {{name}}",
+			"FAULT": "{{name}} è in mora",
+			"DU": "Dividendo versato: +1 DU per tutti",
+			"EMPTY": "Gli scambi appariranno qui"
+		},
+		"SECOND_LIFE": "Seconda vita",
+		"PAUSED": "In pausa"
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Alcuni colori di capelli sono identici",

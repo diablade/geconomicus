@@ -87,20 +87,43 @@
 		"END_SESSION_CONFIRM_2": "Kada se završi, više neće biti moguće napraviti ili ponovo pokrenuti igru.",
 		"FULLSCREEN": "Ceo ekran za igrače",
 		"REMINDER": {
-			"GOAL": "Cilj: imati najveću vrednost (karte + novac) kada tajmer istekne",
+			"TITLE": "Šta možete da radite",
 			"BUY": "Kupi",
 			"BUY_DESC": "Pritisnite Kupi, pa skenirajte QR kod prodavca ili unesite njegove 3 cifre",
 			"SELL": "Prodaj",
 			"SELL_DESC": "Dodirnite svoju kartu i pokažite QR kod kupcu",
 			"SQUARE": "Napravi kvadrat",
 			"SQUARE_DESC": "{{count}} identičnih karata daje kartu višeg nivoa",
+			"TOKENS": "Svaki kvadrat donosi 1 žeton akcije",
 			"BANK": "Banka",
 			"BANK_DESC": "Nemate novca? Zatražite kredit od banke",
 			"DU": "Univerzalna dividenda",
 			"DU_DESC": "Svaki igrač redovno dobija 1 D.U",
-			"TOKENS": "Svaki kvadrat donosi 1 žeton akcije",
-			"CREDIT_DUE": "Posle {{count}} min, otplatite kredit ili ga produžite plaćanjem kamate"
-		}
+			"CHAIN": "Od najjeftinije do najvrednije karte"
+		},
+		"ECONOMY": {
+			"TITLE": "Ekonomija uživo",
+			"CREDIT_OFFER": "Kredit koji nudi banka",
+			"LOAN": "Zajam",
+			"INTEREST": "Kamata",
+			"RATE": "Kamatna stopa {{pct}} % · vraćanje za {{minutes}} min",
+			"NEXT_DU": "Sledeća dividenda za",
+			"NEXT_DU_SUB": "+1 D.U za svakog igrača",
+			"MASS": "Novčana masa",
+			"AVG": "Prosečno po igraču",
+			"CREDITS": "Aktivni krediti"
+		},
+		"FEED": {
+			"TITLE": "Poslednji događaji",
+			"BOUGHT": "{{buyer}} kupuje kartu od {{seller}}",
+			"SQUARE": "{{name}} pravi kvadrat",
+			"CREDIT": "Kredit odobren igraču {{name}}",
+			"FAULT": "{{name}} ne može da otplati kredit",
+			"DU": "Isplaćena dividenda: +1 D.U za sve",
+			"EMPTY": "Razmene će se pojaviti ovde"
+		},
+		"SECOND_LIFE": "Drugi život",
+		"PAUSED": "Pauza"
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Neke boje kose su identične",

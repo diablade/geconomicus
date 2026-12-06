@@ -4,12 +4,23 @@
 		<div class="mb">
 			<!-- HEADER  -->
 			<header class="topbar">
-				<img
-					class="geco glow mousePointer"
-					src="./assets/images/geconomicus.png"
-					alt=""
-					[matTooltip]="'REFRESH' | translate"
-					(click)="refresh()" />
+				<div class="topbar-id">
+					<img
+						class="geco glow mousePointer"
+						src="./assets/images/geconomicus.png"
+						alt=""
+						[matTooltip]="'REFRESH' | translate"
+						(click)="refresh()"/>
+					<div class="session-id">
+						<span class="session-name">{{ vm.session.name }}</span>
+						<span class="session-money">
+							{{ vm.gameState.typeMoney === DEBT ? ('DEBT_MONEY' | translate) : ('FREE_MONEY' | translate) }}
+						</span>
+					</div>
+					<span class="status-pill" [ngClass]="GAME_STATUS_DISPLAY[vm.gameState.status || CREATED].tone">
+						{{ GAME_STATUS_DISPLAY[vm.gameState.status || CREATED].key | translate }}
+					</span>
+				</div>
 				<div class="topbar-actions">
 					<online-status [connection]="(masterConnection$ | async) || null"></online-status>
 					<app-tasklist-btn [white]="true" [stroked]="true"></app-tasklist-btn>
@@ -22,203 +33,233 @@
 				</div>
 			</header>
 
-			<!-- TIMER  -->
-			<section class="stage">
-				<div class="video-col">
-					<video
-						class="videoCard box-shadowed"
-						#videoPlayerLT
-						(click)="videoPlayerLT.play()"
-						playsinline
-						autoplay
-						muted>
-						<source src="assets/videos/panier.mp4" type="video/mp4" />
-					</video>
-					<video
-						class="videoCard box-shadowed"
-						#videoPlayerL
-						(click)="videoPlayerL.play()"
-						playsinline
-						autoplay
-						muted>
-						<source src="assets/videos/bike.mp4" type="video/mp4" />
-					</video>
-				</div>
-				<div class="timer-col">
-					<div class="controls-row">
-						<button
-							*ngIf="vm.gameState.status === CREATED"
-							mat-raised-button
-							color="accent"
-							class="box-shadowed"
-							data-pop
-							(click)="initGame()">
-							<mat-icon class="outlined">playing_cards</mat-icon>
-							{{ 'MASTER.DISTRIBUTE_CARDS' | translate }}
-						</button>
-						<!-- Send the opening First Credit Question (after cards distributed) -->
-						<button
-							*ngIf="
-								vm.gameState.status === INITIALIZED &&
-								vm.rules.typeMoney === DEBT &&
-								!vm.gameState.firstCreditAsked
-							"
-							class="box-shadowed"
-							mat-raised-button
-							color="accent"
-							data-pop
-							(click)="askFirstCredit()">
-							<mat-icon class="outlined">contact_support</mat-icon>
-							{{ 'MASTER.ASK_FIRST_CREDIT' | translate }}
-						</button>
-						<app-game-controls [gameStateId]="gameStateId"></app-game-controls>
-					</div>
-					<div class="countDownContainer">
-						<coin
-							class="coin"
-							[coinImage]="'./assets/images/' + vm.rules.typeMoney + '.png'"
-							[height]="'100%'"
-							[width]="'100%'"
-							(click)="toggleCoinRotate()"
-							[forceRotate]="coinRotate"></coin>
-						<div class="time">
-							<div class="minute shadowed">{{ vm.minutes }}</div>
-							<div class="deuxpoints shadowed">:</div>
-							<div class="seconds shadowed">{{ vm.seconds }}</div>
+			<main class="board">
+				<section class="frame frame-glass glass-dark reminder">
+					<h2 class="panel-title geconomicusFont shadowed">{{ 'MASTER.REMINDER.TITLE' | translate }}</h2>
+					<div class="reminder-actions">
+						<div class="reminder-row">
+							<mat-icon class="outlined reminder-icon">shopping_cart</mat-icon>
+							<div>
+								<b class="contourText">{{ 'MASTER.REMINDER.BUY' | translate }}</b>
+								<span>{{ 'MASTER.REMINDER.BUY_DESC' | translate }}</span>
+							</div>
 						</div>
-						<mat-progress-spinner
-							[color]="'primary'"
-							[mode]="'determinate'"
-							[diameter]="spinnerDiameter()"
-							strokeWidth="10"
-							[value]="vm.timerProgress"></mat-progress-spinner>
+						<div class="reminder-row">
+							<mat-icon class="outlined reminder-icon">sell</mat-icon>
+							<div>
+								<b class="contourText">{{ 'MASTER.REMINDER.SELL' | translate }}</b>
+								<span>{{ 'MASTER.REMINDER.SELL_DESC' | translate }}</span>
+							</div>
+						</div>
+						<div class="reminder-row">
+							<mat-icon class="outlined reminder-icon">grid_view</mat-icon>
+							<div>
+								<b class="contourText">{{ 'MASTER.REMINDER.SQUARE' | translate }}</b>
+								<span class="">{{ 'MASTER.REMINDER.SQUARE_DESC' | translate: { count: vm.rules.amountCardsForProd || 4 } }}</span>
+								<span class="reminder-token" *ngIf="vm.rules.actionsEnabled !== false">
+									<mat-icon>bolt</mat-icon>
+									{{ 'MASTER.REMINDER.TOKENS' | translate }}
+								</span>
+							</div>
+						</div>
+						<div class="reminder-row" *ngIf="vm.rules.typeMoney === DEBT; else duRow">
+							<mat-icon class="outlined reminder-icon">account_balance</mat-icon>
+							<div>
+								<b class="contourText">{{ 'MASTER.REMINDER.BANK' | translate }}</b>
+								<span>{{ 'MASTER.REMINDER.BANK_DESC' | translate }}</span>
+							</div>
+						</div>
+						<ng-template #duRow>
+							<div class="reminder-row">
+								<mat-icon class="outlined reminder-icon">volunteer_activism</mat-icon>
+								<div>
+									<b class="contourText">{{ 'MASTER.REMINDER.DU' | translate }}</b>
+									<span>{{ 'MASTER.REMINDER.DU_DESC' | translate }}</span>
+								</div>
+							</div>
+						</ng-template>
 					</div>
-					<div class="controls-row">
-						<button class="box-shadowed blur whiteBtn" mat-stroked-button (click)="goBackToLobby()">
-							<mat-icon>arrow_back</mat-icon>
-							{{ 'BACK_TO_LOBBY' | translate }}
-						</button>
-						<button
-							class="box-shadowed"
-							mat-raised-button
-							color="accent"
-							[disabled]="vm.gameState.status === CREATED"
-							[matMenuTriggerFor]="cockpitMenu">
-							<mat-icon class="outlined">table_eye</mat-icon>
-							{{ 'MASTER.GAME_TABLE_VIEW' | translate }}
-							<mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
-						</button>
-						<mat-menu #cockpitMenu="matMenu">
-							<button mat-menu-item [routerLink]="['/table', sessionId, gameStateId]">
-								<mat-icon>tab</mat-icon>
-								<span>{{ 'MASTER.OPEN_SAME_TAB' | translate }}</span>
-							</button>
-							<button mat-menu-item (click)="goToAdmin()">
-								<mat-icon>open_in_new</mat-icon>
-								<span>{{ 'MASTER.OPEN_NEW_TAB' | translate }}</span>
-							</button>
-							<button mat-menu-item
-								*ngIf="vm.gameState.status !== STOPPED"
-								[matTooltip]="'MASTER.GAME_TABLE_VIEW' | translate"
-								[attr.aria-label]="'MASTER.GAME_TABLE_VIEW' | translate"
-								(click)="qrCodeBank()">
-								<mat-icon>qr_code</mat-icon>
-								<span>{{ 'MASTER.QR_CODE' | translate }}</span>
-							</button>
-						</mat-menu>
+					<div class="reminder-chain">
+						<span class="chain-label">{{ 'MASTER.REMINDER.CHAIN' | translate }}</span>
+						<div class="chain-levels">
+							<ng-container *ngFor="let level of [1, 2, 3, 4]; let first = first">
+								<span class="chain-step" *ngIf="!first">×{{ vm.rules.amountCardsForProd || 4 }}</span>
+								<span class="chain-level">
+									<img [src]="'./assets/images/lvl' + level + '.png'" alt=""/>
+									{{ 'CARD.LV' + level | translate }}
+								</span>
+							</ng-container>
+						</div>
 					</div>
-				</div>
-				<div class="video-col">
-					<video
-						class="videoCard box-shadowed"
-						#videoPlayerRT
-						playsinline
-						(click)="videoPlayerRT.play()"
-						autoplay
-						muted>
-						<source src="assets/videos/owl.mp4" type="video/mp4" />
-					</video>
-					<video
-						class="videoCard box-shadowed"
-						#videoPlayerR
-						playsinline
-						(click)="videoPlayerR.play()"
-						autoplay
-						muted>
-						<source src="assets/videos/sun.mp4" type="video/mp4" />
-					</video>
-				</div>
-			</section>
+				</section>
 
-			<div class="title-block">
-				<h1 class="title shadowed">
-					{{ vm.session.name }} -
-					{{ vm.gameState.typeMoney === DEBT ? ('DEBT_MONEY' | translate) : ('FREE_MONEY' | translate) }}
-				</h1>
-				<span class="status-pill" [ngClass]="GAME_STATUS_DISPLAY[vm.gameState.status || CREATED].tone">
-					{{ GAME_STATUS_DISPLAY[vm.gameState.status || CREATED].key | translate }}
-				</span>
-			</div>
+				<!-- TIMER  -->
+				<section class="timer-col">
+					<h1 class="money-title geconomicusFont shadowed">
+						{{ vm.gameState.typeMoney === DEBT ? ('DEBT_MONEY' | translate) : ('FREE_MONEY' | translate) }}
+					</h1>
+					<div class="countDownContainer" [style.--ring]="ringDiameter + 'px'">
+						<svg
+							class="ring"
+							viewBox="0 0 100 100"
+							role="progressbar"
+							aria-valuemin="0"
+							aria-valuemax="100"
+							[attr.aria-valuenow]="vm.timerProgress | number: '1.0-0'">
+							<circle class="ring-track" cx="50" cy="50" r="46"></circle>
+							<circle
+								class="ring-progress"
+								cx="50"
+								cy="50"
+								r="46"
+								pathLength="100"
+								[attr.stroke-dashoffset]="100 - vm.timerProgress"></circle>
+						</svg>
+						<div class="time-disc">
+							<coin
+								class="coin"
+								[coinImage]="'./assets/images/' + vm.rules.typeMoney + '.png'"
+								[height]="'100%'"
+								[width]="'100%'"
+								(click)="toggleCoinRotate()"
+								[forceRotate]="coinRotate"></coin>
+							<div class="time">{{ vm.minutes }}:{{ vm.seconds }}</div>
+						</div>
+						<div class="paused-overlay" *ngIf="vm.gameState.status === PAUSED">
+							<mat-icon>pause</mat-icon>
+							<span class=" ombreText">{{ 'MASTER.PAUSED' | translate }}</span>
+						</div>
+					</div>
+					<div class="controls">
+						<div class="controls-row">
+							<button
+								*ngIf="vm.gameState.status === CREATED"
+								mat-raised-button
+								color="accent"
+								class="box-shadowed"
+								data-pop
+								(click)="initGame()">
+								<mat-icon class="outlined">playing_cards</mat-icon>
+								{{ 'MASTER.DISTRIBUTE_CARDS' | translate }}
+							</button>
+							<button
+								*ngIf="
+									vm.gameState.status === INITIALIZED &&
+									vm.rules.typeMoney === DEBT &&
+									!vm.gameState.firstCreditAsked
+								"
+								class="box-shadowed"
+								mat-raised-button
+								color="accent"
+								data-pop
+								(click)="askFirstCredit()">
+								<mat-icon class="outlined">contact_support</mat-icon>
+								{{ 'MASTER.ASK_FIRST_CREDIT' | translate }}
+							</button>
+							<app-game-controls [gameStateId]="gameStateId"></app-game-controls>
+						</div>
+						<div class="controls-row">
+							<button class="box-shadowed blur whiteBtn" mat-stroked-button (click)="goBackToLobby()">
+								<mat-icon>arrow_back</mat-icon>
+								{{ 'BACK_TO_LOBBY' | translate }}
+							</button>
+							<button
+								class="box-shadowed"
+								mat-raised-button
+								color="accent"
+								[disabled]="vm.gameState.status === CREATED"
+								[matMenuTriggerFor]="cockpitMenu">
+								<mat-icon class="outlined">table_eye</mat-icon>
+								{{ 'MASTER.GAME_TABLE_VIEW' | translate }}
+								<mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
+							</button>
+							<mat-menu #cockpitMenu="matMenu">
+								<button mat-menu-item [routerLink]="['/table', sessionId, gameStateId]">
+									<mat-icon>tab</mat-icon>
+									<span>{{ 'MASTER.OPEN_SAME_TAB' | translate }}</span>
+								</button>
+								<button mat-menu-item (click)="goToAdmin()">
+									<mat-icon>open_in_new</mat-icon>
+									<span>{{ 'MASTER.OPEN_NEW_TAB' | translate }}</span>
+								</button>
+								<button mat-menu-item
+										*ngIf="vm.gameState.status !== STOPPED"
+										[matTooltip]="'MASTER.GAME_TABLE_VIEW' | translate"
+										[attr.aria-label]="'MASTER.GAME_TABLE_VIEW' | translate"
+										(click)="qrCodeBank()">
+									<mat-icon>qr_code</mat-icon>
+									<span>{{ 'MASTER.QR_CODE' | translate }}</span>
+								</button>
+							</mat-menu>
+						</div>
+					</div>
+				</section>
 
-			<section class="frame frame-glass reminder" *ngIf="vm.gameState.status !== CREATED">
-				<p class="reminder-goal">{{ 'MASTER.REMINDER.GOAL' | translate }}</p>
-				<div class="reminder-tiles">
-					<div class="reminder-tile">
-						<mat-icon class="outlined">shopping_cart</mat-icon>
-						<b class="geconomicusFont">{{ 'MASTER.REMINDER.BUY' | translate }}</b>
-						<span>{{ 'MASTER.REMINDER.BUY_DESC' | translate }}</span>
+				<section class="frame frame-glass glass-dark economy" *ngIf="economy$ | async as eco">
+					<h2 class="panel-title geconomicusFont shadowed">{{ 'MASTER.ECONOMY.TITLE' | translate }}</h2>
+					<div class="economy-hero" *ngIf="vm.rules.typeMoney === DEBT; else duHero">
+						<span class="hero-label">{{ 'MASTER.ECONOMY.CREDIT_OFFER' | translate }}</span>
+						<div class="credit-terms">
+							<div class="term">
+								<span class="term-label">{{ 'MASTER.ECONOMY.LOAN' | translate }}</span>
+								<span class="term-value">{{ eco.terms.amount }} {{ 'CURRENCY.EURO' | translate }}</span>
+							</div>
+							<span class="term-plus">+</span>
+							<div class="term term-interest">
+								<span class="term-label">{{ 'MASTER.ECONOMY.INTEREST' | translate }}</span>
+								<span
+									class="term-value">{{ eco.terms.interest }} {{ 'CURRENCY.EURO' | translate }}</span>
+							</div>
+						</div>
+						<span class="hero-sub">
+							{{
+								'MASTER.ECONOMY.RATE' | translate: {
+									pct: eco.terms.pct,
+									minutes: vm.rules.durationCredit || 5
+								}
+							}}
+						</span>
 					</div>
-					<div class="reminder-tile">
-						<mat-icon class="outlined">sell</mat-icon>
-						<b class="geconomicusFont">{{ 'MASTER.REMINDER.SELL' | translate }}</b>
-						<span>{{ 'MASTER.REMINDER.SELL_DESC' | translate }}</span>
-					</div>
-					<div class="reminder-tile">
-						<mat-icon class="outlined">grid_view</mat-icon>
-						<b class="geconomicusFont">{{ 'MASTER.REMINDER.SQUARE' | translate }}</b>
-						<span>{{ 'MASTER.REMINDER.SQUARE_DESC' | translate: { count: vm.rules.amountCardsForProd || 4 } }}</span>
-					</div>
-					<div class="reminder-tile" *ngIf="vm.rules.typeMoney === DEBT; else duTile">
-						<mat-icon class="outlined">account_balance</mat-icon>
-						<b class="geconomicusFont">{{ 'MASTER.REMINDER.BANK' | translate }}</b>
-						<span>{{ 'MASTER.REMINDER.BANK_DESC' | translate }}</span>
-					</div>
-					<ng-template #duTile>
-						<div class="reminder-tile">
-							<mat-icon class="outlined">volunteer_activism</mat-icon>
-							<b class="geconomicusFont">{{ 'MASTER.REMINDER.DU' | translate }}</b>
-							<span>{{ 'MASTER.REMINDER.DU_DESC' | translate }}</span>
+					<ng-template #duHero>
+						<div class="economy-hero">
+							<span class="hero-label">{{ 'MASTER.ECONOMY.NEXT_DU' | translate }}</span>
+							<span class="hero-value">{{ eco.nextDuLabel || '–' }}</span>
+							<div class="du-bar">
+								<div [style.width.%]="eco.nextDuProgress"></div>
+							</div>
+							<span class="hero-sub">{{ 'MASTER.ECONOMY.NEXT_DU_SUB' | translate }}</span>
 						</div>
 					</ng-template>
-				</div>
-				<div class="reminder-chain">
-					<ng-container *ngFor="let level of [1, 2, 3, 4]; let last = last">
-						<span class="reminder-level">
-							<img [src]="'./assets/images/lvl' + level + '.png'" alt="" />
-							{{ 'CARD.LV' + level | translate }}
-						</span>
-						<span class="reminder-step" *ngIf="!last">
-							<mat-icon>arrow_forward</mat-icon>
-							×{{ vm.rules.amountCardsForProd || 4 }}
-						</span>
-					</ng-container>
-				</div>
-				<p class="reminder-foot" *ngIf="vm.rules.actionsEnabled !== false || vm.rules.typeMoney === DEBT">
-					<span *ngIf="vm.rules.actionsEnabled !== false">
-						<mat-icon>bolt</mat-icon>
-						{{ 'MASTER.REMINDER.TOKENS' | translate }}
-					</span>
-					<span *ngIf="vm.rules.typeMoney === DEBT">
-						<mat-icon>alarm</mat-icon>
-						{{ 'MASTER.REMINDER.CREDIT_DUE' | translate: { count: vm.rules.durationCredit || 5 } }}
-					</span>
-				</p>
-			</section>
+					<div class="economy-stats">
+						<div class="stat">
+							<span class="stat-label">{{ 'MASTER.ECONOMY.MASS' | translate }}</span>
+							<span
+								class="stat-value">{{ eco.mass | number: '1.0-2' }} {{ eco.currencyKey | translate }}</span>
+						</div>
+						<div class="stat">
+							<span class="stat-label">{{ 'MASTER.ECONOMY.AVG' | translate }}</span>
+							<span
+								class="stat-value">{{ eco.avg | number: '1.0-2' }} {{ eco.currencyKey | translate }}</span>
+						</div>
+						<div class="stat" *ngIf="vm.rules.typeMoney === DEBT">
+							<span class="stat-label">{{ 'MASTER.ECONOMY.CREDITS' | translate }}</span>
+							<span class="stat-value">{{ eco.creditsCount }}</span>
+						</div>
+					</div>
+					<h3 class="feed-title">{{ 'MASTER.FEED.TITLE' | translate }}</h3>
+					<div class="feed-box">
+						<ul class="feed" *ngIf="feed$ | async as feed">
+							<li *ngFor="let item of feed" [ngClass]="item.tone">{{ item.key | translate: item.params }}</li>
+							<li class="feed-empty" *ngIf="!feed.length">{{ 'MASTER.FEED.EMPTY' | translate }}</li>
+						</ul>
+					</div>
+				</section>
+			</main>
 
 			<!-- PLAYERS  -->
-			<section class="frame frame-glass players" *ngIf="playersAC$ | async as players">
+			<section class="frame frame-glass glass-dark players" *ngIf="lives$ | async as players">
 				<h2 class="players-title">
-					<span class="shadowed geconomicusFont">{{ 'MASTER.PLAYERS' | translate }}</span>
+					<span class="geconomicusFont">{{ 'MASTER.PLAYERS' | translate }}</span>
 					<span class="count">{{ players.length }}</span>
 				</h2>
 				<div class="players-grid">
@@ -229,10 +270,17 @@
 							color="accent">
 							check_circle
 						</mat-icon>
+						<mat-icon
+							*ngIf="player.secondLife"
+							class="second-life outlined"
+							[matTooltip]="'MASTER.SECOND_LIFE' | translate"
+							[attr.aria-label]="'MASTER.SECOND_LIFE' | translate">
+							child_care
+						</mat-icon>
 						<avatar
 							[avatar]="player.avatar"
-							[width]="'80px'"
-							[height]="'80px'"
+							[width]="'60px'"
+							[height]="'60px'"
 							[playerStatus]="player.status"
 							[onlineStatus]="true"
 							[connection]="player.connection || null"

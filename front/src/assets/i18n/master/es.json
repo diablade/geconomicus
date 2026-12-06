@@ -87,20 +87,43 @@
 		"END_SESSION_CONFIRM_2": "Una vez terminada, ya no será posible crear ni reiniciar una partida.",
 		"FULLSCREEN": "Pantalla completa para los jugadores",
 		"REMINDER": {
-			"GOAL": "Objetivo: tener el mayor valor (cartas + moneda) al acabar el cronómetro",
+			"TITLE": "Lo que puedes hacer",
 			"BUY": "Comprar",
 			"BUY_DESC": "Pulsa Comprar y escanea el QR del vendedor o teclea sus 3 cifras",
 			"SELL": "Vender",
 			"SELL_DESC": "Toca tu carta y muestra el QR al comprador",
 			"SQUARE": "Hacer un cuadrado",
 			"SQUARE_DESC": "{{count}} cartas idénticas dan una carta del nivel superior",
+			"TOKENS": "Cada cuadrado da 1 ficha de acción",
 			"BANK": "Banco",
 			"BANK_DESC": "¿Sin dinero? Pide un crédito al banco",
 			"DU": "Dividendo universal",
 			"DU_DESC": "Cada jugador recibe 1 DU a intervalos regulares",
-			"TOKENS": "Cada cuadrado da 1 ficha de acción",
-			"CREDIT_DUE": "Tras {{count}} min, reembolsa el crédito o prorrógalo pagando el interés"
-		}
+			"CHAIN": "De la carta más barata a la más valiosa"
+		},
+		"ECONOMY": {
+			"TITLE": "La economía en directo",
+			"CREDIT_OFFER": "Crédito ofrecido por el banco",
+			"LOAN": "Préstamo",
+			"INTEREST": "Interés",
+			"RATE": "Tipo del {{pct}} % · a devolver en {{minutes}} min",
+			"NEXT_DU": "Próximo dividendo en",
+			"NEXT_DU_SUB": "+1 DU para cada jugador",
+			"MASS": "Masa monetaria",
+			"AVG": "Media por jugador",
+			"CREDITS": "Créditos en curso"
+		},
+		"FEED": {
+			"TITLE": "Últimos eventos",
+			"BOUGHT": "{{buyer}} compró una carta a {{seller}}",
+			"SQUARE": "{{name}} hizo un cuadrado",
+			"CREDIT": "Crédito concedido a {{name}}",
+			"FAULT": "{{name}} está en impago",
+			"DU": "Dividendo pagado: +1 DU para todos",
+			"EMPTY": "Los intercambios aparecerán aquí"
+		},
+		"SECOND_LIFE": "Segunda vida",
+		"PAUSED": "En pausa"
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Hay colores de pelo idénticos",

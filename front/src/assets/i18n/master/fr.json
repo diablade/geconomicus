@@ -87,20 +87,43 @@
 		"END_SESSION_CONFIRM_2": "Une fois terminée, il ne sera plus possible de créer ou relancer une partie.",
 		"FULLSCREEN": "Plein écran pour les joueurs",
 		"REMINDER": {
-			"GOAL": "Objectif : avoir le plus de valeur (cartes + monnaie) à la fin du chrono",
+			"TITLE": "Ce que vous pouvez faire",
 			"BUY": "Acheter",
 			"BUY_DESC": "Bouton Acheter, puis scannez le QR du vendeur ou tapez ses 3 chiffres",
 			"SELL": "Vendre",
 			"SELL_DESC": "Touchez votre carte et montrez le QR à l'acheteur",
 			"SQUARE": "Faire un carré",
 			"SQUARE_DESC": "{{count}} cartes identiques donnent une carte du niveau supérieur",
+			"TOKENS": "Chaque carré rapporte 1 jeton d'action",
 			"BANK": "Banque",
 			"BANK_DESC": "Pas d'argent ? Demandez un crédit à la banque",
 			"DU": "Dividende universel",
 			"DU_DESC": "Chaque joueur reçoit 1 DU à intervalle régulier",
-			"TOKENS": "Chaque carré rapporte 1 jeton d'action",
-			"CREDIT_DUE": "Après {{count}} min, remboursez le crédit ou prolongez-le en payant l'intérêt"
-		}
+			"CHAIN": "De la carte la moins chère à la plus chère"
+		},
+		"ECONOMY": {
+			"TITLE": "L'économie en direct",
+			"CREDIT_OFFER": "Crédit proposé par la banque",
+			"LOAN": "Prêt",
+			"INTEREST": "Intérêt",
+			"RATE": "Taux de {{pct}} % · à rembourser sous {{minutes}} min",
+			"NEXT_DU": "Prochain dividende dans",
+			"NEXT_DU_SUB": "+1 DU pour chaque joueur",
+			"MASS": "Masse monétaire",
+			"AVG": "Moyenne par joueur",
+			"CREDITS": "Crédits en cours"
+		},
+		"FEED": {
+			"TITLE": "Derniers événements",
+			"BOUGHT": "{{buyer}} a acheté une carte à {{seller}}",
+			"SQUARE": "{{name}} a fait un carré",
+			"CREDIT": "Crédit accordé à {{name}}",
+			"FAULT": "{{name}} est en défaut de paiement",
+			"DU": "Dividende versé : +1 DU pour tous",
+			"EMPTY": "Les échanges s'afficheront ici"
+		},
+		"SECOND_LIFE": "Seconde vie",
+		"PAUSED": "En pause"
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Des couleurs de cheveux sont identique",
