@@ -85,7 +85,22 @@
 		"END_SESSION": "Terminer la session et voir les résultats",
 		"END_SESSION_CONFIRM": "⚠️ Voulez-vous vraiment terminer la session ?",
 		"END_SESSION_CONFIRM_2": "Une fois terminée, il ne sera plus possible de créer ou relancer une partie.",
-		"FULLSCREEN": "Plein écran pour les joueurs"
+		"FULLSCREEN": "Plein écran pour les joueurs",
+		"REMINDER": {
+			"GOAL": "Objectif : avoir le plus de valeur (cartes + monnaie) à la fin du chrono",
+			"BUY": "Acheter",
+			"BUY_DESC": "Bouton Acheter, puis scannez le QR du vendeur ou tapez ses 3 chiffres",
+			"SELL": "Vendre",
+			"SELL_DESC": "Touchez votre carte et montrez le QR à l'acheteur",
+			"SQUARE": "Faire un carré",
+			"SQUARE_DESC": "{{count}} cartes identiques donnent une carte du niveau supérieur",
+			"BANK": "Banque",
+			"BANK_DESC": "Pas d'argent ? Demandez un crédit à la banque",
+			"DU": "Dividende universel",
+			"DU_DESC": "Chaque joueur reçoit 1 DU à intervalle régulier",
+			"TOKENS": "Chaque carré rapporte 1 jeton d'action",
+			"CREDIT_DUE": "Après {{count}} min, remboursez le crédit ou prolongez-le en payant l'intérêt"
+		}
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Des couleurs de cheveux sont identique",

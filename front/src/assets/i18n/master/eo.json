@@ -85,7 +85,22 @@
 		"END_SESSION": "Fini la seancon kaj montri la rezultojn",
 		"END_SESSION_CONFIRM": "⚠️ Ĉu vi vere volas fini la seancon?",
 		"END_SESSION_CONFIRM_2": "Post la fino, ne plu eblos krei aŭ rekomenci partion.",
-		"FULLSCREEN": "Plena ekrano por la ludantoj"
+		"FULLSCREEN": "Plena ekrano por la ludantoj",
+		"REMINDER": {
+			"GOAL": "Celo: havi la plej grandan valoron (kartoj + mono) kiam la tempo finiĝas",
+			"BUY": "Aĉeti",
+			"BUY_DESC": "Premu Aĉeti, poste skanu la QR-kodon de la vendanto aŭ tajpu ĝiajn 3 ciferojn",
+			"SELL": "Vendi",
+			"SELL_DESC": "Tuŝu vian karton kaj montru la QR-kodon al la aĉetanto",
+			"SQUARE": "Fari kvadraton",
+			"SQUARE_DESC": "{{count}} identaj kartoj donas karton de pli alta nivelo",
+			"BANK": "Banko",
+			"BANK_DESC": "Ĉu sen mono? Petu krediton de la banko",
+			"DU": "Universala dividendo",
+			"DU_DESC": "Ĉiu ludanto ricevas 1 DU je regulaj intervaloj",
+			"TOKENS": "Ĉiu kvadrato donas 1 agan ĵetonon",
+			"CREDIT_DUE": "Post {{count}} min, repagu la krediton aŭ plilongigu ĝin pagante la interezon"
+		}
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Kelkaj harkoloroj estas identaj",

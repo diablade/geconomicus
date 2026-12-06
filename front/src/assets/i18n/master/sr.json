@@ -85,7 +85,22 @@
 		"END_SESSION": "Završi sesiju i prikaži rezultate",
 		"END_SESSION_CONFIRM": "⚠️ Da li zaista želiš da završiš sesiju?",
 		"END_SESSION_CONFIRM_2": "Kada se završi, više neće biti moguće napraviti ili ponovo pokrenuti igru.",
-		"FULLSCREEN": "Ceo ekran za igrače"
+		"FULLSCREEN": "Ceo ekran za igrače",
+		"REMINDER": {
+			"GOAL": "Cilj: imati najveću vrednost (karte + novac) kada tajmer istekne",
+			"BUY": "Kupi",
+			"BUY_DESC": "Pritisnite Kupi, pa skenirajte QR kod prodavca ili unesite njegove 3 cifre",
+			"SELL": "Prodaj",
+			"SELL_DESC": "Dodirnite svoju kartu i pokažite QR kod kupcu",
+			"SQUARE": "Napravi kvadrat",
+			"SQUARE_DESC": "{{count}} identičnih karata daje kartu višeg nivoa",
+			"BANK": "Banka",
+			"BANK_DESC": "Nemate novca? Zatražite kredit od banke",
+			"DU": "Univerzalna dividenda",
+			"DU_DESC": "Svaki igrač redovno dobija 1 D.U",
+			"TOKENS": "Svaki kvadrat donosi 1 žeton akcije",
+			"CREDIT_DUE": "Posle {{count}} min, otplatite kredit ili ga produžite plaćanjem kamate"
+		}
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Neke boje kose su identične",

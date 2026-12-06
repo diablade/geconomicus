@@ -85,7 +85,22 @@
 		"END_SESSION": "Încheie sesiunea și arată rezultatele",
 		"END_SESSION_CONFIRM": "⚠️ Chiar vrei să închei sesiunea?",
 		"END_SESSION_CONFIRM_2": "Odată încheiată, nu va mai fi posibil să creezi sau să repornești o partidă.",
-		"FULLSCREEN": "Ecran complet pentru jucători"
+		"FULLSCREEN": "Ecran complet pentru jucători",
+		"REMINDER": {
+			"GOAL": "Obiectiv: să ai cea mai mare valoare (cărți + bani) la sfârșitul cronometrului",
+			"BUY": "Cumpără",
+			"BUY_DESC": "Apasă Cumpără, apoi scanează QR-ul vânzătorului sau tastează cele 3 cifre",
+			"SELL": "Vinde",
+			"SELL_DESC": "Atinge cartea ta și arată QR-ul cumpărătorului",
+			"SQUARE": "Fă un pătrat",
+			"SQUARE_DESC": "{{count}} cărți identice dau o carte de nivel superior",
+			"BANK": "Banca",
+			"BANK_DESC": "Nu ai bani? Cere un credit de la bancă",
+			"DU": "Dividend Universal",
+			"DU_DESC": "Fiecare jucător primește 1 D.U la intervale regulate",
+			"TOKENS": "Fiecare pătrat aduce 1 jeton de acțiune",
+			"CREDIT_DUE": "După {{count}} min, rambursează creditul sau prelungește-l plătind dobânda"
+		}
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Unele culori de păr sunt identice",

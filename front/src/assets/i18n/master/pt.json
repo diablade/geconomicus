@@ -85,7 +85,22 @@
 		"END_SESSION": "Terminar a sessão e ver os resultados",
 		"END_SESSION_CONFIRM": "⚠️ Você quer realmente terminar a sessão ?",
 		"END_SESSION_CONFIRM_2": "Uma vez terminada, não será mais possível criar ou reiniciar uma partida.",
-		"FULLSCREEN": "Tela cheia para os jogadores"
+		"FULLSCREEN": "Tela cheia para os jogadores",
+		"REMINDER": {
+			"GOAL": "Objetivo: ter o maior valor (cartas + moeda) quando o cronômetro acabar",
+			"BUY": "Comprar",
+			"BUY_DESC": "Toque em Comprar e escaneie o QR code do vendedor ou digite os 3 dígitos",
+			"SELL": "Vender",
+			"SELL_DESC": "Toque na sua carta e mostre o QR code ao comprador",
+			"SQUARE": "Fazer um quadrado",
+			"SQUARE_DESC": "{{count}} cartas idênticas dão uma carta do nível superior",
+			"BANK": "Banco",
+			"BANK_DESC": "Sem dinheiro? Peça um empréstimo ao banco",
+			"DU": "Dividendo Universal",
+			"DU_DESC": "Cada jogador recebe 1 DU em intervalos regulares",
+			"TOKENS": "Cada quadrado rende 1 ficha de ação",
+			"CREDIT_DUE": "Após {{count}} min, reembolse o empréstimo ou prolongue-o pagando os juros"
+		}
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Algumas cores de cabelo estão idênticas",

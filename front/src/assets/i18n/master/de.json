@@ -85,7 +85,22 @@
 		"END_SESSION": "Sitzung beenden und Ergebnisse anzeigen",
 		"END_SESSION_CONFIRM": "⚠️ Willst du die Sitzung wirklich beenden?",
 		"END_SESSION_CONFIRM_2": "Nach dem Beenden kann kein Spiel mehr erstellt oder neu gestartet werden.",
-		"FULLSCREEN": "Vollbild für die Spieler"
+		"FULLSCREEN": "Vollbild für die Spieler",
+		"REMINDER": {
+			"GOAL": "Ziel: am Ende der Zeit den größten Wert besitzen (Karten + Geld)",
+			"BUY": "Kaufen",
+			"BUY_DESC": "Tippe auf Kaufen, scanne dann den QR-Code des Verkäufers oder gib seine 3 Ziffern ein",
+			"SELL": "Verkaufen",
+			"SELL_DESC": "Tippe auf deine Karte und zeige dem Käufer den QR-Code",
+			"SQUARE": "Ein Quadrat bilden",
+			"SQUARE_DESC": "{{count}} gleiche Karten ergeben eine Karte der nächsten Stufe",
+			"BANK": "Bank",
+			"BANK_DESC": "Kein Geld? Frag die Bank nach einem Kredit",
+			"DU": "Grundeinkommen",
+			"DU_DESC": "Jeder Spieler erhält regelmäßig 1 DU",
+			"TOKENS": "Jedes Quadrat bringt 1 Aktionsjeton",
+			"CREDIT_DUE": "Nach {{count}} Min. zahlst du den Kredit zurück oder verlängerst ihn gegen Zinsen"
+		}
 	},
 	"WARNING": {
 		"DUPLICATE_COLOR": "⚠️ Einige Haarfarben sind identisch",
