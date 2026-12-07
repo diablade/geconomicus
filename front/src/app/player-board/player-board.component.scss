@@ -347,26 +347,6 @@
 	justify-content: space-around;
 }
 
-// Auto-bank: persistent current-rate chip beside the credit button.
-.rate-chip {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.25em;
-	margin-top: 0.25em;
-	padding: 0.15em 0.6em;
-	border-radius: 1em;
-	background: #117fd0;
-	color: #fff;
-	font-weight: 700;
-	font-size: 0.8em;
-	white-space: nowrap;
-
-	.rate-pct {
-		opacity: 0.85;
-		font-weight: 500;
-	}
-}
-
 // Auto-bank: self-service request buttons inside the open credit panel.
 .request-credit {
 	margin: 5px 0;
@@ -653,9 +633,9 @@
 
 
 		mat-icon {
-			width: 15px;
-			height: 15px;
-			font-size: 15px;
+			width: 20px;
+			height: 20px;
+			font-size: 20px;
 		}
 
 		b {

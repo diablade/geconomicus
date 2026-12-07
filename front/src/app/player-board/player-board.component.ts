@@ -37,15 +37,7 @@ import { Rules } from '../models/rules';
 import { OverlayConfig, tradeOverlay } from '../components/overlay/overlay.component';
 import { CreditCountdown, creditCountdownAt } from '../services/creditTools';
 import { makeFakeAvatar, makeFakeBundle } from '../fake/fake-data';
-
-const PRODUCTION_TIERS = [
-	{ at: 1, name: 'GREEN' },
-	{ at: 3, name: 'BLUE' },
-	{ at: 5, name: 'VIOLET' },
-	{ at: 7, name: 'BRONZE' },
-	{ at: 9, name: 'SILVER' },
-	{ at: 11, name: 'GOLD' },
-];
+import { rankOf, wealthOf } from '../services/rankTools';
 
 @Component({
 	selector: 'app-player-board',
@@ -56,8 +48,6 @@ const PRODUCTION_TIERS = [
 export class PlayerBoardComponent implements OnInit, OnDestroy {
 	protected readonly PLAYING = GAME_STATUS.PLAYING;
 	protected readonly PAUSED = GAME_STATUS.PAUSED;
-	protected readonly tierMax = PRODUCTION_TIERS[PRODUCTION_TIERS.length - 1].at;
-	protected readonly tierMarks = PRODUCTION_TIERS.slice(0, -1).map((tier) => tier.at);
 	protected readonly PRISON = PLAYER_STATUS.PRISON;
 	protected readonly DEAD = PLAYER_STATUS.DEAD;
 	protected readonly ALIVE = PLAYER_STATUS.ALIVE;
@@ -87,8 +77,12 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		],
 	};
 
-	/** The death-then-rebirth overlay; the rebirth lines mention tokens and coins handed down only when there are some. */
-	private readonly reincarnateOverlay = (rules: Rules | null, inheritedCoins: number): OverlayConfig => ({
+	/** The death-then-rebirth overlay; the rebirth lines mention tokens and coins handed down only when there are some, and the old life's wealth when the rank is shown. */
+	private readonly reincarnateOverlay = (
+		rules: Rules | null,
+		inheritedCoins: number,
+		lastLifeWealth: number
+	): OverlayConfig => ({
 		phases: [
 			{
 				icon: '☠️',
@@ -107,6 +101,19 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 						: []),
 					...(inheritedCoins > 0
 						? [{ key: 'PLAYER.REBIRTH_MONEY', params: { amount: inheritedCoins.toFixed(2) } }]
+						: []),
+					...(rules?.productionTiers !== false
+						? [
+								{
+									key: 'PLAYER.REBIRTH_WEALTH',
+									params: {
+										amount: +lastLifeWealth.toFixed(1),
+										unit: this.i18nService.instant(
+											rules?.typeMoney === GAME_TYPE.JUNE ? 'CURRENCY.DU' : 'CURRENCY.EURO'
+										),
+									},
+								},
+							]
 						: []),
 				],
 				bg: 'reincarnate-rebirth',
@@ -207,8 +214,8 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 
 	coins$ = inject(PlayerStateService).coins$;
 	cards$ = inject(PlayerStateService).cards$;
+	pastWealth$ = inject(PlayerStateService).pastWealth$;
 	credits_NotOrdered$ = inject(PlayerStateService).credits$;
-	rate$ = inject(PlayerStateService).rate$;
 	firstCreditPending$ = inject(PlayerStateService).firstCreditPending$;
 
 	order = (status: string): number => {
@@ -257,21 +264,6 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		})
 	);
 
-	/** Returns how many production tiers a player with this many squares has reached, from 0 to 6. */
-	tierOf(squares: number): number {
-		return PRODUCTION_TIERS.filter((tier) => squares >= tier.at).length;
-	}
-
-	/** Returns the tier after the one reached with this many squares, or undefined at the top. */
-	nextTierOf(squares: number) {
-		return PRODUCTION_TIERS[this.tierOf(squares)];
-	}
-
-	/** Returns how far the player is along the whole tier track, from 0 to the top tier, in percent. */
-	tierProgressOf(squares: number): number {
-		return Math.min(squares / this.tierMax, 1) * 100;
-	}
-
 	get warningCredit$() {
 		return this.credits$.pipe(map((credits) => credits.some((credit) => credit.status === CREDIT_STATUS.FAULT)));
 	}
@@ -292,8 +284,12 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 	);
 
 	actionTokens$ = inject(PlayerStateService).actionTokens$;
-	squares$ = inject(PlayerStateService).squares$;
 	sessionAvatars$ = inject(PlayerStateService).avatars$;
+	rank$ = combineLatest([this.coins$, this.cards$, this.pastWealth$, this.gameState$, this.rules$]).pipe(
+		map(([coins, cards, pastWealth, gameState, rules]) =>
+			rankOf(pastWealth + wealthOf(coins, cards, gameState.typeMoney, gameState.currentDU), rules.priceWeight1)
+		)
+	);
 
 	vm$ = combineLatest({
 		playerStatus: this.playerStatus$,
@@ -306,9 +302,8 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		session: this.session$,
 		typeTheme: this.typeTheme$,
 		actionTokens: this.actionTokens$,
-		squares: this.squares$,
+		rank: this.rank$,
 		sessionAvatars: this.sessionAvatars$,
-		rate: this.rate$,
 	});
 
 	private pendingReincarnateIdx: number | null = null;
@@ -417,7 +412,7 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		this.scanV3 = this.localStorageService.getItem('scanV3');
 
 		this.reincarnationSub = this.playerStateService.reincarnation$.subscribe((data) => {
-			this.playReincarnationOverlay(data.newPlayerStateIdx, data.inheritedCoins ?? 0);
+			this.playReincarnationOverlay(data.newPlayerStateIdx, data.inheritedCoins ?? 0, data.lastLifeWealth ?? 0);
 		});
 
 		this.finalMinuteSub = this.playerStateService.finalMinute$.subscribe(({ flash }) => {
@@ -550,7 +545,6 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 				} else {
 					this.localStorageService.setItem('panelRecipe', this.panelRecipeOpenState);
 				}
-				this.playerStateService.refreshRate();
 			}
 		});
 	}
@@ -692,10 +686,10 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 	}
 
 	/** Plays the death-then-rebirth overlay once, remembering which Life to move to when it ends. */
-	private playReincarnationOverlay(newPlayerStateIdx: number, inheritedCoins: number) {
+	private playReincarnationOverlay(newPlayerStateIdx: number, inheritedCoins: number, lastLifeWealth: number) {
 		if (this.reincarnateConfig) return;
 		this.pendingReincarnateIdx = newPlayerStateIdx;
-		this.reincarnateConfig = this.reincarnateOverlay(this.rules, inheritedCoins);
+		this.reincarnateConfig = this.reincarnateOverlay(this.rules, inheritedCoins, lastLifeWealth);
 	}
 
 	onReincarnateDone(): void {
@@ -813,7 +807,6 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		if (panel == 'credit') {
 			this.panelCreditOpenState = !this.panelCreditOpenState;
 			this.localStorageService.setItem('panelCredit', this.panelCreditOpenState);
-			if (this.panelCreditOpenState && !this.fakeMode) this.playerStateService.refreshRate();
 		} else if (panel == 'recipe') {
 			this.panelRecipeOpenState = !this.panelRecipeOpenState;
 			this.localStorageService.setItem('panelRecipe', this.panelRecipeOpenState);

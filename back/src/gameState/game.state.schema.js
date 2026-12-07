@@ -41,6 +41,7 @@ let PlayerState = new Schema(
 		cards: { type: [CardSchema], required: true },
 		actionTokens: { type: Number, required: true, default: 1 },
 		squares: { type: Number, default: 0 },
+		pastWealth: { type: Number, default: 0 },
 		firstCreditAnswer: {
 			type: String,
 			enum: [...Object.values(CREDIT_QUESTION_ANSWER), null],

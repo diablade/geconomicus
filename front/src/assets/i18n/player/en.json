@@ -8,6 +8,7 @@
 		"GRANDCHILDREN_TAKE_OVER": "Your grandchildren take over!",
 		"REBIRTH_TOKENS": "⚡ +{{tokens}} action token, on top of the inherited ones",
 		"REBIRTH_MONEY": "💰 +{{amount}} € inherited, left over after repaying the credits",
+		"REBIRTH_WEALTH": "🏆 Wealth from your previous life: {{amount}} {{unit}}, kept for the final score",
 		"OUT_PRISON_TITLE": "You are free!",
 		"OUT_PRISON_TEXT": "Your sentence is served — get back in the game",
 		"WAITING": "Waiting...",

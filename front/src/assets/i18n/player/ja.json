@@ -8,6 +8,7 @@
 		"GRANDCHILDREN_TAKE_OVER": "孫たちがあとを継ぎます！",
 		"REBIRTH_TOKENS": "⚡ 受け継いだトークンに加えてアクショントークン+{{tokens}}",
 		"REBIRTH_MONEY": "💰 クレジット返済後の残り +{{amount}} € を相続",
+		"REBIRTH_WEALTH": "🏆 前世の資産：{{amount}} {{unit}}（最終スコアに加算されます）",
 		"OUT_PRISON_TITLE": "自由だ！",
 		"OUT_PRISON_TEXT": "刑期を終えました — ゲームに戻りましょう",
 		"WAITING": "待機中...",

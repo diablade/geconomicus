@@ -39,11 +39,11 @@
 
 	<div class="fake-section">
 		<span class="fake-label">Tiers</span>
-		<button type="button" class="fake-btn" *ngFor="let tier of productionTiers" (click)="setSquares(tier.squares)">
-			{{ tier.icon }} {{ tier.squares }}
+		<button type="button" class="fake-btn" *ngFor="let target of tierTargets; let i = index" (click)="setWealth(target)">
+			{{ tierIcons[i] }} {{ target }}
 		</button>
-		<button type="button" class="fake-btn" (click)="addSquares(-1)">➖ 1</button>
-		<button type="button" class="fake-btn" (click)="addSquares(1)">➕ 1</button>
+		<button type="button" class="fake-btn" (click)="addWealth(-1)">➖ 1</button>
+		<button type="button" class="fake-btn" (click)="addWealth(1)">➕ 1</button>
 	</div>
 
 	<div class="fake-section">

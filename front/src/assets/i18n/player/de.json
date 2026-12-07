@@ -8,6 +8,7 @@
 		"GRANDCHILDREN_TAKE_OVER": "Deine Enkel übernehmen!",
 		"REBIRTH_TOKENS": "⚡ +{{tokens}} Aktionsjeton, zusätzlich zu den geerbten",
 		"REBIRTH_MONEY": "💰 +{{amount}} € geerbt, übrig nach Tilgung der Kredite",
+		"REBIRTH_WEALTH": "🏆 Vermögen aus deinem vorigen Leben: {{amount}} {{unit}}, zählt für die Endwertung",
 		"OUT_PRISON_TITLE": "Du bist frei!",
 		"OUT_PRISON_TEXT": "Deine Strafe ist abgesessen — zurück ins Spiel",
 		"WAITING": "Warte...",

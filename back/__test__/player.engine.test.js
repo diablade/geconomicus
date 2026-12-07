@@ -248,6 +248,24 @@ describe('PlayerEngine — reincarnate', () => {
 		expect(gameState.playersStates[2].squares).toBe(4);
 	});
 
+	it('in a debt game, carries the wealth left after seizure, less the coins handed down', () => {
+		const gameState = makeGameState({ typeMoney: GAME_TYPE.DEBT, credits: [makeCredit(0)] });
+
+		const result = PlayerEngine.reincarnate(makeEntry(gameState), 0);
+
+		expect(result.lastLifeWealth).toBe(15);
+		expect(gameState.playersStates[2].pastWealth).toBe(2);
+	});
+
+	it('in a June game, carries the whole wealth in DU, coins included', () => {
+		const gameState = makeGameState({ currentDU: 2 });
+
+		const result = PlayerEngine.reincarnate(makeEntry(gameState), 0);
+
+		expect(result.lastLifeWealth).toBe(12);
+		expect(gameState.playersStates[2].pastWealth).toBe(12);
+	});
+
 	it('gives only the starting tokens when inheritance is off', () => {
 		const gameState = makeGameState();
 		gameState.playersStates[0].actionTokens = 3;

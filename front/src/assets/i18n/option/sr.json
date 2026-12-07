@@ -68,8 +68,8 @@
 		"ACTIONS_TITLE": "Akcije",
 		"ACTIONS_ENABLED": "Akcije uključene",
 		"INHERIT_ACTION_TOKENS": "Prenesi žetone akcije pri smrti",
-		"PRODUCTION_TIERS": "Nivoi proizvodnje",
-		"PRODUCTION_TIERS_INFO": "Obojeni okvir oko ekrana igrača prema njegovim kvadratima: zelena 1, plava 3, ljubičasta 5, bronza 7, srebro 9, zlato 11.",
+		"PRODUCTION_TIERS": "Nivoi imovine",
+		"PRODUCTION_TIERS_INFO": "Obojeni okvir oko ekrana igrača prema njegovoj imovini (karte + novac, bez duga), zbirno kroz oba života, od zelene do zlatne.",
 		"STARTING_TOKENS": "Početni žetoni",
 		"COST": "Cena"
 	},

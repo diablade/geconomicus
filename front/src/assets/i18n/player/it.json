@@ -8,6 +8,7 @@
 		"GRANDCHILDREN_TAKE_OVER": "I tuoi nipoti prendono il testimone!",
 		"REBIRTH_TOKENS": "⚡ +{{tokens}} gettone azione, oltre a quelli ereditati",
 		"REBIRTH_MONEY": "💰 +{{amount}} € ereditati, rimasti dopo il rimborso dei crediti",
+		"REBIRTH_WEALTH": "🏆 Patrimonio della tua vita precedente: {{amount}} {{unit}}, conservato per il punteggio finale",
 		"OUT_PRISON_TITLE": "Sei libero!",
 		"OUT_PRISON_TEXT": "Hai scontato la pena, torna in gioco",
 		"WAITING": "In attesa...",

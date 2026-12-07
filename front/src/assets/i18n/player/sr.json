@@ -8,6 +8,7 @@
 		"GRANDCHILDREN_TAKE_OVER": "Tvoji unuci preuzimaju!",
 		"REBIRTH_TOKENS": "⚡ +{{tokens}} žeton akcije, pored nasleđenih",
 		"REBIRTH_MONEY": "💰 +{{amount}} € nasleđeno, preostalo posle otplate kredita",
+		"REBIRTH_WEALTH": "🏆 Imovina iz tvog prethodnog života: {{amount}} {{unit}}, čuva se za konačni rezultat",
 		"OUT_PRISON_TITLE": "Slobodan si!",
 		"OUT_PRISON_TEXT": "Odslužio si kaznu — vrati se u igru",
 		"WAITING": "Čekanje...",

@@ -68,8 +68,8 @@
 		"ACTIONS_TITLE": "Acciones",
 		"ACTIONS_ENABLED": "Acciones activadas",
 		"INHERIT_ACTION_TOKENS": "Heredar las fichas de acción al morir",
-		"PRODUCTION_TIERS": "Niveles de producción",
-		"PRODUCTION_TIERS_INFO": "Un marco de color alrededor de la pantalla del jugador según sus cuadrados: verde 1, azul 3, violeta 5, bronce 7, plata 9, oro 11.",
+		"PRODUCTION_TIERS": "Niveles de patrimonio",
+		"PRODUCTION_TIERS_INFO": "Un marco de color alrededor de la pantalla del jugador según su patrimonio (cartas + dinero, sin contar la deuda), acumulado de una vida a otra, del verde al oro.",
 		"STARTING_TOKENS": "Fichas iniciales",
 		"COST": "Coste"
 	},

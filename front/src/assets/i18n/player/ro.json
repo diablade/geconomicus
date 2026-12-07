@@ -8,6 +8,7 @@
 		"GRANDCHILDREN_TAKE_OVER": "Nepoții tăi preiau ștafeta!",
 		"REBIRTH_TOKENS": "⚡ +{{tokens}} jeton de acțiune, pe lângă cele moștenite",
 		"REBIRTH_MONEY": "💰 +{{amount}} € moșteniți, rămași după rambursarea creditelor",
+		"REBIRTH_WEALTH": "🏆 Patrimoniul vieții tale anterioare: {{amount}} {{unit}}, păstrat pentru scorul final",
 		"OUT_PRISON_TITLE": "Ești liber!",
 		"OUT_PRISON_TEXT": "Ți-ai ispășit pedeapsa, întoarce-te în joc",
 		"WAITING": "Așteptând...",

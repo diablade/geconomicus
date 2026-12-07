@@ -470,6 +470,8 @@ function cascadeProduction(gameState, rules, events, player, stats, round) {
  * @param {number} [options.encountersPerRound] - how many other players are met per round
  * @param {number} [options.animatorCreditsPerRound] - credit throughput, the debt bottleneck
  * @param {boolean} [options.logActions] - record the per-action log
+ * @param {(gameState: object, round: number) => void} [options.onRound] - called after every round with the
+ *        live state, for offline measurements the report does not carry (e.g. per-player wealth); must not mutate it
  * @returns {Promise<object>} totals, per-round samples, temperature and the action log
  */
 export async function runGame(options) {
@@ -482,6 +484,7 @@ export async function runGame(options) {
 		encountersPerRound = 1,
 		animatorCreditsPerRound = Infinity,
 		logActions = true,
+		onRound,
 	} = options;
 
 	const rules = defaultRules(ruleOverrides);
@@ -784,6 +787,7 @@ export async function runGame(options) {
 			}
 
 			stats.samples.push({ round, ...sampleState(gameState, need, livingOf(gameState)) });
+			onRound?.(gameState, round);
 		}
 
 		const living = livingOf(gameState);

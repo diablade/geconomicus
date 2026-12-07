@@ -28,6 +28,7 @@ import {
 } from '@geco/shared';
 import { BankService } from './bank.service';
 import { DeckService } from './deck.service';
+import { wealthOf } from '../rankTools';
 import { ThemesService } from '../themes.service';
 import { Router } from '@angular/router';
 import _ from 'lodash';
@@ -61,6 +62,8 @@ export class PlayerStateService {
 	rawCards$ = this.cardsSubject.asObservable();
 	private actionTokensSubject = new BehaviorSubject<number>(1);
 	actionTokens$ = this.actionTokensSubject.asObservable();
+	private pastWealthSubject = new BehaviorSubject<number>(0);
+	pastWealth$ = this.pastWealthSubject.asObservable();
 	private squaresSubject = new BehaviorSubject<number>(0);
 	squares$ = this.squaresSubject.asObservable();
 	private creditsSubject = new BehaviorSubject<Credit[]>([]);
@@ -99,6 +102,7 @@ export class PlayerStateService {
 		newPlayerStateIdx: number;
 		avatarIdx: number;
 		inheritedCoins?: number;
+		lastLifeWealth?: number;
 	}>();
 	reincarnation$ = this.reincarnationSubject.asObservable();
 	private productionRevealSubject = new Subject<{
@@ -235,6 +239,7 @@ export class PlayerStateService {
 				this.cardsSubject.next(data.playerState.cards);
 				this.actionTokensSubject.next(data.playerState.actionTokens ?? 1);
 				this.squaresSubject.next(data.playerState.squares ?? 0);
+				this.pastWealthSubject.next(data.playerState.pastWealth ?? 0);
 				this.firstCreditPendingSubject.next(
 					data.playerState.firstCreditAnswer === CREDIT_QUESTION_ANSWER.PENDING
 				);
@@ -1178,14 +1183,18 @@ export class PlayerStateService {
 		this.rulesSubject.next(bundle.rules);
 	}
 
-	/** Sets the demo board's square count, to preview each production tier. */
-	setFakeSquares(squares: number): void {
-		this.squaresSubject.next(Math.max(0, squares));
+	/** Sets the demo board's coins so its wealth lands on the given euros or DU, to preview each wealth tier. */
+	setFakeWealth(wealth: number): void {
+		const { typeMoney, currentDU } = this.gameStateSubject.getValue();
+		const cardsValue = wealthOf(0, this.cardsSubject.getValue(), typeMoney, currentDU);
+		this.coinsSubject.next(Math.max(0, (wealth - cardsValue) * (typeMoney === GAME_TYPE.JUNE ? currentDU : 1)));
 	}
 
-	/** Moves the demo board's square count up or down by delta, never below zero. */
-	addFakeSquares(delta: number): void {
-		this.setFakeSquares(this.squaresSubject.getValue() + delta);
+	/** Moves the demo board's wealth up or down by delta euros or DU, never below zero coins. */
+	addFakeWealth(delta: number): void {
+		const { typeMoney, currentDU } = this.gameStateSubject.getValue();
+		const unit = typeMoney === GAME_TYPE.JUNE ? currentDU : 1;
+		this.coinsSubject.next(Math.max(0, this.coinsSubject.getValue() + delta * unit));
 	}
 
 	setFakeCreditRemaining(remainingTime: number): void {

@@ -10,6 +10,7 @@ import { I18nService } from '../services/i18n.service';
 import { SnackbarService } from '../services/snackbar.service';
 import { ThemesService } from '../services/themes.service';
 import { PlayerStateService } from '../services/api/player-state.service';
+import { tiersFor } from '../services/rankTools';
 import { OverlayConfig, tradeOverlay } from '../components/overlay/overlay.component';
 import { InformationDialogComponent } from '../dialogs/information-dialog/information-dialog.component';
 import { Recipe } from '../models/recipe';
@@ -22,6 +23,7 @@ import {
 	makeFakeProducedCard,
 	makeFakeLetter,
 	FAKE_PROD_WEIGHT,
+	PRICES,
 } from './fake-data';
 
 @Component({
@@ -44,15 +46,7 @@ export class FakePlayerPanelComponent {
 
 	readonly soundKeys = SOUND_KEYS;
 	readonly hapticTiers = HAPTIC_TIERS;
-	readonly productionTiers = [
-		{ squares: 0, icon: '⬜' },
-		{ squares: 1, icon: '🟢' },
-		{ squares: 3, icon: '🔵' },
-		{ squares: 5, icon: '🟣' },
-		{ squares: 7, icon: '🥉' },
-		{ squares: 9, icon: '🥈' },
-		{ squares: 11, icon: '🥇' },
-	];
+	readonly tierIcons = ['⬜', '🟢', '🔵', '🟣', '🥉', '🥈', '🥇'];
 	open = false;
 	isJune = false;
 	autoSeizure = false;
@@ -104,8 +98,7 @@ export class FakePlayerPanelComponent {
 	}
 
 	private reload(): void {
-		const typeMoney = this.isJune ? GAME_TYPE.JUNE : GAME_TYPE.DEBT;
-		this.playerStateService.loadFake(makeFakeBundle(typeMoney, this.autoSeizure));
+		this.playerStateService.loadFake(makeFakeBundle(this.typeMoney, this.autoSeizure));
 	}
 
 	private applyTheme(): void {
@@ -114,6 +107,7 @@ export class FakePlayerPanelComponent {
 	}
 
 	// ── Overlay tests (all 4s, dismissable) ───────────────────────────────────
+	/** Plays the death-then-rebirth overlay, with a sample wealth carried over from the previous life. */
 	testReincarnate(): void {
 		this.overlayConfig = {
 			phases: [
@@ -127,7 +121,17 @@ export class FakePlayerPanelComponent {
 				},
 				{
 					icon: '👶',
-					text: 'PLAYER.GO_TO_SECOND_LIFE',
+					title: 'PLAYER.GO_TO_SECOND_LIFE',
+					lines: [
+						{ key: 'PLAYER.GRANDCHILDREN_TAKE_OVER' },
+						{
+							key: 'PLAYER.REBIRTH_WEALTH',
+							params: {
+								amount: this.isJune ? 28.2 : 3,
+								unit: this.i18nService.instant(this.isJune ? 'CURRENCY.DU' : 'CURRENCY.EURO'),
+							},
+						},
+					],
 					bg: 'reincarnate-rebirth',
 					sound: 'angel',
 					durationMs: this.TEST_MS,
@@ -260,14 +264,24 @@ export class FakePlayerPanelComponent {
 		};
 	}
 
-	/** Jumps the demo board to a square count, to preview the matching production tier. */
-	setSquares(squares: number): void {
-		this.playerStateService.setFakeSquares(squares);
+	/** Returns the demo board's money type. */
+	private get typeMoney(): string {
+		return this.isJune ? GAME_TYPE.JUNE : GAME_TYPE.DEBT;
 	}
 
-	/** Adds or removes squares on the demo board, to step through the tiers one at a time. */
-	addSquares(delta: number): void {
-		this.playerStateService.addFakeSquares(delta);
+	/** Returns the wealth to jump to for each tier preview of the current money type, starting from zero. */
+	get tierTargets(): number[] {
+		return [0, ...tiersFor(PRICES[this.typeMoney][0])];
+	}
+
+	/** Jumps the demo board to a wealth, to preview the matching tier. */
+	setWealth(wealth: number): void {
+		this.playerStateService.setFakeWealth(wealth);
+	}
+
+	/** Adds or removes one euro or DU of wealth on the demo board, to step through the tiers. */
+	addWealth(delta: number): void {
+		this.playerStateService.addFakeWealth(delta);
 	}
 
 	setCreditRemaining(seconds: number): void {
@@ -296,7 +310,7 @@ export class FakePlayerPanelComponent {
 	}
 
 	toggleProdGroup(): void {
-		this.showProdGroup = this.showProdGroup ? null : makeFakeProductionGroup();
+		this.showProdGroup = this.showProdGroup ? null : makeFakeProductionGroup(this.typeMoney);
 	}
 
 	toggleWheel(): void {
@@ -304,12 +318,12 @@ export class FakePlayerPanelComponent {
 	}
 
 	triggerProduction(): void {
-		if (!this.showProdGroup) this.showProdGroup = makeFakeProductionGroup();
+		if (!this.showProdGroup) this.showProdGroup = makeFakeProductionGroup(this.typeMoney);
 		this.playerStateService.triggerFakeProduction(
 			makeFakeLetter(),
 			FAKE_PROD_WEIGHT,
-			makeFakeProducedCard(),
-			makeFakeProductionGroup().cards
+			makeFakeProducedCard(this.typeMoney),
+			makeFakeProductionGroup(this.typeMoney).cards
 		);
 	}
 

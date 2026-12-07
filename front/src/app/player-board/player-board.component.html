@@ -48,8 +48,8 @@
 		<div
 			*ngIf="vm.rules.productionTiers !== false"
 			class="tier-frame"
-			[ngClass]="'tier-' + tierOf(vm.squares)"
-			[@tierUp]="tierOf(vm.squares)"></div>
+			[ngClass]="'tier-' + vm.rank.tier"
+			[@tierUp]="vm.rank.tier"></div>
 		<!-- Title bar -->
 		<!-- Portrait: avatar left, coins right -->
 		<!-- Landscape: coins top, avatar bottom -->
@@ -90,20 +90,21 @@
 					<div
 						class="tier-chip"
 						*ngIf="vm.rules.productionTiers !== false"
-						[ngClass]="'tier-' + tierOf(vm.squares)"
-						[class.label-left]="tierProgressOf(vm.squares) >= 50"
-						[style.--tier-progress]="tierProgressOf(vm.squares) / 100">
+						[ngClass]="'tier-' + vm.rank.tier"
+						[class.label-left]="vm.rank.progress >= 50"
+						[style.--tier-progress]="vm.rank.progress / 100">
 						<div class="tier-chip-body">
 							<span class="tier-chip-fill"></span>
 							<span
-								*ngFor="let mark of tierMarks"
+								*ngFor="let mark of vm.rank.marks"
 								class="tier-chip-mark"
-								[class.reached]="vm.squares >= mark"
-								[style.--tier-mark]="mark / tierMax"></span>
+								[class.reached]="vm.rank.wealth >= mark"
+								[style.--tier-mark]="mark / vm.rank.max"></span>
 							<span class="tier-chip-label">
-								<mat-icon>factory</mat-icon>
-								<b>{{ vm.squares }}</b>
-								<span class="tier-chip-goal" *ngIf="nextTierOf(vm.squares) as next">/{{ next.at }}</span>
+								<mat-icon>emoji_events</mat-icon>
+								<b>{{ vm.rank.wealth | number: '1.0-1' }}</b>
+								<span class="tier-chip-goal" *ngIf="vm.rank.next as next">/{{ next }}</span>
+								<span class="tier-chip-goal">{{ (vm.gameState.typeMoney === DEBT ? 'CURRENCY.EURO' : 'CURRENCY.DU') | translate }}</span>
 							</span>
 						</div>
 						<span class="tier-chip-medal"><mat-icon>military_tech</mat-icon></span>
@@ -155,14 +156,6 @@
 					(click)="togglePanel('credit')">
 					<ng-container *ngTemplateOutlet="creditBtnFace"></ng-container>
 				</button>
-			</div>
-			<!-- Auto-bank: persistent current-rate chip beside the credit button -->
-			<div
-				*ngIf="vm.gameState.typeMoney === DEBT && vm.rules.autoBank && vm.rate"
-				[class.flex-reverse-column]="!isLandscape"
-				class="rate-chip box-shadowed">
-				{{ vm.rate.amount }}/{{ vm.rate.interest }}
-				<span class="rate-pct">{{ vm.rate.pct * 100 | number: '1.0-0' }}%</span>
 			</div>
 		</div>
 		<ng-template #creditBtnFace>

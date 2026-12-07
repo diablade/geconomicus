@@ -63,8 +63,8 @@ const _afterDeath = async (entry, playerStateIdx, death) => {
 };
 
 /** Move the player's device onto the new Life and refresh the animator's cockpit. */
-const _afterReincarnation = (gameStateId, avatarIdx, oldPlayerStateIdx, newPlayerStateIdx, inheritedCoins) => {
-	const payload = { avatarIdx, oldPlayerStateIdx, newPlayerStateIdx, inheritedCoins };
+const _afterReincarnation = (gameStateId, avatarIdx, oldPlayerStateIdx, newPlayerStateIdx, inheritedCoins, lastLifeWealth) => {
+	const payload = { avatarIdx, oldPlayerStateIdx, newPlayerStateIdx, inheritedCoins, lastLifeWealth };
 	socket.emitTo(ROOMS.playerState(gameStateId, oldPlayerStateIdx), IO.PLAYER.REINCARNATED, payload);
 	socket.emitTo(ROOMS.gameStateMaster(gameStateId), IO.PLAYER.REINCARNATED, payload);
 };
@@ -79,7 +79,14 @@ const _reincarnate = async (entry, avatarIdx) => {
 	}
 
 	await _afterDeath(entry, result.oldPlayerStateIdx, result.death);
-	_afterReincarnation(gameStateId, avatarIdx, result.oldPlayerStateIdx, result.newPlayerStateIdx, result.inheritedCoins);
+	_afterReincarnation(
+		gameStateId,
+		avatarIdx,
+		result.oldPlayerStateIdx,
+		result.newPlayerStateIdx,
+		result.inheritedCoins,
+		result.lastLifeWealth
+	);
 
 	return { oldPlayerStateIdx: result.oldPlayerStateIdx, newPlayerStateIdx: result.newPlayerStateIdx };
 };
@@ -184,7 +191,8 @@ PlayerStateService.forceDeath = async (gameStateId, playerStateIdx) => {
 			result.avatarIdx,
 			result.oldPlayerStateIdx,
 			result.newPlayerStateIdx,
-			result.inheritedCoins
+			result.inheritedCoins,
+			result.lastLifeWealth
 		);
 		_resetDeathInterval(entry.gameState, gameStateId);
 		return {

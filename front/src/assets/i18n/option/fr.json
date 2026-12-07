@@ -68,8 +68,8 @@
 		"ACTIONS_TITLE": "Actions",
 		"ACTIONS_ENABLED": "Actions activées",
 		"INHERIT_ACTION_TOKENS": "Transmettre les jetons d'action à la mort",
-		"PRODUCTION_TIERS": "Paliers de production",
-		"PRODUCTION_TIERS_INFO": "Un cadre de couleur autour de l'écran du joueur selon ses carrés : vert 1, bleu 3, violet 5, bronze 7, argent 9, or 11.",
+		"PRODUCTION_TIERS": "Paliers de patrimoine",
+		"PRODUCTION_TIERS_INFO": "Un cadre de couleur autour de l’écran du joueur selon son patrimoine (cartes + monnaie, dette non comptée), cumulé d’une vie à l’autre, du vert à l’or.",
 		"STARTING_TOKENS": "Jetons de départ",
 		"COST": "Coût"
 	},

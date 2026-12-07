@@ -25,6 +25,14 @@ const findLife = (gameState, playerStateIdx) => {
  */
 PlayerEngine.openingCardUnits = (entry) => entry.rules.distribInitCards;
 
+/** Expresses coins in the game's wealth unit: euros as they are in a debt game, DU in a June game. */
+const moneyValue = (gameState, coins) =>
+	gameState.typeMoney === GAME_TYPE.JUNE ? (gameState.currentDU ? coins / gameState.currentDU : 0) : coins;
+
+/** A Life's wealth, its money plus the price of every card it holds, in euros or DU: the measure the player board ranks on. */
+PlayerEngine.wealthOf = (gameState, player) =>
+	moneyValue(gameState, player.coins) + player.cards.reduce((sum, card) => sum + (card.price ?? 0), 0);
+
 /** What a card costs right now — June prices scale with the DU, debt prices are absolute. */
 PlayerEngine.priceOfCard = (entry, card) => {
 	const { gameState } = entry;
@@ -131,7 +139,11 @@ PlayerEngine.endLife = (entry, player) => {
 };
 
 /**
- * End an avatar's current Life and open a fresh one for the same avatar, which keeps the squares produced so far and gets the starting tokens plus, unless the rules turn inheritance off, the old Life's tokens and, in a debt game, the coins left once its credits are seized.
+ * End an avatar's current Life and open a fresh one for the same avatar, which keeps the squares produced so far and the wealth of its past Lives, and gets the starting tokens plus, unless the rules turn inheritance off, the old Life's tokens and, in a debt game, the coins left once its credits are seized.
+ *
+ * `lastLifeWealth` is the old Life's wealth once its credits are seized. It moves into the new
+ * Life's `pastWealth` minus the coins handed down, since those now sit in the new Life's purse and
+ * would otherwise count twice on the rank.
  *
  * Returns null when the avatar has no living Life, which is how a death scheduled against an
  * already-terminal avatar becomes a no-op rather than an error.
@@ -139,7 +151,7 @@ PlayerEngine.endLife = (entry, player) => {
  * @param {{gameState: object, rules: object, events: object[]}} entry
  * @param {number} avatarIdx
  * @returns {{oldPlayerStateIdx: number, newPlayerStateIdx: number, newCards: object[], newLife: object,
- *            inheritedCoins: number, wasInPrison: boolean, death: object}|null}
+ *            inheritedCoins: number, lastLifeWealth: number, wasInPrison: boolean, death: object}|null}
  */
 PlayerEngine.reincarnate = (entry, avatarIdx) => {
 	const { gameState, rules, events } = entry;
@@ -148,6 +160,7 @@ PlayerEngine.reincarnate = (entry, avatarIdx) => {
 
 	const oldPlayerStateIdx = current.idx;
 	const death = PlayerEngine.endLife(entry, current);
+	const lastLifeWealth = Number(PlayerEngine.wealthOf(gameState, current).toFixed(2));
 	const inheritedCoins = gameState.typeMoney === GAME_TYPE.DEBT && rules.inheritMoney !== false ? current.coins : 0;
 	current.coins = Number((current.coins - inheritedCoins).toFixed(2));
 
@@ -162,6 +175,7 @@ PlayerEngine.reincarnate = (entry, avatarIdx) => {
 		cards: newCards,
 		actionTokens: (rules.inheritActionTokens === false ? 0 : current.actionTokens ?? 0) + (rules.startingTokens ?? 1),
 		squares: current.squares ?? 0,
+		pastWealth: Number(((current.pastWealth ?? 0) + lastLifeWealth - moneyValue(gameState, inheritedCoins)).toFixed(2)),
 	};
 	gameState.playersStates.push(newLife);
 
@@ -180,6 +194,7 @@ PlayerEngine.reincarnate = (entry, avatarIdx) => {
 		newCards,
 		newLife,
 		inheritedCoins,
+		lastLifeWealth,
 		wasInPrison: death.wasInPrison,
 		death,
 	};
@@ -243,6 +258,7 @@ PlayerEngine.forceDeath = (entry, playerStateIdx) => {
 		oldPlayerStateIdx: result.oldPlayerStateIdx,
 		newPlayerStateIdx: result.newPlayerStateIdx,
 		inheritedCoins: result.inheritedCoins,
+		lastLifeWealth: result.lastLifeWealth,
 	};
 };
 
