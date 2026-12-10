@@ -5,13 +5,17 @@
 		"NEXT": "Sekva",
 		"FINISH": "Finita",
 		"GO_TO": "Iri al la bildo {{n}}",
+		"ROUNDS": {
+			"TITLE": "La celo de la ludo",
+			"DESC": "Géconomicus estas <b>ekonomia simulado</b> ludata en <b>du raŭndoj</b>:<ul><li>🏦 unu raŭndo per <b>ŝuldo-mono</b>: la mono estas kreata per bankaj kreditoj</li><li>🌱 unu raŭndo per <b>libera mono</b>: la mono estas kreata kaj egale dividata inter ĉiuj ludantoj</li></ul>Samaj kartoj, samaj reguloj: nur la mono ŝanĝiĝas. La celo de la ludo estas <b>senti la diferencon</b> inter tiuj du monoj."
+		},
 		"CARDS": {
 			"TITLE": "La rimedaj kartoj",
 			"DESC": "Ĉiu karto reprezentas rimedon:<table class=\"cards-table\"><tr><td>🟥</td><td><b>Nutraĵo</b></td><td>nivelo 1</td><td>=>💰</td></tr><tr><td>🟨</td><td><b>Scio</b></td><td>nivelo 2</td><td>=>💰💰</td></tr><tr><td>🟩</td><td><b>Energio</b></td><td>nivelo 3</td><td>=>💰💰💰</td></tr><tr><td>🟦</td><td><b>Teknologio</b></td><td>nivelo 4</td><td>=>💰💰💰💰</td></tr></table>Ĉiu karta familio portas literon (A, B, C…).<br><b>Via riĉeco = viaj moneroj + la valoro de viaj kartoj.</b>"
 		},
 		"WEALTH": {
-			"TITLE": "La celo",
-			"DESC": "La celo: esti la plej <b>riĉa</b> antaŭ la fino de la partio (moneroj + valoro de la kartoj). Por tio:<ul><li><b>Produktu</b>: kolektu kvadratojn de identaj kartoj por produkti karton de pli alta valoro</li><li><b>Aĉetu</b> la kartojn, kiuj mankas al vi, de la aliaj ludantoj per via mono</li><li><b>Vendu</b> la kartojn, kiuj ne utilas al vi por fari kvadratojn, por akiri monon</li></ul>Kiel produkti, aĉeti kaj vendi? Vidu la sekvajn paŝojn."
+			"TITLE": "Via celo",
+			"DESC": "Via celo: esti la plej <b>riĉa</b> antaŭ la fino de la partio (moneroj + valoro de la kartoj). Por tio:<ul><li><b>Produktu</b>: kolektu kvadratojn de identaj kartoj por produkti karton de pli alta valoro</li><li><b>Aĉetu</b> la kartojn, kiuj mankas al vi, de la aliaj ludantoj per via mono</li><li><b>Vendu</b> la kartojn, kiuj ne utilas al vi por fari kvadratojn, por akiri monon</li></ul>Kiel produkti, aĉeti kaj vendi? Vidu la sekvajn paŝojn."
 		},
 		"ACQUIRE": {
 			"TITLE": "Aĉeti / vendi",

@@ -5,13 +5,17 @@
 		"NEXT": "Next",
 		"FINISH": "Done",
 		"GO_TO": "Go to slide {{n}}",
+		"ROUNDS": {
+			"TITLE": "The aim of the game",
+			"DESC": "Géconomicus is an <b>economic simulation</b> played in <b>two rounds</b>:<ul><li>🏦 one round in <b>debt money</b>: money is created by bank loans</li><li>🌱 one round in <b>free money</b>: money is created and shared equally among all players</li></ul>Same cards, same rules: only the money changes. The aim of the game is to <b>feel the difference</b> between these two currencies."
+		},
 		"CARDS": {
 			"TITLE": "Resource cards",
 			"DESC": "Each card represents a resource:<table class=\"cards-table\"><tr><td>🟥</td><td><b>Food</b></td><td>level 1</td><td>=>💰</td></tr><tr><td>🟨</td><td><b>Knowledge</b></td><td>level 2</td><td>=>💰💰</td></tr><tr><td>🟩</td><td><b>Energy</b></td><td>level 3</td><td>=>💰💰💰</td></tr><tr><td>🟦</td><td><b>Technology</b></td><td>level 4</td><td>=>💰💰💰💰</td></tr></table>Each card family has a letter (A, B, C…).<br><b>Your wealth = your coins + the value of your cards.</b>"
 		},
 		"WEALTH": {
-			"TITLE": "The goal",
-			"DESC": "The goal: be the <b>richest</b> before the end of the game (coins + card value). To do so:<ul><li><b>Produce</b>: collect squares of identical cards to produce a card of higher value</li><li><b>Buy</b> the cards you are missing from other players with your money</li><li><b>Sell</b> the cards you don't need for your squares to get money</li></ul>How to produce, buy and sell? See the next steps."
+			"TITLE": "Your goal",
+			"DESC": "Your goal: be the <b>richest</b> before the end of the game (coins + card value). To do so:<ul><li><b>Produce</b>: collect squares of identical cards to produce a card of higher value</li><li><b>Buy</b> the cards you are missing from other players with your money</li><li><b>Sell</b> the cards you don't need for your squares to get money</li></ul>How to produce, buy and sell? See the next steps."
 		},
 		"ACQUIRE": {
 			"TITLE": "Buy / sell",

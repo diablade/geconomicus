@@ -5,13 +5,17 @@
 		"NEXT": "Dalje",
 		"FINISH": "Završeno",
 		"GO_TO": "Idi na slajd {{n}}",
+		"ROUNDS": {
+			"TITLE": "Smisao igre",
+			"DESC": "Géconomicus je <b>simulacija ekonomije</b> koja se igra u <b>dve runde</b>:<ul><li>🏦 jedna runda u <b>dužničkom novcu</b>: novac nastaje kroz bankarske kredite</li><li>🌱 jedna runda u <b>slobodnom novcu</b>: novac se stvara i deli na jednake delove svim igračima</li></ul>Iste karte, ista pravila: menja se samo novac. Smisao igre je da <b>osetiš razliku</b> između ove dve valute."
+		},
 		"CARDS": {
 			"TITLE": "Karte resursa",
 			"DESC": "Svaka karta predstavlja resurs:<table class=\"cards-table\"><tr><td>🟥</td><td><b>Hrana</b></td><td>nivo 1</td><td>=>💰</td></tr><tr><td>🟨</td><td><b>Znanje</b></td><td>nivo 2</td><td>=>💰💰</td></tr><tr><td>🟩</td><td><b>Energija</b></td><td>nivo 3</td><td>=>💰💰💰</td></tr><tr><td>🟦</td><td><b>Tehnologija</b></td><td>nivo 4</td><td>=>💰💰💰💰</td></tr></table>Svaka porodica karata nosi slovo (A, B, C…).<br><b>Tvoje bogatstvo = tvoji novčići + vrednost tvojih karata.</b>"
 		},
 		"WEALTH": {
-			"TITLE": "Cilj",
-			"DESC": "Cilj: biti <b>najbogatiji</b> pre kraja igre (novčići + vrednost karata). Za to:<ul><li><b>Proizvodi</b>: skupljaj kvadrate identičnih karata da bi proizveo kartu veće vrednosti</li><li><b>Kupuj</b> od drugih igrača, svojim novcem, karte koje ti nedostaju</li><li><b>Prodaj</b> karte koje ti ne trebaju za kvadrate, da bi dobio novac</li></ul>Kako proizvoditi, kupovati i prodavati? Pogledaj sledeće korake."
+			"TITLE": "Tvoj cilj",
+			"DESC": "Tvoj cilj: biti <b>najbogatiji</b> pre kraja igre (novčići + vrednost karata). Za to:<ul><li><b>Proizvodi</b>: skupljaj kvadrate identičnih karata da bi proizveo kartu veće vrednosti</li><li><b>Kupuj</b> od drugih igrača, svojim novcem, karte koje ti nedostaju</li><li><b>Prodaj</b> karte koje ti ne trebaju za kvadrate, da bi dobio novac</li></ul>Kako proizvoditi, kupovati i prodavati? Pogledaj sledeće korake."
 		},
 		"ACQUIRE": {
 			"TITLE": "Kupi / prodaj",

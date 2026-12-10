@@ -5,13 +5,17 @@
 		"NEXT": "Siguiente",
 		"FINISH": "Terminado",
 		"GO_TO": "Ir a la diapositiva {{n}}",
+		"ROUNDS": {
+			"TITLE": "El propósito del juego",
+			"DESC": "Géconomicus es una <b>simulación económica</b> que se juega en <b>dos mangas</b>:<ul><li>🏦 una manga en <b>moneda deuda</b>: el dinero se crea con los créditos del banco</li><li>🌱 una manga en <b>moneda libre</b>: el dinero se crea y se reparte a partes iguales entre todos los jugadores</li></ul>Mismas cartas, mismas reglas: solo cambia la moneda. El propósito del juego es <b>sentir la diferencia</b> entre estas dos monedas."
+		},
 		"CARDS": {
 			"TITLE": "Las cartas de recursos",
 			"DESC": "Cada carta representa un recurso:<table class=\"cards-table\"><tr><td>🟥</td><td><b>Alimentación</b></td><td>nivel 1</td><td>=>💰</td></tr><tr><td>🟨</td><td><b>Conocimiento</b></td><td>nivel 2</td><td>=>💰💰</td></tr><tr><td>🟩</td><td><b>Energía</b></td><td>nivel 3</td><td>=>💰💰💰</td></tr><tr><td>🟦</td><td><b>Tecnología</b></td><td>nivel 4</td><td>=>💰💰💰💰</td></tr></table>Cada familia de cartas lleva una letra (A, B, C…).<br><b>Tu riqueza = tus monedas + el valor de tus cartas.</b>"
 		},
 		"WEALTH": {
-			"TITLE": "El objetivo",
-			"DESC": "El objetivo: ser el más <b>rico</b> antes del final de la partida (monedas + valor de las cartas). Para ello:<ul><li><b>Produce</b>: reúne cuadrados de cartas idénticas para producir una carta de mayor valor</li><li><b>Compra</b> a los demás jugadores, con tu dinero, las cartas que te faltan</li><li><b>Vende</b> las cartas que no te sirven para hacer cuadrados, para obtener dinero</li></ul>¿Cómo producir, comprar y vender? Mira los pasos siguientes."
+			"TITLE": "Tu objetivo",
+			"DESC": "Tu objetivo: ser el más <b>rico</b> antes del final de la partida (monedas + valor de las cartas). Para ello:<ul><li><b>Produce</b>: reúne cuadrados de cartas idénticas para producir una carta de mayor valor</li><li><b>Compra</b> a los demás jugadores, con tu dinero, las cartas que te faltan</li><li><b>Vende</b> las cartas que no te sirven para hacer cuadrados, para obtener dinero</li></ul>¿Cómo producir, comprar y vender? Mira los pasos siguientes."
 		},
 		"ACQUIRE": {
 			"TITLE": "Comprar / vender",

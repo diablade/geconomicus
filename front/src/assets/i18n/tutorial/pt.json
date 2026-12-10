@@ -5,13 +5,17 @@
 		"NEXT": "Próximo",
 		"FINISH": "Concluído",
 		"GO_TO": "Ir para o slide {{n}}",
+		"ROUNDS": {
+			"TITLE": "O propósito do jogo",
+			"DESC": "Géconomicus é uma <b>simulação econômica</b> jogada em <b>duas rodadas</b>:<ul><li>🏦 uma rodada em <b>moeda dívida</b>: o dinheiro é criado pelos empréstimos do banco</li><li>🌱 uma rodada em <b>moeda livre</b>: o dinheiro é criado e dividido igualmente entre todos os jogadores</li></ul>Mesmas cartas, mesmas regras: só muda a moeda. O propósito do jogo é <b>sentir a diferença</b> entre essas duas moedas."
+		},
 		"CARDS": {
 			"TITLE": "As cartas de recursos",
 			"DESC": "Cada carta representa um recurso:<table class=\"cards-table\"><tr><td>🟥</td><td><b>Alimentação</b></td><td>nível 1</td><td>=>💰</td></tr><tr><td>🟨</td><td><b>Saber</b></td><td>nível 2</td><td>=>💰💰</td></tr><tr><td>🟩</td><td><b>Energia</b></td><td>nível 3</td><td>=>💰💰💰</td></tr><tr><td>🟦</td><td><b>Tecnologia</b></td><td>nível 4</td><td>=>💰💰💰💰</td></tr></table>Cada família de cartas tem uma letra (A, B, C…).<br><b>Sua riqueza = suas moedas + o valor das suas cartas.</b>"
 		},
 		"WEALTH": {
-			"TITLE": "O objetivo",
-			"DESC": "O objetivo: ser o mais <b>rico</b> antes do fim da partida (moedas + valor das cartas). Para isso:<ul><li><b>Produza</b>: junte quadrados de cartas idênticas para produzir uma carta de valor maior</li><li><b>Compre</b> dos outros jogadores, com o seu dinheiro, as cartas que faltam</li><li><b>Venda</b> as cartas que não servem para fazer quadrados, para obter dinheiro</li></ul>Como produzir, comprar e vender? Veja os próximos passos."
+			"TITLE": "Seu objetivo",
+			"DESC": "Seu objetivo: ser o mais <b>rico</b> antes do fim da partida (moedas + valor das cartas). Para isso:<ul><li><b>Produza</b>: junte quadrados de cartas idênticas para produzir uma carta de valor maior</li><li><b>Compre</b> dos outros jogadores, com o seu dinheiro, as cartas que faltam</li><li><b>Venda</b> as cartas que não servem para fazer quadrados, para obter dinheiro</li></ul>Como produzir, comprar e vender? Veja os próximos passos."
 		},
 		"ACQUIRE": {
 			"TITLE": "Comprar / vender",

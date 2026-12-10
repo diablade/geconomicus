@@ -5,13 +5,17 @@
 		"NEXT": "Avanti",
 		"FINISH": "Fatto",
 		"GO_TO": "Vai alla diapositiva {{n}}",
+		"ROUNDS": {
+			"TITLE": "Lo scopo del gioco",
+			"DESC": "Géconomicus è una <b>simulazione economica</b> che si gioca in <b>due manche</b>:<ul><li>🏦 una manche in <b>moneta debito</b>: il denaro è creato dai prestiti della banca</li><li>🌱 una manche in <b>moneta libera</b>: il denaro è creato e condiviso in parti uguali tra tutti i giocatori</li></ul>Stesse carte, stesse regole: cambia solo la moneta. Lo scopo del gioco è <b>sentire la differenza</b> tra queste due monete."
+		},
 		"CARDS": {
 			"TITLE": "Le carte risorsa",
 			"DESC": "Ogni carta rappresenta una risorsa:<table class=\"cards-table\"><tr><td>🟥</td><td><b>Alimentazione</b></td><td>livello 1</td><td>=>💰</td></tr><tr><td>🟨</td><td><b>Sapere</b></td><td>livello 2</td><td>=>💰💰</td></tr><tr><td>🟩</td><td><b>Energia</b></td><td>livello 3</td><td>=>💰💰💰</td></tr><tr><td>🟦</td><td><b>Tecnologia</b></td><td>livello 4</td><td>=>💰💰💰💰</td></tr></table>Ogni famiglia di carte porta una lettera (A, B, C…).<br><b>La tua ricchezza = le tue monete + il valore delle tue carte.</b>"
 		},
 		"WEALTH": {
-			"TITLE": "L'obiettivo",
-			"DESC": "Lo scopo: essere il più <b>ricco</b> prima della fine della partita (monete + valore delle carte). Per farlo:<ul><li><b>Produci</b>: raccogli quadrati di carte identiche per produrre una carta di valore superiore</li><li><b>Compra</b> dagli altri giocatori, con i tuoi soldi, le carte che ti mancano</li><li><b>Vendi</b> le carte che non ti servono per fare quadrati, per ottenere soldi</li></ul>Come produrre, comprare e vendere? Vedi i passaggi successivi."
+			"TITLE": "Il tuo obiettivo",
+			"DESC": "Il tuo scopo: essere il più <b>ricco</b> prima della fine della partita (monete + valore delle carte). Per farlo:<ul><li><b>Produci</b>: raccogli quadrati di carte identiche per produrre una carta di valore superiore</li><li><b>Compra</b> dagli altri giocatori, con i tuoi soldi, le carte che ti mancano</li><li><b>Vendi</b> le carte che non ti servono per fare quadrati, per ottenere soldi</li></ul>Come produrre, comprare e vendere? Vedi i passaggi successivi."
 		},
 		"ACQUIRE": {
 			"TITLE": "Comprare / vendere",

@@ -5,13 +5,17 @@
 		"NEXT": "Suivant",
 		"FINISH": "Terminé",
 		"GO_TO": "Aller à la diapo {{n}}",
+		"ROUNDS": {
+			"TITLE": "Le but du jeu",
+			"DESC": "Géconomicus est une <b>simulation d'économie</b> qui se joue en <b>deux manches</b> :<ul><li>🏦 une manche en <b>monnaie dette</b> : l'argent est créé par les crédits de la banque</li><li>🌱 une manche en <b>monnaie libre</b> : l'argent est créé et partagé à parts égales entre tous les joueurs</li></ul>Mêmes cartes, mêmes règles : seule la monnaie change. Le but du jeu est de <b>ressentir la différence</b> entre ces deux monnaies."
+		},
 		"CARDS": {
 			"TITLE": "Les cartes ressources",
 			"DESC": "Chaque carte représente une ressource :<table class=\"cards-table\"><tr><td>🟥</td><td><b>Alimentation</b></td><td>niveau 1</td><td>=>💰</td></tr><tr><td>🟨</td><td><b>Savoir</b></td><td>niveau 2</td><td>=>\uD83D\uDCB0\uD83D\uDCB0</td></tr><tr><td>🟩</td><td><b>Énergie</b></td><td>niveau 3</td><td>=>\uD83D\uDCB0\uD83D\uDCB0\uD83D\uDCB0</td></tr><tr><td>🟦</td><td><b>Technologie</b></td><td>niveau 4</td><td>=>\uD83D\uDCB0\uD83D\uDCB0\uD83D\uDCB0\uD83D\uDCB0</td></tr></table>Chaque famille de cartes porte une lettre (A, B, C…).<br><b>Votre richesse = vos pièces + la valeur de vos cartes.</b>"
 		},
 		"WEALTH": {
-			"TITLE": "L'objectif",
-			"DESC": "Le but : être le plus <b>riche</b> avant la fin de la partie (pièces + valeur des cartes). Pour ça :<ul><li><b>Produisez</b> : collectez des carrés de cartes identiques pour produire une carte de valeur supérieur</li><li><b>Achetez</b> les cartes qui vous manquent auprès des autres joueurs avec votre argent</li><li><b>Vendez</b> les cartes qui ne vous servent pas à faire des carrés pour obtenir de l'argent</li></ul>Comment produire, acheter et vendre ? Voir les étapes suivantes."
+			"TITLE": "Votre objectif",
+			"DESC": "Votre but : être le plus <b>riche</b> avant la fin de la partie (pièces + valeur des cartes). Pour ça :<ul><li><b>Produisez</b> : collectez des carrés de cartes identiques pour produire une carte de valeur supérieur</li><li><b>Achetez</b> les cartes qui vous manquent auprès des autres joueurs avec votre argent</li><li><b>Vendez</b> les cartes qui ne vous servent pas à faire des carrés pour obtenir de l'argent</li></ul>Comment produire, acheter et vendre ? Voir les étapes suivantes."
 		},
 		"ACQUIRE": {
 			"TITLE": "Acheter / vendre",

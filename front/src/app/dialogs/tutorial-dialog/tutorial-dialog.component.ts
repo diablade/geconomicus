@@ -11,6 +11,12 @@ export interface TutorialSlide {
 
 const TUTORIAL_SLIDES: TutorialSlide[] = [
 	{
+		icon: '🪙',
+		title: 'TUTORIAL.ROUNDS.TITLE',
+		description: 'TUTORIAL.ROUNDS.DESC',
+		videoSrc: 'assets/tutorial/00-rounds.svg',
+	},
+	{
 		icon: '🃏',
 		title: 'TUTORIAL.CARDS.TITLE',
 		description: 'TUTORIAL.CARDS.DESC',
@@ -98,7 +104,7 @@ export class TutorialDialogComponent implements AfterViewInit {
 
 	/** Tells whether the slide media is a still image rather than a video. */
 	isImage(slide: TutorialSlide): boolean {
-		return /\.(png|jpe?g|webp|gif)$/i.test(slide.videoSrc);
+		return /\.(png|jpe?g|webp|gif|svg)$/i.test(slide.videoSrc);
 	}
 
 	get currentSlide(): TutorialSlide {

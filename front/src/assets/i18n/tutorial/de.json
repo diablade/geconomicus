@@ -5,13 +5,17 @@
 		"NEXT": "Weiter",
 		"FINISH": "Fertig",
 		"GO_TO": "Zu Folie {{n}} gehen",
+		"ROUNDS": {
+			"TITLE": "Das Ziel des Spiels",
+			"DESC": "Géconomicus ist eine <b>Wirtschaftssimulation</b>, die in <b>zwei Runden</b> gespielt wird:<ul><li>🏦 eine Runde mit <b>Schuldgeld</b>: Geld entsteht durch Bankkredite</li><li>🌱 eine Runde mit <b>freiem Geld</b>: Geld wird geschaffen und zu gleichen Teilen unter allen Spielern verteilt</li></ul>Gleiche Karten, gleiche Regeln: nur das Geld ändert sich. Das Ziel des Spiels ist es, <b>den Unterschied</b> zwischen diesen beiden Währungen <b>zu spüren</b>."
+		},
 		"CARDS": {
 			"TITLE": "Die Ressourcenkarten",
 			"DESC": "Jede Karte steht für eine Ressource:<table class=\"cards-table\"><tr><td>🟥</td><td><b>Nahrung</b></td><td>Stufe 1</td><td>=>💰</td></tr><tr><td>🟨</td><td><b>Wissen</b></td><td>Stufe 2</td><td>=>💰💰</td></tr><tr><td>🟩</td><td><b>Energie</b></td><td>Stufe 3</td><td>=>💰💰💰</td></tr><tr><td>🟦</td><td><b>Technologie</b></td><td>Stufe 4</td><td>=>💰💰💰💰</td></tr></table>Jede Kartenfamilie trägt einen Buchstaben (A, B, C…).<br><b>Dein Vermögen = deine Münzen + der Wert deiner Karten.</b>"
 		},
 		"WEALTH": {
-			"TITLE": "Das Ziel",
-			"DESC": "Das Ziel: vor Spielende am <b>reichsten</b> sein (Münzen + Wert der Karten). Dafür:<ul><li><b>Produziere</b>: sammle Quadrate aus identischen Karten, um eine Karte von höherem Wert zu produzieren</li><li><b>Kaufe</b> die Karten, die dir fehlen, mit deinem Geld bei den anderen Spielern</li><li><b>Verkaufe</b> die Karten, die du nicht für Quadrate brauchst, um Geld zu bekommen</li></ul>Wie produziert, kauft und verkauft man? Siehe die nächsten Schritte."
+			"TITLE": "Dein Ziel",
+			"DESC": "Dein Ziel: vor Spielende am <b>reichsten</b> sein (Münzen + Wert der Karten). Dafür:<ul><li><b>Produziere</b>: sammle Quadrate aus identischen Karten, um eine Karte von höherem Wert zu produzieren</li><li><b>Kaufe</b> die Karten, die dir fehlen, mit deinem Geld bei den anderen Spielern</li><li><b>Verkaufe</b> die Karten, die du nicht für Quadrate brauchst, um Geld zu bekommen</li></ul>Wie produziert, kauft und verkauft man? Siehe die nächsten Schritte."
 		},
 		"ACQUIRE": {
 			"TITLE": "Kaufen / verkaufen",

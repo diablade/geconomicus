@@ -5,13 +5,17 @@
 		"NEXT": "Următor",
 		"FINISH": "Gata",
 		"GO_TO": "Mergi la diapozitivul {{n}}",
+		"ROUNDS": {
+			"TITLE": "Scopul jocului",
+			"DESC": "Géconomicus este o <b>simulare economică</b> care se joacă în <b>două manșe</b>:<ul><li>🏦 o manșă în <b>monedă datorie</b>: banii sunt creați prin creditele băncii</li><li>🌱 o manșă în <b>monedă liberă</b>: banii sunt creați și împărțiți în mod egal între toți jucătorii</li></ul>Aceleași cărți, aceleași reguli: doar moneda se schimbă. Scopul jocului este să <b>simți diferența</b> dintre aceste două monede."
+		},
 		"CARDS": {
 			"TITLE": "Cărțile resurse",
 			"DESC": "Fiecare carte reprezintă o resursă:<table class=\"cards-table\"><tr><td>🟥</td><td><b>Alimentație</b></td><td>nivel 1</td><td>=>💰</td></tr><tr><td>🟨</td><td><b>Cunoaștere</b></td><td>nivel 2</td><td>=>💰💰</td></tr><tr><td>🟩</td><td><b>Energie</b></td><td>nivel 3</td><td>=>💰💰💰</td></tr><tr><td>🟦</td><td><b>Tehnologie</b></td><td>nivel 4</td><td>=>💰💰💰💰</td></tr></table>Fiecare familie de cărți poartă o literă (A, B, C…).<br><b>Averea ta = monedele tale + valoarea cărților tale.</b>"
 		},
 		"WEALTH": {
-			"TITLE": "Obiectivul",
-			"DESC": "Scopul: să fii cel mai <b>bogat</b> înainte de sfârșitul jocului (monede + valoarea cărților). Pentru asta:<ul><li><b>Produci</b>: aduni pătrate de cărți identice ca să produci o carte de valoare mai mare</li><li><b>Cumperi</b> de la ceilalți jucători, cu banii tăi, cărțile care îți lipsesc</li><li><b>Vinzi</b> cărțile care nu-ți folosesc pentru pătrate, ca să obții bani</li></ul>Cum produci, cumperi și vinzi? Vezi pașii următori."
+			"TITLE": "Obiectivul tău",
+			"DESC": "Scopul tău: să fii cel mai <b>bogat</b> înainte de sfârșitul jocului (monede + valoarea cărților). Pentru asta:<ul><li><b>Produci</b>: aduni pătrate de cărți identice ca să produci o carte de valoare mai mare</li><li><b>Cumperi</b> de la ceilalți jucători, cu banii tăi, cărțile care îți lipsesc</li><li><b>Vinzi</b> cărțile care nu-ți folosesc pentru pătrate, ca să obții bani</li></ul>Cum produci, cumperi și vinzi? Vezi pașii următori."
 		},
 		"ACQUIRE": {
 			"TITLE": "Cumpără / vinde",
