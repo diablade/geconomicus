@@ -45,7 +45,11 @@ export class JoinComponent implements OnInit, OnDestroy {
 		if (!name || this.joining) return;
 		this.joining = true;
 		this.sessionService.join(this.sessionId, name).subscribe({
-			next: (data: any) => this.router.navigate(['avatar', this.sessionId, data.avatarIdx, 'settings'], { replaceUrl: true }),
+			next: (data: any) =>
+				this.router.navigate(['avatar', this.sessionId, data.avatarIdx, 'settings'], {
+					replaceUrl: true,
+					state: { firstJoin: true },
+				}),
 			error: () => (this.joining = false),
 		});
 	}

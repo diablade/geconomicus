@@ -264,10 +264,10 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 		this.cards = this.rules
 			.map((rule, index) => ({ rule, gameState: gameStates[index] }))
 			.filter((pair): pair is { rule: Rules; gameState: GameState } => !!pair.gameState)
-			.map(({ rule, gameState }) => {
+			.map(({ rule, gameState }, index) => {
 				const isJune = gameState.typeMoney === GAME_TYPE.JUNE;
-				const ordinal = isJune ? ++seen.june : ++seen.debt;
-				return this.makeCard(rule, gameState, isJune, ordinal, this.events, this.avatars);
+				const toneIndex = isJune ? seen.june++ : seen.debt++;
+				return this.makeCard(rule, gameState, isJune, index + 1, toneIndex, this.events, this.avatars);
 			});
 
 		this.selected = new Set(this.cards.map((card) => card.id));
@@ -280,18 +280,18 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 		gameState: GameState,
 		isJune: boolean,
 		ordinal: number,
+		toneIndex: number,
 		events: GecoEventV2[],
 		avatars: Avatar[],
 		origin?: string
 	): GameCard {
 		const tones = isJune ? JUNE_TONES : DEBT_TONES;
 		const game = this.results.compute(gameState, events, avatars, rule.distribInitCards);
-		const onPage = this.cards.filter((card) => card.isJune === isJune).length;
 		return {
 			id: game.gameStateId,
 			label: this.i18n.instant(isJune ? 'RESULTS.COMPARE.GAME_JUNE' : 'RESULTS.COMPARE.GAME_DEBT', { n: ordinal }),
 			meta: this.metaOf(rule, game, isJune),
-			color: tones[(origin ? onPage : ordinal - 1) % tones.length],
+			color: tones[toneIndex % tones.length],
 			isJune,
 			game,
 			primary: this.tidy(this.primaryRows(game, isJune)),
@@ -376,13 +376,12 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 		}).subscribe(({ gameState, events, answers }) => {
 			if (!gameState) return;
 			const isJune = gameState.typeMoney === GAME_TYPE.JUNE;
-			const ordinal =
-				rules.filter((r) => (r.typeMoney === GAME_TYPE.JUNE) === isJune).findIndex((r) => r.gameStateId === pick.gameStateId) + 1;
 			const card = this.makeCard(
 				rule,
 				gameState,
 				isJune,
-				ordinal,
+				rules.indexOf(rule) + 1,
+				this.cards.filter((other) => other.isJune === isJune).length,
 				events ?? [],
 				pick.session.avatars ?? [],
 				pick.session.name || 'autre session'

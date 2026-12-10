@@ -1,5 +1,5 @@
 import { Component, Inject, AfterViewInit, ViewChildren, QueryList, ElementRef, HostListener } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { I18nService } from 'src/app/services/i18n.service';
 
 export interface TutorialSlide {
@@ -169,4 +169,9 @@ export class TutorialDialogComponent implements AfterViewInit {
 	private pauseAll(): void {
 		this.videoEls?.forEach((ref) => ref.nativeElement.pause());
 	}
+}
+
+/** Opens the step-by-step "how to play" tutorial. */
+export function openTutorialDialog(dialog: MatDialog): void {
+	dialog.open(TutorialDialogComponent, { data: {}, maxWidth: '700px', width: '95vw' });
 }

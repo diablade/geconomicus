@@ -14,6 +14,7 @@ import { formatAvatarCode } from '../services/avatarCode';
 import { AudioService } from '../services/audio.service';
 import { SnackbarService } from '../services/snackbar.service';
 import { InformationDialogComponent } from '../dialogs/information-dialog/information-dialog.component';
+import { openTutorialDialog } from '../dialogs/tutorial-dialog/tutorial-dialog.component';
 import { FullscreenService } from '../services/fullscreen.service';
 import { LocalStorageService } from '../services/local-storage/local-storage.service';
 
@@ -74,6 +75,7 @@ export class LobbyPlayerComponent implements OnInit, OnDestroy {
 	}
 
 	ngOnInit() {
+		this.openTutorialOnFirstJoin();
 		this.scanV3 = this.localStorageService.getItem('scanV3');
 		this.subscription = this.route.params.subscribe((params) => {
 			this.sessionId = params['sessionId'];
@@ -98,6 +100,13 @@ export class LobbyPlayerComponent implements OnInit, OnDestroy {
 			}
 			this.tryArmRejoin(session);
 		});
+	}
+
+	/** Shows "how to play" once, right after the avatar was created, and forgets the flag so a reload does not reopen it. */
+	private openTutorialOnFirstJoin(): void {
+		if (history.state?.firstJoin !== true) return;
+		history.replaceState({ ...history.state, firstJoin: false }, '');
+		openTutorialDialog(this.dialog);
 	}
 
 	joinGame(gameStateId: string) {

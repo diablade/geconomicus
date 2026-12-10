@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { I18nService } from '../../services/i18n.service';
-import { TutorialDialogComponent } from '../../dialogs/tutorial-dialog/tutorial-dialog.component';
+import { openTutorialDialog } from '../../dialogs/tutorial-dialog/tutorial-dialog.component';
 
 @Component({
 	selector: 'app-tutorial-btn',
@@ -23,10 +23,6 @@ export class TutorialBtnComponent {
 
 	/** Opens the step-by-step "how to play" tutorial. */
 	openTutorial() {
-		this.dialog.open(TutorialDialogComponent, {
-			data: {},
-			maxWidth: '700px',
-			width: '95vw',
-		});
+		openTutorialDialog(this.dialog);
 	}
 }

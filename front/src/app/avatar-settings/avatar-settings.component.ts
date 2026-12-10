@@ -107,8 +107,11 @@ export class AvatarSettingsComponent implements OnInit, OnDestroy {
 			},
 		});
 	}
+	/** Goes back to the player's lobby, telling it whether the avatar was just created. */
 	close() {
-		this.router.navigate(['avatar', this.sessionId, this.avatarIdx]);
+		this.router.navigate(['avatar', this.sessionId, this.avatarIdx], {
+			state: { firstJoin: history.state?.firstJoin === true },
+		});
 	}
 
 	changeEyes(increment: boolean) {
