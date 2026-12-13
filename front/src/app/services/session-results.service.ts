@@ -38,7 +38,8 @@ export interface LifeSeries {
 }
 
 export type IndicatorChart = 'coins' | 'cards';
-export type IndicatorAxis = 'linear' | 'secondary';
+export type IndicatorAxis = 'linear' | 'secondary' | 'velocity';
+export type VelocityShape = 'steps' | 'rounded' | 'smooth';
 
 export interface IndicatorSeries {
 	key: string;
@@ -142,6 +143,7 @@ export interface GameSynthesis {
 	transactions: number;
 	productions: number;
 	totalExchangedValue: number;
+	velocity: number;
 	durationMin: number;
 	massFirst: number;
 	finalMassMonetary: number;
@@ -178,6 +180,7 @@ export interface GameResults {
 	combined: LifeSeries[];
 	third: LifeSeries[];
 	indicators: IndicatorSeries[];
+	velocityAt: (sliceSec: number, shape?: VelocityShape) => SeriesPoint[];
 	synthesis: GameSynthesis;
 	actions: ActionUsage[];
 	podium: PodiumEntry[];
@@ -241,9 +244,7 @@ export class SessionResultsService {
 		const ghostCardsPts: SeriesPoint[] = [];
 		const goodsInPlayPts: SeriesPoint[] = [];
 		const totalDebtPts: SeriesPoint[] = [];
-		const averageMoneyPts: SeriesPoint[] = [];
 		const divergences: DivergenceRow[] = [];
-		const seenLives = new Set<number>();
 
 		const tally = {
 			transactions: 0,
@@ -278,7 +279,6 @@ export class SessionResultsService {
 				const idx = Number(rawIdx);
 				if (!lifeByIdx.has(idx)) continue;
 				touched.push(idx);
-				seenLives.add(idx);
 				heldCoins.set(idx, snapshot.coins);
 				heldCards.set(idx, snapshot.cardsValue);
 				if (snapshot.debt !== undefined) heldDebt.set(idx, snapshot.debt);
@@ -304,9 +304,6 @@ export class SessionResultsService {
 			const declaredMass = lkNumberOf(payload, LK_KEYS.MASS_MONETARY);
 			if (declaredMass === undefined || new Date(ev.at).getTime() < startMs) return;
 
-			const aliveNow = seenLives.size - deadLives.size;
-			if (aliveNow > 0) averageMoneyPts.push({ x: ev.at, y: this.round2(declaredMass / aliveNow) });
-
 			const delta = this.round2(sums.coins - declaredMass);
 			if (delta !== 0) {
 				divergences.push({
@@ -322,6 +319,8 @@ export class SessionResultsService {
 		});
 
 		const endAt = this.gameEndAt(gameState, stream);
+		const endMs = new Date(endAt).getTime();
+		const massSeries = declared.get(LK_KEYS.MASS_MONETARY) ?? [];
 		lives.forEach((life) => {
 			const state = gameState.playersStates.find((p) => Number(p.idx) === life.idx);
 			if (!state) return;
@@ -354,14 +353,16 @@ export class SessionResultsService {
 				ghostCards: ghostCardsPts,
 				goodsInPlay: goodsInPlayPts,
 				totalDebt: totalDebtPts,
-				averageMoney: averageMoneyPts,
 			}),
+			velocityAt: (sliceSec: number, shape: VelocityShape = 'steps') =>
+				this.shapeSteps(this.velocityPerMinute(stream, massSeries, startMs, endMs, sliceSec * 1000), shape),
 			synthesis: this.buildSynthesis(gameState, lives, isJune, tally, firstQ, origin, {
 				duCount: duTimestamps.size,
 				duFirst: this.stepValueAt(duSeries, startAt) ?? 0,
 				debtFirst: this.stepValueAt(totalDebtPts, startAt) ?? 0,
-				massFirst: this.stepValueAt(declared.get(LK_KEYS.MASS_MONETARY) ?? [], startAt) ?? 0,
+				massFirst: this.stepValueAt(massSeries, startAt) ?? 0,
 				goodsFirst: this.stepValueAt(goodsInPlayPts, startAt) ?? 0,
+				averageMass: this.averageMass(massSeries, startMs, endMs),
 				handSize,
 				durationMin: this.durationMin(gameState, endAt),
 			}),
@@ -519,7 +520,6 @@ export class SessionResultsService {
 			ghostCards: SeriesPoint[];
 			goodsInPlay: SeriesPoint[];
 			totalDebt: SeriesPoint[];
-			averageMoney: SeriesPoint[];
 		}
 	): IndicatorSeries[] {
 		const out: IndicatorSeries[] = [];
@@ -529,7 +529,6 @@ export class SessionResultsService {
 
 		add(LK_KEYS.MASS_MONETARY, 'coins', 'linear', declared.get(LK_KEYS.MASS_MONETARY) ?? []);
 		add('ghostMoney', 'coins', 'linear', derived.ghostMoney);
-		add('averageMoney', 'coins', 'secondary', derived.averageMoney);
 		add('goodsInPlay', 'cards', 'linear', derived.goodsInPlay);
 		add('ghostCards', 'cards', 'linear', derived.ghostCards);
 
@@ -620,6 +619,7 @@ export class SessionResultsService {
 			debtFirst: number;
 			massFirst: number;
 			goodsFirst: number;
+			averageMass: number;
 			handSize: number;
 			durationMin: number;
 		}
@@ -646,6 +646,7 @@ export class SessionResultsService {
 			transactions: tally.transactions,
 			productions: tally.productions,
 			totalExchangedValue: this.round2(tally.totalExchangedValue),
+			velocity: curves.averageMass ? this.round2(tally.totalExchangedValue / curves.averageMass) : 0,
 			durationMin: curves.durationMin,
 			massFirst: this.round2(curves.massFirst),
 			finalMassMonetary: gameState.currentMassMonetary ?? 0,
@@ -830,6 +831,74 @@ export class SessionResultsService {
 		const last = points[points.length - 1];
 		if (new Date(last.x).getTime() >= new Date(endAt).getTime()) return;
 		points.push({ x: endAt, y: authoritative });
+	}
+
+	/** Money mass between two instants, each declared value weighted by how long it held. */
+	private averageMass(mass: SeriesPoint[], fromMs: number, toMs: number): number {
+		let current = 0;
+		let cursor = fromMs;
+		let area = 0;
+		for (const point of mass) {
+			const at = new Date(point.x).getTime();
+			if (at >= toMs) break;
+			if (at > fromMs) {
+				area += current * (at - cursor);
+				cursor = at;
+			}
+			current = point.y;
+		}
+		area += current * (toMs - cursor);
+		return toMs > fromMs ? area / (toMs - fromMs) : current;
+	}
+
+	/**
+	 * Velocity as steps of about `sliceMs`, always read per minute: value bought in each slice ÷ money
+	 * mass averaged over it, scaled to a minute. Each step starts at its slice and holds until the next;
+	 * the game is cut into equal slices so no short last slice gets blown up by the scaling.
+	 */
+	private velocityPerMinute(
+		stream: GecoEventV2[],
+		mass: SeriesPoint[],
+		startMs: number,
+		endMs: number,
+		sliceMs: number
+	): SeriesPoint[] {
+		const minute = 60000;
+		const slices = Math.max(1, Math.round((endMs - startMs) / sliceMs));
+		const width = (endMs - startMs) / slices;
+		if (width <= 0) return [];
+		const purchases = stream
+			.filter((e) => e.typeEvent === DB_EVENTS.TRANSACTION)
+			.map((e) => ({ at: new Date(e.at).getTime(), cost: Number((e.payload as any)?.cost ?? 0) }));
+		const points: SeriesPoint[] = [];
+		for (let i = 0; i < slices; i++) {
+			const from = startMs + i * width;
+			const to = from + width;
+			const bought = purchases.filter((p) => p.at >= from && p.at < to).reduce((sum, p) => sum + p.cost, 0);
+			const massHeld = this.averageMass(mass, from, to);
+			if (!massHeld) continue;
+			points.push({ x: new Date(from).toISOString(), y: this.round2((bought / massHeld) * (minute / width)) });
+		}
+		if (points.length) points.push({ x: new Date(endMs).toISOString(), y: points[points.length - 1].y });
+		return points;
+	}
+
+	/**
+	 * Redraws step points (each held until the next, the last one closing the line) as `shape`: `steps`
+	 * keeps them, `rounded` leaves a fifth of each step on both sides for a monotone curve to bend through,
+	 * `smooth` keeps only each step's middle so one curve runs through them.
+	 */
+	private shapeSteps(steps: SeriesPoint[], shape: VelocityShape): SeriesPoint[] {
+		if (shape === 'steps' || steps.length < 2) return steps;
+		const at = (ms: number, y: number): SeriesPoint => ({ x: new Date(ms).toISOString(), y });
+		const ms = steps.map((p) => new Date(p.x).getTime());
+		const last = steps.length - 2;
+		return steps.slice(0, -1).flatMap((step, i) => {
+			const inset = (ms[i + 1] - ms[i]) / (shape === 'smooth' ? 2 : 5);
+			const left = i === 0 ? ms[i] : ms[i] + inset;
+			const right = i === last ? ms[i + 1] : ms[i + 1] - inset;
+			return right - left < 1 ? [at(left, step.y)] : [at(left, step.y), at(right, step.y)];
+		});
 	}
 
 	/** Wall-clock minutes the game ran, 0 when it never started. */

@@ -2,8 +2,9 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { forkJoin, of, catchError, switchMap, Subscription } from 'rxjs';
-import { ChartConfiguration, ChartDataset } from 'chart.js';
+import { Chart, ChartConfiguration, ChartDataset } from 'chart.js';
 import 'chartjs-adapter-date-fns';
+import zoomPlugin from 'chartjs-plugin-zoom';
 import { BaseChartDirective } from 'ng2-charts';
 import { DB_EVENTS, GAME_TYPE, IO, LK_KEYS, ROOMS, SESSION_STATUS } from '@geco/shared';
 import { EventService } from '../services/api/event.service';
@@ -19,6 +20,7 @@ import {
 	LifeSeries,
 	PodiumEntry,
 	SeriesPoint,
+	VelocityShape,
 } from '../services/session-results.service';
 import { GecoEventV2 } from '../models/geco-event';
 import { GameState } from '../models/gameState';
@@ -27,7 +29,7 @@ import { Session } from '../models/session';
 import { Avatar } from '../models/avatar';
 import { I18nService } from '../services/i18n.service';
 import { AddGameDialogComponent, AddGamePick } from '../dialogs/add-game-dialog/add-game-dialog.component';
-import { faArrowLeft, faCircleInfo } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faCircleInfo, faGear } from '@fortawesome/free-solid-svg-icons';
 import { feelingsChartData, feelingsChartOptions } from '../services/feelings-chart';
 
 /** One indicator of one game, already formatted for display. */
@@ -42,11 +44,15 @@ interface MetricRow {
 	unit?: string;
 }
 
+/** A chart line tagged with the avatar it belongs to, so merged lives can be toggled together. */
+type LifeLine = ChartDataset<'line'> & { avatarIdx?: number };
+
 interface ChartBlock {
 	key: string;
 	label: string;
 	data: ChartConfiguration<'line'>['data'];
 	hasSecondaryAxis: boolean;
+	hasVelocityAxis?: boolean;
 	logY?: boolean;
 	options: ChartConfiguration<'line'>['options'];
 }
@@ -98,6 +104,8 @@ interface GameCard {
 	origin?: string;
 }
 
+Chart.register(zoomPlugin);
+
 const POVERTY_SHARE_OF_MEDIAN = 0.6;
 
 /** Tones of the two money colours already used by the score bars, one per game of that type. */
@@ -139,9 +147,20 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 	inDu = new Set<string>();
 	chartChoice: { [gameStateId: string]: string } = {};
 	legends: { [chart: string]: boolean } = {};
+	mergedLives: { [chart: string]: boolean } = {};
+	zoomable: { [chart: string]: boolean } = {};
+	velocitySlice = 30;
+	velocityShape: VelocityShape = 'rounded';
+	readonly VELOCITY_SHAPES: VelocityShape[] = ['steps', 'rounded', 'smooth'];
+	readonly SHAPE_LABELS: Record<VelocityShape, string> = {
+		steps: 'RESULTS.COMPARE.SHAPE_STEPS',
+		rounded: 'RESULTS.COMPARE.SHAPE_ROUNDED',
+		smooth: 'RESULTS.COMPARE.SHAPE_SMOOTH',
+	};
 	eventsCollapsed = false;
 	secondaryOpen = new Set<string>();
 	faCircleInfo = faCircleInfo;
+	faGear = faGear;
 	faArrowLeft = faArrowLeft;
 	back = { link: ['/'], label: 'MODULE.BACK_HOME' };
 	healthOpen = new Set<string>();
@@ -169,11 +188,13 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 		[DB_EVENTS.ACTION_WAR]: '⚔',
 	};
 
-	private readonly INDICATOR_META: { [key: string]: { label: string; color: string; dash: boolean } } = {
+	private readonly INDICATOR_META: {
+		[key: string]: { label: string; color: string; dash: boolean; width?: number };
+	} = {
 		[LK_KEYS.MASS_MONETARY]: { label: 'RESULTS.COMPARE.MONETARY_MASS', color: '#000000', dash: true },
 		[LK_KEYS.DU]: { label: 'CURRENCY.DU', color: '#f0932a', dash: true },
 		ghostMoney: { label: 'RESULTS.COMPARE.GHOST_MONEY', color: '#9e9e9e', dash: true },
-		averageMoney: { label: 'RESULTS.COMPARE.AVERAGE_MONEY', color: '#5c6bc0', dash: true },
+		velocity: { label: 'RESULTS.COMPARE.VELOCITY_PER_MINUTE', color: '#00838f', dash: false, width: 4 },
 		goodsInPlay: { label: 'RESULTS.COMPARE.GOODS_IN_PLAY', color: '#2e7d32', dash: true },
 		ghostCards: { label: 'RESULTS.COMPARE.GHOST_CARDS', color: '#9e9e9e', dash: true },
 		totalDebt: { label: 'RESULTS.COMPARE.TOTAL_DEBT', color: '#b3261e', dash: true },
@@ -416,7 +437,7 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 	}
 
 	/**
-	 * The four indicators every game has, whatever its money type. Resources count every card
+	 * The indicators every game has, whatever its money type. Resources count every card
 	 * still on the table — the dead keep theirs — so start and end compare like for like.
 	 * A June card already carries its price in dividends, so its worth needs no conversion.
 	 */
@@ -448,6 +469,7 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 				info: isJune ? 'RESULTS.COMPARE.MONETARY_MASS_INFO_JUNE' : 'RESULTS.COMPARE.MONETARY_MASS_INFO_DEBT',
 				unit: isJune ? 'CURRENCY.JUNE' : 'CURRENCY.EURO',
 			},
+			{ label: 'RESULTS.COMPARE.VELOCITY', icon: '🔄', value: s.velocity, info: 'RESULTS.COMPARE.VELOCITY_INFO' },
 		];
 	}
 
@@ -727,7 +749,11 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 	 * change-detection cycle would re-render every chart of every fiche.
 	 */
 	private chartsFor(game: GameResults, isJune: boolean): ChartBlock[] {
-		const coinsIndicators = game.indicators.filter((i) => i.chart === 'coins');
+		const velocity = game.velocityAt(this.velocitySlice, this.velocityShape);
+		const coinsIndicators: IndicatorSeries[] = [
+			...game.indicators.filter((i) => i.chart === 'coins'),
+			...(velocity.length ? [{ key: 'velocity', chart: 'coins' as const, axis: 'velocity' as const, points: velocity }] : []),
+		];
 		const cardsIndicators = game.indicators.filter((i) => i.chart === 'cards');
 		const step = isJune ? false : ('before' as const);
 		const blocks: ChartBlock[] = [
@@ -743,6 +769,7 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 				label: this.i18n.instant('RESULTS.COMPARE.CHART_MONEY'),
 				data: { datasets: [...this.toLines(game.coins, step), ...this.toIndicatorLines(coinsIndicators)] },
 				hasSecondaryAxis: coinsIndicators.some((i) => i.axis === 'secondary'),
+				hasVelocityAxis: coinsIndicators.some((i) => i.axis === 'velocity'),
 				logY: isJune,
 				options: {},
 			},
@@ -823,6 +850,7 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 				pointRadius: 1,
 				stepped,
 				tension: 0,
+				avatarIdx: s.life.avatarIdx,
 			})) as ChartDataset<'line'>[];
 	}
 
@@ -835,25 +863,49 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 				borderColor: meta.color,
 				backgroundColor: meta.color,
 				borderDash: meta.dash ? [6, 4] : undefined,
-				borderWidth: 2,
+				borderWidth: meta.width ?? 2,
 				pointRadius: 0,
 				stepped: 'before',
 				tension: 0,
-				yAxisID: indicator.axis === 'secondary' ? 'y1' : 'y',
+				yAxisID: { linear: 'y', secondary: 'y1', velocity: 'y2' }[indicator.axis],
+				...(indicator.key === 'velocity' ? this.velocityInterpolation() : {}),
 			} as ChartDataset<'line'>;
 		});
 	}
 
 	/** Chart options for one block ; a log left axis keeps a libre-money mass readable as it grows. */
 	private lineOpts(block: ChartBlock): ChartConfiguration<'line'>['options'] {
+		const merged = !!this.mergedLives[block.key];
+		const zoomable = !!this.zoomable[block.key];
+		const fullRange = { min: 'original', max: 'original' } as const;
 		return {
 			responsive: true,
 			maintainAspectRatio: false,
 			animation: false,
 			elements: { line: { tension: 0 } },
 			plugins: {
-				legend: { display: !!this.legends[block.key] },
+				legend: {
+					display: !!this.legends[block.key],
+					labels: {
+						boxWidth: 12,
+						boxHeight: 4,
+						filter: (item, data) => {
+							const avatarIdx = (data.datasets[item.datasetIndex ?? 0] as LifeLine).avatarIdx;
+							return !merged || avatarIdx === undefined || data.datasets.findIndex((d) => (d as LifeLine).avatarIdx === avatarIdx) === item.datasetIndex;
+						},
+						sort: (a, b, data) => {
+							const playersLast = (index = 0) => (data.datasets[index] as { yAxisID?: string }).yAxisID ? 0 : 1;
+							return playersLast(a.datasetIndex) - playersLast(b.datasetIndex) || (a.datasetIndex ?? 0) - (b.datasetIndex ?? 0);
+						},
+					},
+					onClick: (_event, item, legend) => this.toggleLegendItem(legend.chart, item.datasetIndex ?? 0, merged),
+				},
 				tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label} : ${this.num(ctx.parsed.y)}` } },
+				zoom: {
+					limits: { x: fullRange, y: fullRange },
+					pan: { enabled: zoomable, mode: 'xy' },
+					zoom: { wheel: { enabled: zoomable, modifierKey: 'ctrl' }, pinch: { enabled: zoomable }, mode: 'xy' },
+				},
 			},
 			scales: {
 				x: {
@@ -867,6 +919,16 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 				...(block.hasSecondaryAxis
 					? { y1: { min: 0, position: 'right' as const, grid: { drawOnChartArea: false } } }
 					: {}),
+				...(block.hasVelocityAxis
+					? {
+							y2: {
+								min: 0,
+								position: 'right' as const,
+								grid: { drawOnChartArea: false },
+								ticks: { color: this.INDICATOR_META['velocity'].color },
+							},
+						}
+					: {}),
 			},
 		};
 	}
@@ -875,6 +937,73 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 	toggleLegend(block: ChartBlock): void {
 		this.legends[block.key] = !this.legends[block.key];
 		block.options = this.lineOpts(block);
+	}
+
+	/** Measures the velocity of money over slices of `seconds` in every fiche. */
+	setVelocitySlice(seconds: number): void {
+		this.velocitySlice = seconds;
+		this.redrawVelocity();
+	}
+
+	/** Draws the velocity line of every fiche as sharp steps, rounded steps or one smooth curve. */
+	setVelocityShape(shape: VelocityShape): void {
+		this.velocityShape = shape;
+		this.redrawVelocity();
+	}
+
+	/**
+	 * Recomputes the velocity line of every fiche for the chosen period and shape. Only the line's points
+	 * and interpolation are swapped, the dataset itself is kept, so whatever the user hid in the legend stays hidden.
+	 */
+	private redrawVelocity(): void {
+		this.cards.forEach((card) => {
+			const block = card.charts.find((b) => b.key === `${card.id}-coins`);
+			const line = block?.data.datasets.find((d) => (d as { yAxisID?: string }).yAxisID === 'y2');
+			if (!block || !line) return;
+			Object.assign(line, {
+				data: card.game.velocityAt(this.velocitySlice, this.velocityShape).map((pt) => ({ x: pt.x as any, y: pt.y })),
+				...this.velocityInterpolation(),
+			});
+			block.data = { ...block.data };
+		});
+	}
+
+	/** Sharp steps, or a monotone curve that bends between points without overshooting them. */
+	private velocityInterpolation(): Pick<ChartDataset<'line'>, 'stepped' | 'cubicInterpolationMode'> {
+		return this.velocityShape === 'steps'
+			? { stepped: 'before', cubicInterpolationMode: 'default' }
+			: { stepped: false, cubicInterpolationMode: 'monotone' };
+	}
+
+	/** Merges or splits each avatar's lives in one chart's legend, and rebuilds only that chart's options. */
+	toggleMergedLives(block: ChartBlock): void {
+		this.mergedLives[block.key] = !this.mergedLives[block.key];
+		block.options = this.lineOpts(block);
+	}
+
+	/**
+	 * Turns zooming on or off for one chart, which also resets it to the whole game when turned off.
+	 * The chart is rebuilt because the zoom plugin only wires pinch and drag when a chart is created;
+	 * each line keeps the visibility the user gave it in the legend.
+	 */
+	toggleZoom(block: ChartBlock, chart: BaseChartDirective): void {
+		this.zoomable[block.key] = !this.zoomable[block.key];
+		block.options = this.lineOpts(block);
+		const instance = chart.chart;
+		instance?.data.datasets.forEach((dataset, i) => (dataset.hidden = !instance.isDatasetVisible(i)));
+		chart.options = block.options;
+		chart.render();
+	}
+
+	/** Shows or hides the line of a legend entry ; with merged lives, every life of that avatar follows it. */
+	private toggleLegendItem(chart: Chart, index: number, merged: boolean): void {
+		const avatarOf = (i: number) => (chart.data.datasets[i] as LifeLine).avatarIdx;
+		const avatarIdx = avatarOf(index);
+		const visible = !chart.isDatasetVisible(index);
+		chart.data.datasets.forEach((_dataset, i) => {
+			if (i === index || (merged && avatarIdx !== undefined && avatarOf(i) === avatarIdx)) chart.setDatasetVisibility(i, visible);
+		});
+		chart.update();
 	}
 
 	/** Shows or hides every dataset of the given chart. */

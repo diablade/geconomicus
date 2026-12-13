@@ -208,6 +208,10 @@ function addValues(points: TooltipPoint[]) {
 	});
 }
 
+/**
+ * Results page of a legacy (v1) game, route `ogame/:idGame/results`.
+ * @deprecated v2 games use SessionResultsCompareComponent (route `results/:sessionId`); add nothing here.
+ */
 @Component({
 	selector: 'app-results',
 	templateUrl: './results.component.html',

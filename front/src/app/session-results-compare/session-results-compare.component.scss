@@ -399,6 +399,29 @@
 		margin-left: auto;
 		border-style: dashed;
 	}
+
+	.cp-options-btn {
+		border-style: dashed;
+	}
+}
+
+.cp-options {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 6px 12px;
+	width: 264px;
+	overflow: hidden;
+
+	.cp-options-label {
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	.cp-options-hint {
+		font-size: 11px;
+		opacity: 0.7;
+	}
 }
 
 .cp-canvas {

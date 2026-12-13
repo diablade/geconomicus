@@ -304,6 +304,45 @@
 									<button type="button" class="cp-legend-btn" (click)="toggleLegend(block)">
 										{{ 'RESULTS.COMPARE.LEGEND' | translate }} {{ legends[block.key] ? '✓' : '' }}
 									</button>
+									<button
+										type="button"
+										class="cp-options-btn"
+										[matMenuTriggerFor]="chartOptions"
+										[attr.aria-label]="'RESULTS.COMPARE.OPTIONS' | translate"
+										[matTooltip]="'RESULTS.COMPARE.OPTIONS' | translate">
+										<fa-icon [icon]="faGear"></fa-icon>
+									</button>
+									<mat-menu #chartOptions="matMenu" xPosition="before">
+										<div class="cp-options" (click)="$event.stopPropagation()">
+											<mat-checkbox
+												*ngIf="card.game.synthesis.lives > card.game.synthesis.avatars"
+												[checked]="!!mergedLives[block.key]"
+												(change)="toggleMergedLives(block)">
+												{{ 'RESULTS.COMPARE.MERGE_LIVES' | translate }}
+											</mat-checkbox>
+											<mat-checkbox [checked]="!!zoomable[block.key]" (change)="toggleZoom(block, lineChart)">
+												{{ 'RESULTS.COMPARE.ZOOM' | translate }}
+											</mat-checkbox>
+											<div *ngIf="zoomable[block.key]" class="cp-options-hint">{{ 'RESULTS.COMPARE.ZOOM_HINT' | translate }}</div>
+											<div class="cp-options-label">
+												{{ 'RESULTS.COMPARE.VELOCITY_PERIOD' | translate }} :
+												{{ 'RESULTS.COMPARE.PERIOD_SECONDS' | translate: { n: velocitySlice } }}
+											</div>
+											<mat-slider min="10" max="300" step="5">
+												<input matSliderThumb [ngModel]="velocitySlice" (ngModelChange)="setVelocitySlice($event)" />
+											</mat-slider>
+											<div class="cp-options-label">
+												{{ 'RESULTS.COMPARE.VELOCITY_SHAPE' | translate }} :
+												{{ SHAPE_LABELS[velocityShape] | translate }}
+											</div>
+											<mat-slider min="0" max="2" step="1" showTickMarks>
+												<input
+													matSliderThumb
+													[ngModel]="VELOCITY_SHAPES.indexOf(velocityShape)"
+													(ngModelChange)="setVelocityShape(VELOCITY_SHAPES[$event])" />
+											</mat-slider>
+										</div>
+									</mat-menu>
 								</div>
 								<div class="cp-canvas">
 									<canvas

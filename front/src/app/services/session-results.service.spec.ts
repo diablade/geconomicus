@@ -93,6 +93,43 @@ describe('SessionResultsService', () => {
 		]);
 	});
 
+	const bigSale = [
+		...stream.map((e) => (e.typeEvent === DB_EVENTS.TRANSACTION ? { ...e, payload: { ...e.payload, cost: 160 } } : e)),
+		ev(DB_EVENTS.GAME_PAUSED, '2026-01-01T10:10:00Z'),
+		ev(DB_EVENTS.GAME_RESUMED, '2026-01-01T10:20:00Z'),
+	];
+
+	it('divides the value exchanged by the money mass averaged over the whole game, pauses included', () => {
+		const { synthesis } = service.compute(gameState(), bigSale, [], HAND);
+		expect(synthesis.velocity).toBeCloseTo(160 / ((20 * 3 + 60 * 25) / 28), 2);
+	});
+
+	it('plots the velocity per minute as steps of each analysis period, closed at the end of the game', () => {
+		const { velocityAt } = service.compute(gameState(), bigSale, [], HAND);
+		const halfMinutes = velocityAt(30);
+		expect(halfMinutes.length).toBe(56 + 1);
+		expect(halfMinutes.filter((p) => p.y > 0)).toEqual([{ x: '2026-01-01T10:05:00.000Z', y: 5.33 }]);
+		expect(halfMinutes[halfMinutes.length - 1].x).toBe('2026-01-01T10:30:00.000Z');
+		expect(velocityAt(60).length).toBe(28 + 1);
+		expect(velocityAt(60).filter((p) => p.y > 0)).toEqual([{ x: '2026-01-01T10:05:00.000Z', y: 2.67 }]);
+	});
+
+	it('rounds the velocity steps off, or smooths them into one curve through their middles', () => {
+		const { velocityAt } = service.compute(gameState(), bigSale, [], HAND);
+		const rounded = velocityAt(60, 'rounded');
+		expect(rounded.length).toBe(28 * 2);
+		expect(rounded[0].x).toBe('2026-01-01T10:02:00.000Z');
+		expect(rounded.filter((p) => p.y > 0)).toEqual([
+			{ x: '2026-01-01T10:05:12.000Z', y: 2.67 },
+			{ x: '2026-01-01T10:05:48.000Z', y: 2.67 },
+		]);
+		expect(rounded[rounded.length - 1].x).toBe('2026-01-01T10:30:00.000Z');
+		const smooth = velocityAt(60, 'smooth');
+		expect(smooth.length).toBe(28 + 2);
+		expect(smooth.filter((p) => p.y > 0)).toEqual([{ x: '2026-01-01T10:05:30.000Z', y: 2.67 }]);
+		expect(smooth[smooth.length - 1].x).toBe('2026-01-01T10:30:00.000Z');
+	});
+
 	it('counts every credit taken but only the debt still owed', () => {
 		const debtGame = {
 			...gameState(),
