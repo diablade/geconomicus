@@ -1,5 +1,16 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
-import { combineLatest, distinctUntilChanged, map, of, Subscription, switchMap, timer, withLatestFrom } from 'rxjs';
+import {
+	combineLatest,
+	distinctUntilChanged,
+	filter,
+	map,
+	of,
+	pairwise,
+	Subscription,
+	switchMap,
+	timer,
+	withLatestFrom,
+} from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Card, Credit, ConnectionStatus } from '../models/gameState';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -322,6 +333,7 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 	private deathSub: Subscription | undefined;
 	private tradeSub: Subscription | undefined;
 	private duReceivedSub: Subscription | undefined;
+	private squareReadySub: Subscription | undefined;
 	private reconnectSub: Subscription | undefined;
 	private wsService = inject(WebSocketService);
 	private duPopTimeout: ReturnType<typeof setTimeout> | undefined;
@@ -396,6 +408,7 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		if (this.deathSub) this.deathSub.unsubscribe();
 		if (this.tradeSub) this.tradeSub.unsubscribe();
 		if (this.duReceivedSub) this.duReceivedSub.unsubscribe();
+		if (this.squareReadySub) this.squareReadySub.unsubscribe();
 		if (this.reconnectSub) this.reconnectSub.unsubscribe();
 		clearTimeout(this.duPopTimeout);
 		window.removeEventListener('resize', this._resizeHandler);
@@ -434,6 +447,14 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		);
 
 		this.duReceivedSub = this.playerStateService.duReceived$.subscribe(() => this.showDuPop());
+
+		this.squareReadySub = this.cardsView$
+			.pipe(
+				map((view) => view.groups.length),
+				pairwise(),
+				filter(([before, after]) => after > before)
+			)
+			.subscribe(() => this.closeCreditPanel());
 
 		this.creditFaultSub = this.warningCredit$
 			.pipe(distinctUntilChanged())
@@ -708,6 +729,13 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 		this.alarmConfig = null;
 		this.halfwayConfig = null;
 		this.rateZeroConfig = null;
+	}
+
+	/** Closes the credit panel so it no longer covers a square that just became complete. */
+	private closeCreditPanel(): void {
+		if (!this.panelCreditOpenState) return;
+		this.panelCreditOpenState = false;
+		this.localStorageService.setItem('panelCredit', false);
 	}
 
 	private onCreditFinalMinute(flash: boolean): void {
