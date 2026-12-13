@@ -5,6 +5,7 @@
 		"NEXT": "Următor",
 		"FINISH": "Gata",
 		"GO_TO": "Mergi la diapozitivul {{n}}",
+		"VIDEO_LOADING": "Se încarcă videoclipul…",
 		"ROUNDS": {
 			"TITLE": "Scopul jocului",
 			"DESC": "Géconomicus este o <b>simulare economică</b> care se joacă în <b>două manșe</b>:<ul><li>🏦 o manșă în <b>monedă datorie</b>: banii sunt creați prin creditele băncii</li><li>🌱 o manșă în <b>monedă liberă</b>: banii sunt creați și împărțiți în mod egal între toți jucătorii</li></ul>Aceleași cărți, aceleași reguli: doar moneda se schimbă. Scopul jocului este să <b>simți diferența</b> dintre aceste două monede."

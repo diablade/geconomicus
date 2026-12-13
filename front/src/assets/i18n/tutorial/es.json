@@ -5,6 +5,7 @@
 		"NEXT": "Siguiente",
 		"FINISH": "Terminado",
 		"GO_TO": "Ir a la diapositiva {{n}}",
+		"VIDEO_LOADING": "Cargando el vídeo…",
 		"ROUNDS": {
 			"TITLE": "El propósito del juego",
 			"DESC": "Géconomicus es una <b>simulación económica</b> que se juega en <b>dos mangas</b>:<ul><li>🏦 una manga en <b>moneda deuda</b>: el dinero se crea con los créditos del banco</li><li>🌱 una manga en <b>moneda libre</b>: el dinero se crea y se reparte a partes iguales entre todos los jugadores</li></ul>Mismas cartas, mismas reglas: solo cambia la moneda. El propósito del juego es <b>sentir la diferencia</b> entre estas dos monedas."

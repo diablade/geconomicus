@@ -86,6 +86,7 @@ const TUTORIAL_SLIDES: TutorialSlide[] = [
 export class TutorialDialogComponent implements AfterViewInit {
 	readonly slides = TUTORIAL_SLIDES;
 	currentIndex = 0;
+	readonly loadedVideos = new Set<number>();
 	private touchStartX = 0;
 
 	@ViewChildren('videoEl') videoEls!: QueryList<ElementRef<HTMLVideoElement>>;

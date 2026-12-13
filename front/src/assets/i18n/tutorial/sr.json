@@ -5,6 +5,7 @@
 		"NEXT": "Dalje",
 		"FINISH": "Završeno",
 		"GO_TO": "Idi na slajd {{n}}",
+		"VIDEO_LOADING": "Učitavanje videa…",
 		"ROUNDS": {
 			"TITLE": "Smisao igre",
 			"DESC": "Géconomicus je <b>simulacija ekonomije</b> koja se igra u <b>dve runde</b>:<ul><li>🏦 jedna runda u <b>dužničkom novcu</b>: novac nastaje kroz bankarske kredite</li><li>🌱 jedna runda u <b>slobodnom novcu</b>: novac se stvara i deli na jednake delove svim igračima</li></ul>Iste karte, ista pravila: menja se samo novac. Smisao igre je da <b>osetiš razliku</b> između ove dve valute."

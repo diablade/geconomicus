@@ -5,6 +5,7 @@
 		"NEXT": "Próximo",
 		"FINISH": "Concluído",
 		"GO_TO": "Ir para o slide {{n}}",
+		"VIDEO_LOADING": "Carregando o vídeo…",
 		"ROUNDS": {
 			"TITLE": "O propósito do jogo",
 			"DESC": "Géconomicus é uma <b>simulação econômica</b> jogada em <b>duas rodadas</b>:<ul><li>🏦 uma rodada em <b>moeda dívida</b>: o dinheiro é criado pelos empréstimos do banco</li><li>🌱 uma rodada em <b>moeda livre</b>: o dinheiro é criado e dividido igualmente entre todos os jogadores</li></ul>Mesmas cartas, mesmas regras: só muda a moeda. O propósito do jogo é <b>sentir a diferença</b> entre essas duas moedas."

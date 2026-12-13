@@ -36,7 +36,12 @@
 								muted
 								loop
 								playsinline
+								(loadeddata)="loadedVideos.add(i)"
 								class="slide-media"></video>
+							<div *ngIf="!loadedVideos.has(i)" class="video-loader" role="status">
+								<mat-progress-spinner mode="indeterminate" diameter="40" strokeWidth="4"></mat-progress-spinner>
+								<span>{{ 'TUTORIAL.VIDEO_LOADING' | translate }}</span>
+							</div>
 						</ng-template>
 					</div>
 				</div>

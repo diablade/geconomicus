@@ -5,6 +5,7 @@
 		"NEXT": "Avanti",
 		"FINISH": "Fatto",
 		"GO_TO": "Vai alla diapositiva {{n}}",
+		"VIDEO_LOADING": "Caricamento del video…",
 		"ROUNDS": {
 			"TITLE": "Lo scopo del gioco",
 			"DESC": "Géconomicus è una <b>simulazione economica</b> che si gioca in <b>due manche</b>:<ul><li>🏦 una manche in <b>moneta debito</b>: il denaro è creato dai prestiti della banca</li><li>🌱 una manche in <b>moneta libera</b>: il denaro è creato e condiviso in parti uguali tra tutti i giocatori</li></ul>Stesse carte, stesse regole: cambia solo la moneta. Lo scopo del gioco è <b>sentire la differenza</b> tra queste due monete."

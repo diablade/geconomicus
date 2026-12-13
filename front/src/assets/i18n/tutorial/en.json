@@ -5,6 +5,7 @@
 		"NEXT": "Next",
 		"FINISH": "Done",
 		"GO_TO": "Go to slide {{n}}",
+		"VIDEO_LOADING": "Loading video…",
 		"ROUNDS": {
 			"TITLE": "The aim of the game",
 			"DESC": "Géconomicus is an <b>economic simulation</b> played in <b>two rounds</b>:<ul><li>🏦 one round in <b>debt money</b>: money is created by bank loans</li><li>🌱 one round in <b>free money</b>: money is created and shared equally among all players</li></ul>Same cards, same rules: only the money changes. The aim of the game is to <b>feel the difference</b> between these two currencies."

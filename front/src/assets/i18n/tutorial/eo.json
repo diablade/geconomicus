@@ -5,6 +5,7 @@
 		"NEXT": "Sekva",
 		"FINISH": "Finita",
 		"GO_TO": "Iri al la bildo {{n}}",
+		"VIDEO_LOADING": "Ŝargado de la video…",
 		"ROUNDS": {
 			"TITLE": "La celo de la ludo",
 			"DESC": "Géconomicus estas <b>ekonomia simulado</b> ludata en <b>du raŭndoj</b>:<ul><li>🏦 unu raŭndo per <b>ŝuldo-mono</b>: la mono estas kreata per bankaj kreditoj</li><li>🌱 unu raŭndo per <b>libera mono</b>: la mono estas kreata kaj egale dividata inter ĉiuj ludantoj</li></ul>Samaj kartoj, samaj reguloj: nur la mono ŝanĝiĝas. La celo de la ludo estas <b>senti la diferencon</b> inter tiuj du monoj."

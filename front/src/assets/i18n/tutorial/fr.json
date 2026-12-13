@@ -5,6 +5,7 @@
 		"NEXT": "Suivant",
 		"FINISH": "Terminé",
 		"GO_TO": "Aller à la diapo {{n}}",
+		"VIDEO_LOADING": "Chargement de la vidéo…",
 		"ROUNDS": {
 			"TITLE": "Le but du jeu",
 			"DESC": "Géconomicus est une <b>simulation d'économie</b> qui se joue en <b>deux manches</b> :<ul><li>🏦 une manche en <b>monnaie dette</b> : l'argent est créé par les crédits de la banque</li><li>🌱 une manche en <b>monnaie libre</b> : l'argent est créé et partagé à parts égales entre tous les joueurs</li></ul>Mêmes cartes, mêmes règles : seule la monnaie change. Le but du jeu est de <b>ressentir la différence</b> entre ces deux monnaies."

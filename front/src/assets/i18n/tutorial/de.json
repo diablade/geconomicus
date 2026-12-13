@@ -5,6 +5,7 @@
 		"NEXT": "Weiter",
 		"FINISH": "Fertig",
 		"GO_TO": "Zu Folie {{n}} gehen",
+		"VIDEO_LOADING": "Video wird geladen…",
 		"ROUNDS": {
 			"TITLE": "Das Ziel des Spiels",
 			"DESC": "Géconomicus ist eine <b>Wirtschaftssimulation</b>, die in <b>zwei Runden</b> gespielt wird:<ul><li>🏦 eine Runde mit <b>Schuldgeld</b>: Geld entsteht durch Bankkredite</li><li>🌱 eine Runde mit <b>freiem Geld</b>: Geld wird geschaffen und zu gleichen Teilen unter allen Spielern verteilt</li></ul>Gleiche Karten, gleiche Regeln: nur das Geld ändert sich. Das Ziel des Spiels ist es, <b>den Unterschied</b> zwischen diesen beiden Währungen <b>zu spüren</b>."
