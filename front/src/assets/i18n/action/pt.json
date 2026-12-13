@@ -16,8 +16,11 @@
 		"RECEIVED_GIVE": "{{fromName}} te deu uma carta !",
 		"RECEIVED_ONG": "{{fromName}} te doou {{count}} carta(s) (ação ONG) !",
 		"RECEIVED_ASSOCIATION": "{{fromName}} te deu uma carta (ação Associação) !",
-		"ROBBED_STEAL": "Alguém te roubou uma carta !",
-		"ROBBED_WAR": "Você foi atacado(a) ! 2 cartas te foram tomadas.",
+		"ROBBED_STEAL": "{{fromName}} te roubou uma carta !",
+		"ROBBED_WAR": "{{fromName}} te atacou ! 2 cartas te foram tomadas.",
+		"BROADCAST_STEAL": "{{fromName}} roubou uma carta de {{toName}} !",
+		"BROADCAST_WAR": "{{fromName}} declarou guerra a {{toName}} e {{toName2}} !",
+		"BROADCAST_GIVE": "{{fromName}} fez uma doação a {{toName}} !",
 		"SHOP_HINT": "Produza um quadrado para marcar pontos !",
 		"WHO_HAVE_CARD": {
 			"LABEL": "Quem tem esta carta ?",
@@ -31,11 +34,15 @@
 		},
 		"GIVE": {
 			"LABEL": "Doar uma carta",
-			"DESC": "Ofereça uma das suas cartas a um jogador da sua escolha."
+			"DESC": "Ofereça discretamente uma das suas cartas a um jogador da sua escolha. Só ele saberá."
+		},
+		"PUBLIC_GIVE": {
+			"LABEL": "Doação pública",
+			"DESC": "Ofereça uma das suas cartas a um jogador da sua escolha. Todos os jogadores serão avisados da sua doação."
 		},
 		"STEAL": {
 			"LABEL": "Roubar uma carta",
-			"DESC": "Pegue uma carta de outro jogador. Ele será notificado."
+			"DESC": "Pegue uma carta de outro jogador. Todos os jogadores saberão quem roubou quem."
 		},
 		"SILENT_STEAL": {
 			"LABEL": "Roubo silencioso",
@@ -47,7 +54,7 @@
 		},
 		"WAR": {
 			"LABEL": "Guerra",
-			"DESC": "Roube 2 cartas aleatórias de cada um de 2 jogadores."
+			"DESC": "Roube 2 cartas aleatórias de cada um de 2 jogadores. Todos os jogadores serão avisados."
 		},
 		"ONG": {
 			"LABEL": "ONG",

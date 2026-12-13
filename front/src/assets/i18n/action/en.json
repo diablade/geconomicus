@@ -16,8 +16,11 @@
 		"RECEIVED_GIVE": "{{fromName}} gave you a card!",
 		"RECEIVED_ONG": "{{fromName}} donated {{count}} card(s) to you (ONG action)!",
 		"RECEIVED_ASSOCIATION": "{{fromName}} gave you a card (Association action)!",
-		"ROBBED_STEAL": "Someone stole a card from you!",
-		"ROBBED_WAR": "You were attacked! 2 cards were taken from you.",
+		"ROBBED_STEAL": "{{fromName}} stole a card from you!",
+		"ROBBED_WAR": "{{fromName}} attacked you! 2 cards were taken from you.",
+		"BROADCAST_STEAL": "{{fromName}} stole a card from {{toName}}!",
+		"BROADCAST_WAR": "{{fromName}} waged war on {{toName}} and {{toName2}}!",
+		"BROADCAST_GIVE": "{{fromName}} gave a gift to {{toName}}!",
 		"SHOP_HINT": "Produce a complete set to score points!",
 		"WHO_HAVE_CARD": {
 			"LABEL": "Who has this family?",
@@ -31,11 +34,15 @@
 		},
 		"GIVE": {
 			"LABEL": "Give a card",
-			"DESC": "Give one of your cards to a player of your choice."
+			"DESC": "Quietly give one of your cards to a player of your choice. Only they will know."
+		},
+		"PUBLIC_GIVE": {
+			"LABEL": "Public gift",
+			"DESC": "Give one of your cards to a player of your choice. Every player will hear about your gift."
 		},
 		"STEAL": {
 			"LABEL": "Steal a card",
-			"DESC": "Take a card from another player. They will be notified."
+			"DESC": "Take a card from another player. Every player will know who stole from whom."
 		},
 		"SILENT_STEAL": {
 			"LABEL": "Silent steal",
@@ -47,7 +54,7 @@
 		},
 		"WAR": {
 			"LABEL": "War",
-			"DESC": "Steal 2 random cards from each of 2 players."
+			"DESC": "Steal 2 random cards from each of 2 players. Every player will be told."
 		},
 		"ONG": {
 			"LABEL": "ONG",

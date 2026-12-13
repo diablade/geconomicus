@@ -97,6 +97,11 @@ export class ActionDialogComponent {
 		return this.themesService.getIcon(card.letter) || card.letter;
 	}
 
+	/** Whether the selected action hands one of the player's own cards away. */
+	get givesOwnCard(): boolean {
+		return this.selectedAction?.key === 'give' || this.selectedAction?.key === 'publicGive';
+	}
+
 	canAfford(action: ActionConfig): boolean {
 		return this.data.actionTokens >= action.cost;
 	}
@@ -214,7 +219,7 @@ export class ActionDialogComponent {
 			if (this.selectedAction?.key === 'war' || this.selectedAction?.key === 'association') {
 				this.selectedTarget2 = null;
 				this.step = 'pick-target2';
-			} else if (this.selectedAction?.key === 'give') {
+			} else if (this.givesOwnCard) {
 				this.selectedCard = null;
 				this.step = 'pick-card';
 			} else {
@@ -302,8 +307,8 @@ export class ActionDialogComponent {
 		const targetIdx = this.selectedTarget1.idx;
 
 		let obs$;
-		if (this.selectedAction.key === 'give') {
-			obs$ = this.actionService.give(gameStateId, playerStateIdx, targetIdx, cardKey);
+		if (this.givesOwnCard) {
+			obs$ = this.actionService.give(gameStateId, playerStateIdx, targetIdx, cardKey, this.selectedAction.key);
 		} else if (this.selectedAction.key === 'steal') {
 			obs$ = this.actionService.steal(gameStateId, playerStateIdx, targetIdx, cardKey);
 		} else {

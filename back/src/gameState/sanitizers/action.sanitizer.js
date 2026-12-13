@@ -15,6 +15,7 @@ export const actionSanitize = {
 		giverIdx: Joi.number().integer().min(0).required(),
 		receiverIdx: Joi.number().integer().min(0).required(),
 		cardKey: Joi.string().required(),
+		actionKey: Joi.string().valid('give', 'publicGive').default('give'),
 	}).required(),
 	steal: Joi.object({
 		gameStateId: Joi.string().custom(isValidObjectId).required(),

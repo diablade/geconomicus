@@ -254,9 +254,9 @@ GameStateController.actionWhoHaveCard = asyncHandler(async (req, res) => {
 });
 
 GameStateController.actionGive = asyncHandler(async (req, res) => {
-	const { gameStateId, giverIdx, receiverIdx, cardKey } = req.body;
-	log.info('[GameStateController] giving card', { gameStateId, giverIdx, receiverIdx });
-	const result = await ActionStateService.give(gameStateId, giverIdx, receiverIdx, cardKey);
+	const { gameStateId, giverIdx, receiverIdx, cardKey, actionKey } = req.body;
+	log.info('[GameStateController] giving card', { gameStateId, giverIdx, receiverIdx, actionKey });
+	const result = await ActionStateService.give(gameStateId, giverIdx, receiverIdx, cardKey, actionKey);
 	return res.status(200).json(result);
 });
 

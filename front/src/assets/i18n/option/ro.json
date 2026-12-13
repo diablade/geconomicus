@@ -96,8 +96,8 @@
 		"RECEIVED_GIVE": "{{fromName}} ți-a dat o carte!",
 		"RECEIVED_ONG": "{{fromName}} ți-a donat {{count}} carte/cărți (acțiune ONG)!",
 		"RECEIVED_ASSOCIATION": "{{fromName}} ți-a dat o carte (acțiune Asociație)!",
-		"ROBBED_STEAL": "Cineva ți-a furat o carte!",
-		"ROBBED_WAR": "Ai fost atacat! Ți-au fost luate 2 cărți.",
+		"ROBBED_STEAL": "{{fromName}} ți-a furat o carte!",
+		"ROBBED_WAR": "{{fromName}} te-a atacat! Ți-au fost luate 2 cărți.",
 		"SHOP_HINT": "Produ un pătrat ca să câștigi puncte!",
 		"WHO_HAVE_CARD": {
 			"LABEL": "Cine are această familie?",
@@ -111,11 +111,11 @@
 		},
 		"GIVE": {
 			"LABEL": "Dă o carte",
-			"DESC": "Oferă una dintre cărțile tale unui jucător la alegere."
+			"DESC": "Oferă discret una dintre cărțile tale unui jucător la alegere. Doar el va ști."
 		},
 		"STEAL": {
 			"LABEL": "Fură o carte",
-			"DESC": "Ia o carte de la alt jucător. Va fi anunțat."
+			"DESC": "Ia o carte de la alt jucător. Toți jucătorii vor ști cine pe cine a furat."
 		},
 		"SILENT_STEAL": {
 			"LABEL": "Furt silențios",
@@ -127,7 +127,7 @@
 		},
 		"WAR": {
 			"LABEL": "Război",
-			"DESC": "Fură 2 cărți la întâmplare de la fiecare dintre 2 jucători."
+			"DESC": "Fură 2 cărți la întâmplare de la fiecare dintre 2 jucători. Toți jucătorii vor fi anunțați."
 		},
 		"ONG": {
 			"LABEL": "ONG",

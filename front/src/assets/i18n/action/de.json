@@ -16,8 +16,11 @@
 		"RECEIVED_GIVE": "{{fromName}} hat dir eine Karte gegeben!",
 		"RECEIVED_ONG": "{{fromName}} hat dir {{count}} Karte(n) geschenkt (NGO-Aktion)!",
 		"RECEIVED_ASSOCIATION": "{{fromName}} hat dir eine Karte gegeben (Verein-Aktion)!",
-		"ROBBED_STEAL": "Jemand hat dir eine Karte gestohlen!",
-		"ROBBED_WAR": "Du wurdest angegriffen! Dir wurden 2 Karten genommen.",
+		"ROBBED_STEAL": "{{fromName}} hat dir eine Karte gestohlen!",
+		"ROBBED_WAR": "{{fromName}} hat dich angegriffen! Dir wurden 2 Karten genommen.",
+		"BROADCAST_STEAL": "{{fromName}} hat {{toName}} eine Karte gestohlen!",
+		"BROADCAST_WAR": "{{fromName}} hat {{toName}} und {{toName2}} den Krieg erklärt!",
+		"BROADCAST_GIVE": "{{fromName}} hat {{toName}} eine Karte geschenkt!",
 		"SHOP_HINT": "Stelle ein Quadrat her, um Punkte zu sammeln!",
 		"WHO_HAVE_CARD": {
 			"LABEL": "Wer hat diese Karte?",
@@ -31,11 +34,15 @@
 		},
 		"GIVE": {
 			"LABEL": "Karte geben",
-			"DESC": "Schenke einem Spieler deiner Wahl eine deiner Karten."
+			"DESC": "Schenke einem Spieler deiner Wahl unauffällig eine deiner Karten. Nur er erfährt es."
+		},
+		"PUBLIC_GIVE": {
+			"LABEL": "Öffentliches Geschenk",
+			"DESC": "Schenke einem Spieler deiner Wahl eine deiner Karten. Alle Spieler erfahren von deinem Geschenk."
 		},
 		"STEAL": {
 			"LABEL": "Karte stehlen",
-			"DESC": "Nimm einem anderen Spieler eine Karte weg. Er wird benachrichtigt."
+			"DESC": "Nimm einem anderen Spieler eine Karte weg. Alle Spieler erfahren, wer wen bestohlen hat."
 		},
 		"SILENT_STEAL": {
 			"LABEL": "Stiller Diebstahl",
@@ -47,7 +54,7 @@
 		},
 		"WAR": {
 			"LABEL": "Krieg",
-			"DESC": "Stiehl 2 zufällige Karten von jedem der 2 Spieler."
+			"DESC": "Stiehl 2 zufällige Karten von jedem der 2 Spieler. Alle Spieler werden benachrichtigt."
 		},
 		"ONG": {
 			"LABEL": "NGO",

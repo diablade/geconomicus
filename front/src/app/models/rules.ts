@@ -61,6 +61,7 @@ export class Rules {
 	actions: ActionConfig[] = [
 		{ key: 'whoHaveCard', labelKey: 'ACTION.WHO_HAVE_CARD.LABEL', descriptionKey: 'ACTION.WHO_HAVE_CARD.DESC', cost: 1, enabled: true },
 		{ key: 'give', labelKey: 'ACTION.GIVE.LABEL', descriptionKey: 'ACTION.GIVE.DESC', cost: 2, enabled: true },
+		{ key: 'publicGive', labelKey: 'ACTION.PUBLIC_GIVE.LABEL', descriptionKey: 'ACTION.PUBLIC_GIVE.DESC', cost: 3, enabled: true },
 		{ key: 'steal', labelKey: 'ACTION.STEAL.LABEL', descriptionKey: 'ACTION.STEAL.DESC', cost: 2, enabled: true },
 		{ key: 'silentSteal', labelKey: 'ACTION.SILENT_STEAL.LABEL', descriptionKey: 'ACTION.SILENT_STEAL.DESC', cost: 3, enabled: true },
 		{ key: 'association', labelKey: 'ACTION.ASSOCIATION.LABEL', descriptionKey: 'ACTION.ASSOCIATION.DESC', cost: 3, enabled: true },
@@ -79,6 +80,8 @@ export function getActionIcon(actionKey: string): string {
 			return '🔎';
 		case 'give':
 			return '🫴';
+		case 'publicGive':
+			return '🎁';
 		case 'steal':
 			return '💥';
 		case 'silentSteal':

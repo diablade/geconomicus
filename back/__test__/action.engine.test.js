@@ -119,6 +119,20 @@ describe('ActionEngine — give', () => {
 
 		expect(() => ActionEngine.give(entry, 0, 1, 'NOPE')).toThrow('ERROR.CARD_NOT_FOUND');
 	});
+
+	it('charges the publicGive cost and marks the event public', () => {
+		const entry = makeEntry(makeGameState(), [
+			{ key: 'give', enabled: true, cost: 2 },
+			{ key: 'publicGive', enabled: true, cost: 3 },
+		]);
+		const cardKey = entry.gameState.playersStates[0].cards[0].key;
+
+		const { giver, receiver } = ActionEngine.give(entry, 0, 1, cardKey, 'publicGive');
+
+		expect(keysOf(receiver)).toContain(cardKey);
+		expect(giver.actionTokens).toBe(2);
+		expect(entry.events[0].payload.public).toBe(true);
+	});
 });
 
 describe('ActionEngine — steal and silentSteal', () => {

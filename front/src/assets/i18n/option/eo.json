@@ -96,8 +96,8 @@
 		"RECEIVED_GIVE": "{{fromName}} donis al vi karton!",
 		"RECEIVED_ONG": "{{fromName}} donacis al vi {{count}} karto(j)n (ago NRO)!",
 		"RECEIVED_ASSOCIATION": "{{fromName}} donis al vi karton (ago Asocio)!",
-		"ROBBED_STEAL": "Iu ŝtelis de vi karton!",
-		"ROBBED_WAR": "Oni atakis vin! 2 kartoj estis prenitaj de vi.",
+		"ROBBED_STEAL": "{{fromName}} ŝtelis de vi karton!",
+		"ROBBED_WAR": "{{fromName}} atakis vin! 2 kartoj estis prenitaj de vi.",
 		"SHOP_HINT": "Produktu kvadraton por gajni poentojn!",
 		"WHO_HAVE_CARD": {
 			"LABEL": "Kiu havas ĉi tiun familion?",
@@ -111,11 +111,11 @@
 		},
 		"GIVE": {
 			"LABEL": "Doni karton",
-			"DESC": "Donacu unu el viaj kartoj al ludanto laŭ via elekto."
+			"DESC": "Diskrete donacu unu el viaj kartoj al ludanto laŭ via elekto. Nur tiu scios."
 		},
 		"STEAL": {
 			"LABEL": "Ŝteli karton",
-			"DESC": "Prenu karton de alia ludanto. Li estos sciigita."
+			"DESC": "Prenu karton de alia ludanto. Ĉiuj ludantoj scios, kiu ŝtelis de kiu."
 		},
 		"SILENT_STEAL": {
 			"LABEL": "Silenta ŝtelo",
@@ -127,7 +127,7 @@
 		},
 		"WAR": {
 			"LABEL": "Milito",
-			"DESC": "Ŝtelu 2 hazardajn kartojn de ĉiu el 2 ludantoj."
+			"DESC": "Ŝtelu 2 hazardajn kartojn de ĉiu el 2 ludantoj. Ĉiuj ludantoj estos sciigitaj."
 		},
 		"ONG": {
 			"LABEL": "NRO",

@@ -96,8 +96,8 @@
 		"RECEIVED_GIVE": "{{fromName}} ti je dao kartu!",
 		"RECEIVED_ONG": "{{fromName}} ti je poklonio {{count}} kartu/karata (NVO akcija)!",
 		"RECEIVED_ASSOCIATION": "{{fromName}} ti je dao kartu (akcija Udruženje)!",
-		"ROBBED_STEAL": "Neko ti je ukrao kartu!",
-		"ROBBED_WAR": "Napadnut si! Oduzete su ti 2 karte.",
+		"ROBBED_STEAL": "{{fromName}} ti je ukrao kartu!",
+		"ROBBED_WAR": "{{fromName}} te je napao! Oduzete su ti 2 karte.",
 		"SHOP_HINT": "Proizvedi kvadrat da osvojiš poene!",
 		"WHO_HAVE_CARD": {
 			"LABEL": "Ko ima ovu porodicu?",
@@ -111,11 +111,11 @@
 		},
 		"GIVE": {
 			"LABEL": "Daj kartu",
-			"DESC": "Pokloni jednu od svojih karata igraču po izboru."
+			"DESC": "Diskretno pokloni jednu od svojih karata igraču po izboru. Samo on će znati."
 		},
 		"STEAL": {
 			"LABEL": "Ukradi kartu",
-			"DESC": "Uzmi kartu drugom igraču. Biće obavešten."
+			"DESC": "Uzmi kartu drugom igraču. Svi igrači će znati ko je koga pokrao."
 		},
 		"SILENT_STEAL": {
 			"LABEL": "Tiha krađa",
@@ -127,7 +127,7 @@
 		},
 		"WAR": {
 			"LABEL": "Rat",
-			"DESC": "Ukradi po 2 nasumične karte od svakog od 2 igrača."
+			"DESC": "Ukradi po 2 nasumične karte od svakog od 2 igrača. Svi igrači će biti obavešteni."
 		},
 		"ONG": {
 			"LABEL": "NVO",

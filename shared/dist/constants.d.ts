@@ -139,6 +139,7 @@ export declare const IO: {
         readonly CONNECTIONS_SNAPSHOT: "pcs";
         readonly ACTION_DONE: "pad";
         readonly ACTION_ROBBED: "par";
+        readonly ACTION_BROADCAST: "pab";
         readonly ACTION_TOKENS_UPDATED: "patu";
         readonly STATE_SYNC: "pss";
         readonly TAKEN_OVER: "pto";

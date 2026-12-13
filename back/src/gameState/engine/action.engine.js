@@ -57,10 +57,10 @@ ActionEngine.twoPoorestPlayers = (gameState, excludeIdx) =>
 /** Up to `count` cards drawn at random from a hand, without replacement. */
 const randomCards = (player, count) => _.shuffle(player.cards).slice(0, Math.min(count, player.cards.length));
 
-/** Hand one card to another player, freely. */
-ActionEngine.give = (entry, giverIdx, receiverIdx, cardKey) => {
+/** Hand one card to another player, under `give` (only the receiver knows) or `publicGive` (the whole table is told). */
+ActionEngine.give = (entry, giverIdx, receiverIdx, cardKey, actionKey = 'give') => {
 	const { gameState, rules, events } = entry;
-	const action = configOf(rules, 'give');
+	const action = configOf(rules, actionKey);
 	const giver = aliveOrThrow(gameState, giverIdx, 'ERROR.PLAYER_NOT_FOUND');
 	const receiver = aliveOrThrow(gameState, receiverIdx, 'ERROR.TARGET_NOT_FOUND');
 	const card = cardOrThrow(giver, cardKey);
@@ -73,7 +73,7 @@ ActionEngine.give = (entry, giverIdx, receiverIdx, cardKey) => {
 		EventHelper.createEvent(DB_EVENTS.ACTION_GIVE, gameState, {
 			emitter: giverIdx,
 			receiver: receiverIdx,
-			payload: { card },
+			payload: { card, public: actionKey === 'publicGive' },
 		})
 	);
 

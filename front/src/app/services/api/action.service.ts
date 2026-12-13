@@ -30,12 +30,13 @@ export class ActionService {
 		);
 	}
 
-	give(gameStateId: string, giverIdx: number, receiverIdx: number, cardKey: string): Observable<any> {
+	give(gameStateId: string, giverIdx: number, receiverIdx: number, cardKey: string, actionKey = 'give'): Observable<any> {
 		return this.http.post<any>(environment.API_HOST + environment.ACTION.GIVE, {
 			gameStateId,
 			giverIdx,
 			receiverIdx,
 			cardKey,
+			actionKey,
 		});
 	}
 

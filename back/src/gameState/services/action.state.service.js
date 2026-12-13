@@ -10,18 +10,29 @@ const ActionStateService = {};
 const _notify = (gameStateId, targetIdx, event, payload) =>
 	socket.emitAckTo(ROOMS.playerState(gameStateId, targetIdx), event, payload);
 
+/** Tell every player of the game who did an action to whom. */
+const _broadcast = (gameStateId, actionKey, actor, targets) =>
+	socket.emitTo(ROOMS.gameState(gameStateId), IO.PLAYER.ACTION_BROADCAST, {
+		actionKey,
+		fromIdx: actor.idx,
+		fromName: actor.name,
+		toIdxs: targets.map((t) => t.idx),
+		toNames: targets.map((t) => t.name),
+	});
+
 // ─── GIVE ────────────────────────────────────────────────────────────────────
 
-/** Hand one card to another player. */
-ActionStateService.give = async (gameStateId, giverIdx, receiverIdx, cardKey) => {
+/** Hand one card to another player, announced to the whole game when `actionKey` is `publicGive`. */
+ActionStateService.give = async (gameStateId, giverIdx, receiverIdx, cardKey, actionKey = 'give') => {
 	return await GameStateManager.withQueue(gameStateId, async (entry) => {
-		const { giver, receiver, card } = ActionEngine.give(entry, giverIdx, receiverIdx, cardKey);
+		const { giver, receiver, card } = ActionEngine.give(entry, giverIdx, receiverIdx, cardKey, actionKey);
 
 		_notify(gameStateId, receiverIdx, IO.PLAYER.ACTION_DONE, {
-			actionKey: 'give',
+			actionKey,
 			card,
 			fromAvatarIdx: giver.avatarIdx,
 		});
+		if (actionKey === 'publicGive') _broadcast(gameStateId, actionKey, giver, [receiver]);
 		SyncHelper.emitPlayerSync(gameStateId, [giver, receiver]);
 
 		return { cardsLK: giver.cards, actionTokens: giver.actionTokens };
@@ -30,12 +41,17 @@ ActionStateService.give = async (gameStateId, giverIdx, receiverIdx, cardKey) =>
 
 // ─── STEAL ───────────────────────────────────────────────────────────────────
 
-/** Take one named card from another player, who is told. */
+/** Take one named card from another player; the whole game is told who robbed whom. */
 ActionStateService.steal = async (gameStateId, stealerIdx, victimIdx, cardKey) => {
 	return await GameStateManager.withQueue(gameStateId, async (entry) => {
 		const { stealer, victim, card } = ActionEngine.steal(entry, stealerIdx, victimIdx, cardKey);
 
-		_notify(gameStateId, victimIdx, IO.PLAYER.ACTION_ROBBED, { actionKey: 'steal', card });
+		_notify(gameStateId, victimIdx, IO.PLAYER.ACTION_ROBBED, {
+			actionKey: 'steal',
+			card,
+			fromAvatarIdx: stealer.avatarIdx,
+		});
+		_broadcast(gameStateId, 'steal', stealer, [victim]);
 		SyncHelper.emitPlayerSync(gameStateId, [stealer, victim]);
 
 		return { cardsLK: stealer.cards, actionTokens: stealer.actionTokens };
@@ -78,14 +94,19 @@ ActionStateService.association = async (gameStateId, giverIdx, cardKeys, targetI
 
 // ─── WAR ─────────────────────────────────────────────────────────────────────
 
-/** Take two random cards from each of two victims. */
+/** Take two random cards from each of two victims; the whole game is told who attacked whom. */
 ActionStateService.war = async (gameStateId, attackerIdx, victim1Idx, victim2Idx) => {
 	return await GameStateManager.withQueue(gameStateId, async (entry) => {
 		const { attacker, victims, stolen } = ActionEngine.war(entry, attackerIdx, victim1Idx, victim2Idx);
 
 		victims.forEach((victim, i) =>
-			_notify(gameStateId, victim.idx, IO.PLAYER.ACTION_ROBBED, { actionKey: 'war', cards: stolen[i] })
+			_notify(gameStateId, victim.idx, IO.PLAYER.ACTION_ROBBED, {
+				actionKey: 'war',
+				cards: stolen[i],
+				fromAvatarIdx: attacker.avatarIdx,
+			})
 		);
+		_broadcast(gameStateId, 'war', attacker, victims);
 		SyncHelper.emitPlayerSync(gameStateId, [attacker, ...victims]);
 
 		return { cardsLK: attacker.cards, actionTokens: attacker.actionTokens };

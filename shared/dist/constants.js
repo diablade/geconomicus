@@ -163,6 +163,7 @@ export const IO = {
         CONNECTIONS_SNAPSHOT: 'pcs',
         ACTION_DONE: 'pad',
         ACTION_ROBBED: 'par',
+        ACTION_BROADCAST: 'pab',
         ACTION_TOKENS_UPDATED: 'patu',
         STATE_SYNC: 'pss', // absolute LK rows of the affected players → table room (ADR-0008)
         TAKEN_OVER: 'pto', // server → player device: an animator is driving; show overlay

@@ -582,11 +582,24 @@ export class PlayerStateService {
 			const updatedCards = this.cardsSubject.getValue().filter((c: Card) => !stolenKeys.includes(c.key));
 			this.cardsSubject.next(updatedCards);
 			if (!data.silent) {
+				const thief = this.avatarsSubject.getValue().find((a) => a.idx == data.fromAvatarIdx);
 				const msgKey = data.actionKey === 'war' ? 'ACTION.ROBBED_WAR' : 'ACTION.ROBBED_STEAL';
 				this.dialog.open(InformationDialogComponent, {
-					data: { message: this.i18nService.instant(msgKey) },
+					data: { message: this.i18nService.instant(msgKey, { fromName: thief?.name }) },
 				});
 			}
+		});
+
+		this.wsService.on(IO.PLAYER.ACTION_BROADCAST, (data: any) => {
+			const involved = [data.fromIdx, ...data.toIdxs].some((idx) => Number(idx) === Number(this.playerStateIdx));
+			if (involved) return;
+			const msgKey = { steal: 'ACTION.BROADCAST_STEAL', war: 'ACTION.BROADCAST_WAR', publicGive: 'ACTION.BROADCAST_GIVE' }[
+				data.actionKey as string
+			];
+			if (!msgKey) return;
+			this.snackbarService.showNotif(
+				this.i18nService.instant(msgKey, { fromName: data.fromName, toName: data.toNames[0], toName2: data.toNames[1] })
+			);
 		});
 
 		// Credit events
@@ -881,6 +894,7 @@ export class PlayerStateService {
 		this.wsService.off(IO.PLAYER.TRANSACTION_DONE);
 		this.wsService.off(IO.PLAYER.ACTION_DONE);
 		this.wsService.off(IO.PLAYER.ACTION_ROBBED);
+		this.wsService.off(IO.PLAYER.ACTION_BROADCAST);
 		this.wsService.off(IO.CREDIT.NEW);
 		this.wsService.off(IO.CREDIT.FREE_MONEY);
 		this.wsService.off(IO.CREDIT.CANCELED);

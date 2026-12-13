@@ -105,7 +105,7 @@
 
 	<!-- PICK CARD STEP (steal / silent-steal: target's cards; give: own cards) -->
 	<div *ngIf="step === 'pick-card'" class="step-section">
-		<ng-container *ngIf="selectedAction?.key === 'give'">
+		<ng-container *ngIf="givesOwnCard">
 			<div class="card-grid">
 				<div
 					*ngFor="let card of data.myCards"
@@ -131,7 +131,7 @@
 				</div>
 			</div>
 		</ng-container>
-		<ng-container *ngIf="selectedAction?.key !== 'give'">
+		<ng-container *ngIf="!givesOwnCard">
 			<div *ngIf="targetCardsLoading" class="text-center p-3 w-100">
 				<mat-spinner diameter="40"></mat-spinner>
 			</div>
