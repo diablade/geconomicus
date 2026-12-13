@@ -108,7 +108,7 @@ Chart.register(zoomPlugin);
 
 const POVERTY_SHARE_OF_MEDIAN = 0.6;
 
-/** Tones of the two money colours already used by the score bars, one per game of that type. */
+/** Tones that tell games of the same type apart on their chip and sheet. */
 const DEBT_TONES = ['#1d5c87', '#2c7fb8', '#6aa9d4', '#9fd0f5'];
 const JUNE_TONES = ['#b06407', '#d97e12', '#f0932a', '#f5b970'];
 

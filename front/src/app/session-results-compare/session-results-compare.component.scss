@@ -655,7 +655,10 @@
 				overflow: hidden;
 				transition: width 0.3s ease;
 				&.coins {
-					background: #5c6bc0;
+					background: #cd9000;
+				}
+				&.cards {
+					background: #485cad;
 				}
 				i {
 					padding-left: 3px;

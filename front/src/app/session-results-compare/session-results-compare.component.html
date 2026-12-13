@@ -218,11 +218,15 @@
 									<div class="score-row" *ngFor="let bar of board.bars">
 										<span class="score-name" [ngClass]="metalOf(bar.entry.rank)">{{ bar.entry.avatar.name }}</span>
 										<span class="credits">{{ bar.entry.credits ? '🏦' + bar.entry.credits : '' }}</span>
-										<div class="score-bar">
+										<div
+											class="score-bar"
+											[matTooltip]="
+												'💰 ' + num(bar.entry.coins) + ' · 🃏 ' + num(bar.entry.cardsValue) + (bar.entry.debt ? ' · 💳 ' + num(bar.entry.debt) : '')
+											">
 											<span class="fill coins" [style.width.%]="bar.coinsPercent">
 												<i>💰 {{ num(bar.entry.coins) }}</i>
 											</span>
-											<span class="fill" [style.width.%]="bar.cardsPercent" [style.background]="card.color">
+											<span class="fill cards" [style.width.%]="bar.cardsPercent">
 												<i>🃏 {{ num(bar.entry.cardsValue) }}</i>
 											</span>
 											<span
