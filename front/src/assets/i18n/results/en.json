@@ -72,6 +72,8 @@
 			"PRODUCTIONS_SHORT": "pr",
 			"REMOVE_BORROWED": "Remove this borrowed game",
 			"ADD_GAME": "+ add a game",
+			"FOLD_ALL": "Collapse all",
+			"UNFOLD_ALL": "Expand all",
 			"BORROWED_FROM": "borrowed from {{name}}",
 			"KEY_FIGURES": "Key figures of the game",
 			"SPECIFIC_JUNE": "Specific to the free currency",
@@ -118,7 +120,6 @@
 			"PERIOD_SECONDS": "{{n}} s",
 			"CHECK_ALL": "Check all",
 			"UNCHECK_ALL": "Uncheck all",
-			"FEELINGS": "Players' feelings",
 			"NO_ANSWER": "No answer.",
 			"ANSWERS": "{{count}} answer(s)",
 			"DATA_HEALTH": "Data health",
@@ -178,7 +179,10 @@
 			"CHART_NET_WEALTH": "Net wealth",
 			"HEALTH_ALIVE_COUNT": "Lives in play",
 			"HEALTH_LIFE_COINS": "{{name}} — life {{ordinal}} · coins",
-			"HEALTH_LIFE_CARDS": "{{name}} — life {{ordinal}} · goods"
+			"HEALTH_LIFE_CARDS": "{{name}} — life {{ordinal}} · goods",
+			"MIRROR": "Your feelings vs the other players",
+			"MIRROR_SELF": "How you see yourselves",
+			"MIRROR_GROUP": "How you see the others"
 		}
 	}
 }

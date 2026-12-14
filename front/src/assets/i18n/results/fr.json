@@ -72,6 +72,8 @@
 			"PRODUCTIONS_SHORT": "pr",
 			"REMOVE_BORROWED": "Retirer cette partie empruntée",
 			"ADD_GAME": "+ ajouter une partie",
+			"FOLD_ALL": "Tout replier",
+			"UNFOLD_ALL": "Tout ouvrir",
 			"BORROWED_FROM": "empruntée à {{name}}",
 			"KEY_FIGURES": "Chiffres clés de la partie",
 			"SPECIFIC_JUNE": "Propre à la monnaie libre",
@@ -118,7 +120,6 @@
 			"PERIOD_SECONDS": "{{n}} s",
 			"CHECK_ALL": "Tout cocher",
 			"UNCHECK_ALL": "Tout décocher",
-			"FEELINGS": "Ressentis des joueurs",
 			"NO_ANSWER": "Aucune réponse.",
 			"ANSWERS": "{{count}} réponse(s)",
 			"DATA_HEALTH": "Santé des données",
@@ -178,7 +179,10 @@
 			"CHART_NET_WEALTH": "Richesse nette",
 			"HEALTH_ALIVE_COUNT": "Vies en jeu",
 			"HEALTH_LIFE_COINS": "{{name}} — vie {{ordinal}} · pièces",
-			"HEALTH_LIFE_CARDS": "{{name}} — vie {{ordinal}} · biens"
+			"HEALTH_LIFE_CARDS": "{{name}} — vie {{ordinal}} · biens",
+			"MIRROR": "Vos ressentis vs les autres joueurs",
+			"MIRROR_SELF": "Comment vous vous voyez",
+			"MIRROR_GROUP": "Comment vous voyez les autres"
 		}
 	}
 }

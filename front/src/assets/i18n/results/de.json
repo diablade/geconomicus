@@ -72,6 +72,8 @@
 			"PRODUCTIONS_SHORT": "Pr.",
 			"REMOVE_BORROWED": "Dieses ausgeliehene Spiel entfernen",
 			"ADD_GAME": "+ Spiel hinzufügen",
+			"FOLD_ALL": "Alle zuklappen",
+			"UNFOLD_ALL": "Alle aufklappen",
 			"BORROWED_FROM": "ausgeliehen von {{name}}",
 			"KEY_FIGURES": "Kennzahlen des Spiels",
 			"SPECIFIC_JUNE": "Spezifisch für das freie Geld",
@@ -118,7 +120,6 @@
 			"PERIOD_SECONDS": "{{n}} s",
 			"CHECK_ALL": "Alles auswählen",
 			"UNCHECK_ALL": "Alles abwählen",
-			"FEELINGS": "Empfindungen der Spieler",
 			"NO_ANSWER": "Keine Antwort.",
 			"ANSWERS": "{{count}} Antwort(en)",
 			"DATA_HEALTH": "Datenqualität",
@@ -178,7 +179,10 @@
 			"CHART_NET_WEALTH": "Nettovermögen",
 			"HEALTH_ALIVE_COUNT": "Leben im Spiel",
 			"HEALTH_LIFE_COINS": "{{name}} — Leben {{ordinal}} · Münzen",
-			"HEALTH_LIFE_CARDS": "{{name}} — Leben {{ordinal}} · Waren"
+			"HEALTH_LIFE_CARDS": "{{name}} — Leben {{ordinal}} · Waren",
+			"MIRROR": "Ihr vs die anderen Spieler",
+			"MIRROR_SELF": "Wie ihr euch seht",
+			"MIRROR_GROUP": "Wie ihr die anderen seht"
 		}
 	}
 }

@@ -7,7 +7,7 @@ import { SurveyService } from '../services/api/survey.service';
 import { I18nService } from '../services/i18n.service';
 import { feelingsChartData, feelingsChartOptions } from '../services/feelings-chart';
 import { PROFILE_QUESTIONS, profileOptionKey } from '../survey/survey-profile';
-import { BUBBLE_MAX, CaseFilter, FeelingSummary, ResearchRow, emptyCaseFilter, matchesCase, summarizeFeelings } from './research';
+import { BUBBLE_MAX, CaseFilter, FeelingSummary, ResearchRow, ScaleStep, emptyCaseFilter, matchesCase, summarizeFeelings } from './research';
 
 type ResultsMode = 'cloud' | 'percent';
 
@@ -17,6 +17,9 @@ interface CaseView {
 	feelings: FeelingSummary[];
 	cloud?: ChartConfiguration<'bubble'>['data'];
 	cloudOptions?: ChartConfiguration<'bubble'>['options'];
+	othersCloud?: ChartConfiguration<'bubble'>['data'];
+	othersCloudOptions?: ChartConfiguration<'bubble'>['options'];
+	folded: { [side: string]: boolean };
 }
 
 interface SessionOption {
@@ -102,7 +105,7 @@ export class SurveysComponent implements OnInit, OnDestroy {
 
 	/** A case built on the given filter, already computed. */
 	newCase(filter: CaseFilter = emptyCaseFilter()): CaseView {
-		const view: CaseView = { filter, answers: 0, feelings: [] };
+		const view: CaseView = { filter, answers: 0, feelings: [], folded: {} };
 		this.refresh(view);
 		return view;
 	}
@@ -115,20 +118,45 @@ export class SurveysComponent implements OnInit, OnDestroy {
 		this.buildCloud(view);
 	}
 
-	/** Draws a case as the results page's bubble cloud, each bubble sized like its percentage bubble so pooled games never blow it up. */
+	/**
+	 * Draws a case as the results page's two bubble clouds, the players' own answers and how they saw the rest of the group,
+	 * each bubble sized like its percentage bubble so pooled games never blow it up.
+	 */
 	buildCloud(view: CaseView): void {
+		const others = view.feelings.flatMap((feeling) => (feeling.group ? [{ ...feeling, steps: feeling.group.steps }] : []));
+		[view.cloud, view.cloudOptions] = this.cloud(view.feelings);
+		[view.othersCloud, view.othersCloudOptions] = this.cloud(others);
+	}
+
+	/** One bubble cloud over the given questions, in their order. */
+	private cloud(
+		feelings: FeelingSummary[]
+	): [ChartConfiguration<'bubble'>['data'], ChartConfiguration<'bubble'>['options']] {
 		const translate = (key: string) => this.i18nService.instant(key);
-		const dims = view.feelings.map((feeling, index) => ({
-			...feeling,
-			index,
-			points: feeling.steps
-				.filter((step) => step.count)
-				.map((step): CloudPoint => ({ x: index, y: step.value, count: step.count, percent: step.percent, size: step.size })),
-		}));
-		view.cloud = feelingsChartData(dims, translate, (point) => point.size / 2);
-		view.cloudOptions = feelingsChartOptions<CloudPoint>(dims, translate, (point) =>
-			this.i18nService.instant('RESEARCH.STEP', { count: point.count, percent: point.percent || '<1' })
-		);
+		const dims = feelings.map((feeling, index) => ({ ...feeling, index, points: this.cloudPoints(feeling.steps, index) }));
+		return [
+			feelingsChartData(dims, translate, (point) => point.size / 2),
+			feelingsChartOptions<CloudPoint>(dims, translate, (point) =>
+				this.i18nService.instant('RESEARCH.STEP', { count: point.count, percent: point.percent || '<1' })
+			),
+		];
+	}
+
+	/** Whether any answer kept by a case rated the rest of the group. */
+	hasGroup(view: CaseView): boolean {
+		return view.feelings.some((feeling) => feeling.group?.answered);
+	}
+
+	/** Folds or unfolds one of a case's two bubble clouds. */
+	toggleFold(view: CaseView, side: 'self' | 'others'): void {
+		view.folded[side] = !view.folded[side];
+	}
+
+	/** One cloud bubble per answered step of a question. */
+	private cloudPoints(steps: ScaleStep[], index: number): CloudPoint[] {
+		return steps
+			.filter((step) => step.count)
+			.map((step) => ({ x: index, y: step.value, count: step.count, percent: step.percent, size: step.size }));
 	}
 
 	/** Adds a case on the right, starting from the filters of the last one so only what differs needs changing. */

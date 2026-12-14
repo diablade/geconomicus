@@ -72,6 +72,8 @@
 			"PRODUCTIONS_SHORT": "pr",
 			"REMOVE_BORROWED": "Elimină acest joc împrumutat",
 			"ADD_GAME": "+ adaugă un joc",
+			"FOLD_ALL": "Restrânge tot",
+			"UNFOLD_ALL": "Extinde tot",
 			"BORROWED_FROM": "împrumutat de la {{name}}",
 			"KEY_FIGURES": "Cifre cheie ale jocului",
 			"SPECIFIC_JUNE": "Specific monedei libere",
@@ -118,7 +120,6 @@
 			"PERIOD_SECONDS": "{{n}} s",
 			"CHECK_ALL": "Selectează tot",
 			"UNCHECK_ALL": "Deselectați tot",
-			"FEELINGS": "Sentimentele jucătorilor",
 			"NO_ANSWER": "Niciun răspuns.",
 			"ANSWERS": "{{count}} răspuns(uri)",
 			"DATA_HEALTH": "Sănătatea datelor",
@@ -178,7 +179,10 @@
 			"CHART_NET_WEALTH": "Bogăție netă",
 			"HEALTH_ALIVE_COUNT": "Vieți în joc",
 			"HEALTH_LIFE_COINS": "{{name}} — viața {{ordinal}} · monede",
-			"HEALTH_LIFE_CARDS": "{{name}} — viața {{ordinal}} · bunuri"
+			"HEALTH_LIFE_CARDS": "{{name}} — viața {{ordinal}} · bunuri",
+			"MIRROR": "Voi vs ceilalți jucători",
+			"MIRROR_SELF": "Cum vă vedeți",
+			"MIRROR_GROUP": "Cum îi vedeți pe ceilalți"
 		}
 	}
 }

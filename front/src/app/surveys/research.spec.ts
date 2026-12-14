@@ -43,4 +43,15 @@ describe('research', () => {
 		expect(happy.steps.find((s) => s.value === -1)?.size).toBeGreaterThan(0);
 		expect(happy.mean).toBeCloseTo((900 * 3 - 1) / 901, 5);
 	});
+
+	it('summarizes how players saw the group apart from their own answer, skipping answers sent before the group questions', () => {
+		const sawGreedy = row({ greedyGenerous: 2, others: { ...new Feedback().others, greedyGenerous: -3 } });
+		const before = row({ greedyGenerous: 1, others: undefined as unknown as ResearchRow['others'] });
+		const [, , poorRich, , , greedy] = summarizeFeelings([sawGreedy, before]);
+		expect(greedy.key).toBe('greedyGenerous');
+		expect(greedy.mean).toBeCloseTo(1.5, 5);
+		expect(greedy.group?.answered).toBe(1);
+		expect(greedy.group?.mean).toBe(-3);
+		expect(poorRich.group).toBeUndefined();
+	});
 });

@@ -46,6 +46,9 @@
 		</button>
 
 		<button type="button" class="cp-add" (click)="addGame()">{{ 'RESULTS.COMPARE.ADD_GAME' | translate }}</button>
+		<button type="button" class="cp-toggle cp-fold-all" (click)="toggleAll()">
+			{{ (anyOpen() ? 'RESULTS.COMPARE.FOLD_ALL' : 'RESULTS.COMPARE.UNFOLD_ALL') | translate }}
+		</button>
 	</div>
 
 	<!-- ── fiches défilant ensemble + tiroir évènements pleine hauteur ── -->
@@ -67,71 +70,98 @@
 					</header>
 					<div class="cp-fiche-body">
 						<div class="cp-metrics">
-							<div class="cp-block-head"><span>{{ 'RESULTS.COMPARE.KEY_FIGURES' | translate }}</span></div>
-							<div class="cp-metric" *ngFor="let row of card.primary">
-								<span class="cp-metric-label">
-									<ng-container *ngIf="row.icon">{{ row.icon }}</ng-container>
-									{{ row.label | translate: row.params }}
-									<fa-icon
-										*ngIf="row.info"
-										class="cp-info"
-										[icon]="faCircleInfo"
-										[matTooltip]="row.info | translate"
-									></fa-icon>
-								</span>
-								<span class="cp-metric-value">
-									{{ row.value }}
-									<ng-container *ngIf="row.unit">{{ row.unit | translate }}</ng-container>
-								</span>
-								<span class="cp-metric-growth" [class.void]="!row.growth">{{ row.growth || '—' }}</span>
-							</div>
+							<button
+								type="button"
+								class="cp-block-head cp-collapser"
+								[attr.aria-expanded]="isOpen(card, 'metrics')"
+								(click)="toggleFold(card, 'metrics')">
+								<span class="cp-caret">{{ isOpen(card, 'metrics') ? '▾' : '▸' }}</span>
+								<span>{{ 'RESULTS.COMPARE.KEY_FIGURES' | translate }}</span>
+							</button>
+							<ng-container *ngIf="isOpen(card, 'metrics')">
+								<div class="cp-metric" *ngFor="let row of card.primary">
+									<span class="cp-metric-label">
+										<ng-container *ngIf="row.icon">{{ row.icon }}</ng-container>
+										{{ row.label | translate: row.params }}
+										<fa-icon
+											*ngIf="row.info"
+											class="cp-info"
+											[icon]="faCircleInfo"
+											[matTooltip]="row.info | translate"
+										></fa-icon>
+									</span>
+									<span class="cp-metric-value">
+										{{ row.value }}
+										<ng-container *ngIf="row.unit">{{ row.unit | translate }}</ng-container>
+									</span>
+									<span class="cp-metric-growth" [class.void]="!row.growth">{{ row.growth || '—' }}</span>
+								</div>
+							</ng-container>
 						</div>
 
 						<div class="cp-specific" [class.june]="card.isJune">
-							<div class="cp-specific-head">
-								{{
-									(card.isJune ? 'RESULTS.COMPARE.SPECIFIC_JUNE' : 'RESULTS.COMPARE.SPECIFIC_DEBT') | translate
-								}}
-							</div>
-							<div class="cp-metric" *ngFor="let row of card.specific">
-								<span class="cp-metric-label">
-									<ng-container *ngIf="row.icon">{{ row.icon }}</ng-container>
-									{{ row.label | translate: row.params }}
-									<fa-icon
-										*ngIf="row.info"
-										class="cp-info"
-										[icon]="faCircleInfo"
-										[matTooltip]="row.info | translate"
-									></fa-icon>
-								</span>
-								<span class="cp-metric-value">
-									{{ row.value }}
-									<ng-container *ngIf="row.unit">{{ row.unit | translate }}</ng-container>
-								</span>
-								<span class="cp-metric-growth" [class.void]="!row.growth">{{ row.growth || '—' }}</span>
-							</div>
+							<button
+								type="button"
+								class="cp-specific-head cp-collapser"
+								[attr.aria-expanded]="isOpen(card, 'specific')"
+								(click)="toggleFold(card, 'specific')">
+								<span class="cp-caret">{{ isOpen(card, 'specific') ? '▾' : '▸' }}</span>
+								{{ (card.isJune ? 'RESULTS.COMPARE.SPECIFIC_JUNE' : 'RESULTS.COMPARE.SPECIFIC_DEBT') | translate }}
+							</button>
+							<ng-container *ngIf="isOpen(card, 'specific')">
+								<div class="cp-metric" *ngFor="let row of card.specific">
+									<span class="cp-metric-label">
+										<ng-container *ngIf="row.icon">{{ row.icon }}</ng-container>
+										{{ row.label | translate: row.params }}
+										<fa-icon
+											*ngIf="row.info"
+											class="cp-info"
+											[icon]="faCircleInfo"
+											[matTooltip]="row.info | translate"
+										></fa-icon>
+									</span>
+									<span class="cp-metric-value">
+										{{ row.value }}
+										<ng-container *ngIf="row.unit">{{ row.unit | translate }}</ng-container>
+									</span>
+									<span class="cp-metric-growth" [class.void]="!row.growth">{{ row.growth || '—' }}</span>
+								</div>
+							</ng-container>
 						</div>
 
 						<div class="cp-behaviour" *ngIf="card.behaviours.length">
-							<div class="cp-block-head"><span>{{ 'RESULTS.COMPARE.BEHAVIOURS' | translate }}</span></div>
-							<div class="cp-metric" *ngFor="let row of card.behaviours">
-								<span class="cp-metric-label">
-									<ng-container *ngIf="row.icon">{{ row.icon }}</ng-container>
-									{{ row.label | translate }}
-								</span>
-								<span class="cp-metric-value small">{{ row.value }}</span>
-							</div>
-							<div class="cp-empty" *ngIf="!behavioursUsed(card)">
-								{{ 'RESULTS.COMPARE.BEHAVIOURS_UNUSED' | translate }}
-							</div>
+							<button
+								type="button"
+								class="cp-block-head cp-collapser"
+								[attr.aria-expanded]="isOpen(card, 'behaviour')"
+								(click)="toggleFold(card, 'behaviour')">
+								<span class="cp-caret">{{ isOpen(card, 'behaviour') ? '▾' : '▸' }}</span>
+								<span>{{ 'RESULTS.COMPARE.BEHAVIOURS' | translate }}</span>
+							</button>
+							<ng-container *ngIf="isOpen(card, 'behaviour')">
+								<div class="cp-metric" *ngFor="let row of card.behaviours">
+									<span class="cp-metric-label">
+										<ng-container *ngIf="row.icon">{{ row.icon }}</ng-container>
+										{{ row.label | translate }}
+									</span>
+									<span class="cp-metric-value small">{{ row.value }}</span>
+								</div>
+								<div class="cp-empty" *ngIf="!behavioursUsed(card)">
+									{{ 'RESULTS.COMPARE.BEHAVIOURS_UNUSED' | translate }}
+								</div>
+							</ng-container>
 						</div>
 
 						<div class="cp-secondary">
-							<button type="button" class="cp-block-head cp-collapser" (click)="toggleSecondary(card)">
-								<span class="cp-caret">{{ secondaryOpen.has(card.id) ? '▾' : '▸' }}</span>
+							<button
+								type="button"
+								class="cp-block-head cp-collapser"
+								[attr.aria-expanded]="isOpen(card, 'secondary')"
+								(click)="toggleFold(card, 'secondary')">
+								<span class="cp-caret">{{ isOpen(card, 'secondary') ? '▾' : '▸' }}</span>
 								<span>{{ 'RESULTS.COMPARE.DETAILED' | translate }}</span>
 							</button>
-							<ng-container *ngIf="secondaryOpen.has(card.id)">
+							<ng-container *ngIf="isOpen(card, 'secondary')">
 								<div class="cp-metric" *ngFor="let row of card.secondary">
 									<span class="cp-metric-label">
 										<ng-container *ngIf="row.icon">{{ row.icon }}</ng-container>
@@ -153,236 +183,284 @@
 
 						<div class="cp-podium">
 							<div class="cp-block-head">
-								<span>{{ 'RESULTS.COMPARE.RANKING' | translate }}</span>
-								<button type="button" class="cp-toggle" *ngIf="card.netRanking" (click)="toggleDebt(card)">
-									{{ 'RESULTS.COMPARE.DEDUCT_DEBT' | translate }} {{ debtDeducted.has(card.id) ? '✓' : '' }}
+								<button
+									type="button"
+									class="cp-fold"
+									[attr.aria-expanded]="isOpen(card, 'podium')"
+									(click)="toggleFold(card, 'podium')">
+									<span class="cp-caret">{{ isOpen(card, 'podium') ? '▾' : '▸' }}</span>
+									<span>{{ 'RESULTS.COMPARE.RANKING' | translate }}</span>
 								</button>
-								<button type="button" class="cp-toggle" *ngIf="card.duRanking" (click)="toggleDu(card)">
-									{{ 'RESULTS.COMPARE.SHOW_IN_DU' | translate }} {{ inDu.has(card.id) ? '✓' : '' }}
-								</button>
-								<button type="button" class="cp-toggle" (click)="toggleScoreBars(card)">
-									{{ (scoreBars.has(card.id) ? 'RESULTS.COMPARE.PODIUM' : 'RESULTS.COMPARE.ALL_SCORES') | translate }}
-								</button>
+								<ng-container *ngIf="isOpen(card, 'podium')">
+									<button type="button" class="cp-toggle" *ngIf="card.netRanking" (click)="toggleDebt(card)">
+										{{ 'RESULTS.COMPARE.DEDUCT_DEBT' | translate }} {{ debtDeducted.has(card.id) ? '✓' : '' }}
+									</button>
+									<button type="button" class="cp-toggle" *ngIf="card.duRanking" (click)="toggleDu(card)">
+										{{ 'RESULTS.COMPARE.SHOW_IN_DU' | translate }} {{ inDu.has(card.id) ? '✓' : '' }}
+									</button>
+									<button type="button" class="cp-toggle" (click)="toggleScoreBars(card)">
+										{{ (scoreBars.has(card.id) ? 'RESULTS.COMPARE.PODIUM' : 'RESULTS.COMPARE.ALL_SCORES') | translate }}
+									</button>
+								</ng-container>
 							</div>
+							<ng-container *ngIf="isOpen(card, 'podium')">
 
-							<ng-container *ngIf="!scoreBars.has(card.id) && rankingOf(card) as ranking">
-								<div class="pod-lines">
-									<div
-										class="pod-row"
-										[ngClass]="['rank' + p.rank, metalOf(p.rank)]"
-										*ngFor="let p of ranking.podium | slice: 0 : 3">
-										<avatar [avatar]="p.avatar" width="38px" height="38px"></avatar>
-										<span class="name">
-											{{ p.avatar.name }}
-											<span class="credits" *ngIf="p.credits">🏦{{ p.credits }}</span>
-											<small>
-												{{ num(p.score) }} {{ moneyOf(card) | translate }} = 💰 {{ num(p.coins) }} + 🃏
-												{{ num(p.cardsValue) }}
-												<span class="debt" *ngIf="p.debt">
-													{{ debtDeducted.has(card.id) ? '−' : '' }} 💳 {{ num(p.debt) }}
-												</span>
-											</small>
-										</span>
-										<span class="medal">{{ medalOf(p.rank) }}</span>
-									</div>
-								</div>
-								<div class="pod-stairs" *ngIf="ranking.podium.length">
-									<div
-										class="pod-step"
-										[ngClass]="'rank' + p.rank"
-										*ngFor="let p of ranking.podium | slice: 0 : 3">
-										<avatar [avatar]="p.avatar" width="50px" height="50px"></avatar>
-										<span class="name">{{ p.avatar.name }}</span>
-<!--										<small>{{ num(p.score) }}</small>-->
-										<div class="block" [ngClass]="metalOf(p.rank)">
+								<ng-container *ngIf="!scoreBars.has(card.id) && rankingOf(card) as ranking">
+									<div class="pod-lines">
+										<div
+											class="pod-row"
+											[ngClass]="['rank' + p.rank, metalOf(p.rank)]"
+											*ngFor="let p of ranking.podium | slice: 0 : 3">
+											<avatar [avatar]="p.avatar" width="38px" height="38px"></avatar>
+											<span class="name">
+												{{ p.avatar.name }}
+												<span class="credits" *ngIf="p.credits">🏦{{ p.credits }}</span>
+												<small>
+													{{ num(p.score) }} {{ moneyOf(card) | translate }} = 💰 {{ num(p.coins) }} + 🃏
+													{{ num(p.cardsValue) }}
+													<span class="debt" *ngIf="p.debt">
+														{{ debtDeducted.has(card.id) ? '−' : '' }} 💳 {{ num(p.debt) }}
+													</span>
+												</small>
+											</span>
 											<span class="medal">{{ medalOf(p.rank) }}</span>
-											<small>{{ num(p.score) }} {{ moneyOf(card) | translate }}</small>
 										</div>
 									</div>
+									<div class="pod-stairs" *ngIf="ranking.podium.length">
+										<div
+											class="pod-step"
+											[ngClass]="'rank' + p.rank"
+											*ngFor="let p of ranking.podium | slice: 0 : 3">
+											<avatar [avatar]="p.avatar" width="50px" height="50px"></avatar>
+											<span class="name">{{ p.avatar.name }}</span>
+	<!--										<small>{{ num(p.score) }}</small>-->
+											<div class="block" [ngClass]="metalOf(p.rank)">
+												<span class="medal">{{ medalOf(p.rank) }}</span>
+												<small>{{ num(p.score) }} {{ moneyOf(card) | translate }}</small>
+											</div>
+										</div>
+									</div>
+								</ng-container>
+
+								<div class="pod-scores" *ngIf="scoreBars.has(card.id) && rankingOf(card).board as board">
+									<div class="score-plot">
+										<div class="score-lines">
+											<div class="score-line avg" [style.left.%]="board.averagePercent">
+												<span>{{ 'RESULTS.COMPARE.AVERAGE' | translate }} {{ board.average }}</span>
+											</div>
+											<div class="score-line dev" [style.left.%]="board.deviationPercent">
+												<span>{{ 'RESULTS.COMPARE.DEVIATION' | translate }} {{ board.deviation }}</span>
+											</div>
+											<div class="score-line poor" [style.left.%]="board.povertyPercent">
+												<span>{{ 'RESULTS.COMPARE.POVERTY_LINE' | translate }} {{ board.poverty }}</span>
+											</div>
+										</div>
+										<div class="score-row" *ngFor="let bar of board.bars">
+											<span class="score-name" [ngClass]="metalOf(bar.entry.rank)">{{ bar.entry.avatar.name }}</span>
+											<span class="credits">{{ bar.entry.credits ? '🏦' + bar.entry.credits : '' }}</span>
+											<div
+												class="score-bar"
+												[matTooltip]="
+													'💰 ' + num(bar.entry.coins) + ' · 🃏 ' + num(bar.entry.cardsValue) + (bar.entry.debt ? ' · 💳 ' + num(bar.entry.debt) : '')
+												">
+												<span class="fill coins" [style.width.%]="bar.coinsPercent">
+													<i>💰 {{ num(bar.entry.coins) }}</i>
+												</span>
+												<span class="fill cards" [style.width.%]="bar.cardsPercent">
+													<i>🃏 {{ num(bar.entry.cardsValue) }}</i>
+												</span>
+												<span
+													class="debt-zone"
+													*ngIf="bar.debtPercent"
+													[class.deducted]="debtDeducted.has(card.id)"
+													[style.left.%]="bar.debtLeftPercent"
+													[style.width.%]="bar.debtPercent"></span>
+											</div>
+											<b class="score-total">{{ num(bar.entry.score) }} {{ moneyOf(card) | translate }}</b>
+										</div>
+									</div>
+								</div>
+
+								<div class="pod-empty" *ngIf="card.game.podium.length === 0">{{ 'RESULTS.COMPARE.NO_RANKING' | translate }}</div>
+								<div class="pod-row most-active" *ngIf="card.game.mostActive as active">
+									<avatar [avatar]="active.avatar" width="38px" height="38px"></avatar>
+									<span class="name">
+										{{ 'RESULTS.COMPARE.MOST_ACTIVE' | translate }} {{ active.avatar.name }}
+										<small>{{ active.count }} {{ 'RESULTS.COMPARE.ACTIONS' | translate }}</small>
+									</span>
+									<span class="medal">⚡</span>
+								</div>
+								<div class="cp-dev" *ngIf="rankingOf(card).board as board">
+									{{ 'RESULTS.COMPARE.AVERAGE_SHORT' | translate }}
+									<b>{{ board.average }}</b>
+									· {{ 'RESULTS.COMPARE.DEVIATION_SHORT' | translate }}
+									<b>{{ board.deviation }}</b>
+								</div>
+								<div class="pod-legend" *ngIf="card.game.podium.length">
+									<ng-container *ngIf="!inDu.has(card.id); else duLegend">
+										<span>💰 {{ 'RESULTS.COMPARE.LEGEND_COINS' | translate }}</span>
+										<span *ngIf="!card.isJune">🃏 {{ 'RESULTS.COMPARE.LEGEND_CARDS' | translate }}</span>
+										<span *ngIf="card.isJune">
+											🃏 {{ 'RESULTS.COMPARE.LEGEND_CARDS_JUNE' | translate: { du: num(card.game.synthesis.duFinal) } }}
+										</span>
+									</ng-container>
+									<ng-template #duLegend>
+										<span>
+											💰 {{ 'RESULTS.COMPARE.LEGEND_COINS_IN_DU' | translate: { du: num(card.game.synthesis.duFinal) } }}
+										</span>
+										<span>🃏 {{ 'RESULTS.COMPARE.LEGEND_CARDS_IN_DU' | translate }}</span>
+									</ng-template>
+									<ng-container *ngIf="!card.isJune">
+										<span>🏦 {{ 'RESULTS.COMPARE.LEGEND_CREDITS' | translate }}</span>
+										<span>
+											<span class="debt">💳</span>
+											{{ 'RESULTS.COMPARE.LEGEND_DEBT' | translate }}
+										</span>
+									</ng-container>
+									<span *ngIf="scoreBars.has(card.id)">
+										<span class="poor-mark"></span>
+										{{ 'RESULTS.COMPARE.LEGEND_POVERTY' | translate }}
+									</span>
+									<p>{{ scoreRuleOf(card) | translate }}</p>
+									<p *ngIf="card.game.synthesis.lives > card.game.synthesis.avatars">
+										💓 {{ 'RESULTS.COMPARE.LEGEND_LIVES' | translate }}
+									</p>
 								</div>
 							</ng-container>
-
-							<div class="pod-scores" *ngIf="scoreBars.has(card.id) && rankingOf(card).board as board">
-								<div class="score-plot">
-									<div class="score-lines">
-										<div class="score-line avg" [style.left.%]="board.averagePercent">
-											<span>{{ 'RESULTS.COMPARE.AVERAGE' | translate }} {{ board.average }}</span>
-										</div>
-										<div class="score-line dev" [style.left.%]="board.deviationPercent">
-											<span>{{ 'RESULTS.COMPARE.DEVIATION' | translate }} {{ board.deviation }}</span>
-										</div>
-										<div class="score-line poor" [style.left.%]="board.povertyPercent">
-											<span>{{ 'RESULTS.COMPARE.POVERTY_LINE' | translate }} {{ board.poverty }}</span>
-										</div>
-									</div>
-									<div class="score-row" *ngFor="let bar of board.bars">
-										<span class="score-name" [ngClass]="metalOf(bar.entry.rank)">{{ bar.entry.avatar.name }}</span>
-										<span class="credits">{{ bar.entry.credits ? '🏦' + bar.entry.credits : '' }}</span>
-										<div
-											class="score-bar"
-											[matTooltip]="
-												'💰 ' + num(bar.entry.coins) + ' · 🃏 ' + num(bar.entry.cardsValue) + (bar.entry.debt ? ' · 💳 ' + num(bar.entry.debt) : '')
-											">
-											<span class="fill coins" [style.width.%]="bar.coinsPercent">
-												<i>💰 {{ num(bar.entry.coins) }}</i>
-											</span>
-											<span class="fill cards" [style.width.%]="bar.cardsPercent">
-												<i>🃏 {{ num(bar.entry.cardsValue) }}</i>
-											</span>
-											<span
-												class="debt-zone"
-												*ngIf="bar.debtPercent"
-												[class.deducted]="debtDeducted.has(card.id)"
-												[style.left.%]="bar.debtLeftPercent"
-												[style.width.%]="bar.debtPercent"></span>
-										</div>
-										<b class="score-total">{{ num(bar.entry.score) }} {{ moneyOf(card) | translate }}</b>
-									</div>
-								</div>
-							</div>
-
-							<div class="pod-empty" *ngIf="card.game.podium.length === 0">{{ 'RESULTS.COMPARE.NO_RANKING' | translate }}</div>
-							<div class="pod-row most-active" *ngIf="card.game.mostActive as active">
-								<avatar [avatar]="active.avatar" width="38px" height="38px"></avatar>
-								<span class="name">
-									{{ 'RESULTS.COMPARE.MOST_ACTIVE' | translate }} {{ active.avatar.name }}
-									<small>{{ active.count }} {{ 'RESULTS.COMPARE.ACTIONS' | translate }}</small>
-								</span>
-								<span class="medal">⚡</span>
-							</div>
-							<div class="cp-dev" *ngIf="rankingOf(card).board as board">
-								{{ 'RESULTS.COMPARE.AVERAGE_SHORT' | translate }}
-								<b>{{ board.average }}</b>
-								· {{ 'RESULTS.COMPARE.DEVIATION_SHORT' | translate }}
-								<b>{{ board.deviation }}</b>
-							</div>
-							<div class="pod-legend" *ngIf="card.game.podium.length">
-								<ng-container *ngIf="!inDu.has(card.id); else duLegend">
-									<span>💰 {{ 'RESULTS.COMPARE.LEGEND_COINS' | translate }}</span>
-									<span *ngIf="!card.isJune">🃏 {{ 'RESULTS.COMPARE.LEGEND_CARDS' | translate }}</span>
-									<span *ngIf="card.isJune">
-										🃏 {{ 'RESULTS.COMPARE.LEGEND_CARDS_JUNE' | translate: { du: num(card.game.synthesis.duFinal) } }}
-									</span>
-								</ng-container>
-								<ng-template #duLegend>
-									<span>
-										💰 {{ 'RESULTS.COMPARE.LEGEND_COINS_IN_DU' | translate: { du: num(card.game.synthesis.duFinal) } }}
-									</span>
-									<span>🃏 {{ 'RESULTS.COMPARE.LEGEND_CARDS_IN_DU' | translate }}</span>
-								</ng-template>
-								<ng-container *ngIf="!card.isJune">
-									<span>🏦 {{ 'RESULTS.COMPARE.LEGEND_CREDITS' | translate }}</span>
-									<span>
-										<span class="debt">💳</span>
-										{{ 'RESULTS.COMPARE.LEGEND_DEBT' | translate }}
-									</span>
-								</ng-container>
-								<span *ngIf="scoreBars.has(card.id)">
-									<span class="poor-mark"></span>
-									{{ 'RESULTS.COMPARE.LEGEND_POVERTY' | translate }}
-								</span>
-								<p>{{ scoreRuleOf(card) | translate }}</p>
-								<p *ngIf="card.game.synthesis.lives > card.game.synthesis.avatars">
-									💓 {{ 'RESULTS.COMPARE.LEGEND_LIVES' | translate }}
-								</p>
-							</div>
 						</div>
 
 						<div class="cp-chart" *ngIf="chartOf(card) as block">
-							<div class="cp-block-head"><span>{{ 'RESULTS.COMPARE.OVER_TIME' | translate }}</span></div>
-							<ng-container *ngFor="let key of [block.key]">
-								<div class="cp-chart-switch">
-									<button
-										type="button"
-										*ngFor="let b of card.charts"
-										[class.on]="b.key === block.key"
-										(click)="chooseChart(card, b)">
-										{{ b.label }}
-									</button>
-									<button type="button" (click)="setAllDatasetsVisible(lineChart, true)">
-										{{ 'RESULTS.COMPARE.CHECK_ALL' | translate }}
-									</button>
-									<button type="button" (click)="setAllDatasetsVisible(lineChart, false)">
-										{{ 'RESULTS.COMPARE.UNCHECK_ALL' | translate }}
-									</button>
-									<button type="button" class="cp-legend-btn" (click)="toggleLegend(block)">
-										{{ 'RESULTS.COMPARE.LEGEND' | translate }} {{ legends[block.key] ? '✓' : '' }}
-									</button>
-									<button
-										type="button"
-										class="cp-options-btn"
-										[matMenuTriggerFor]="chartOptions"
-										[attr.aria-label]="'RESULTS.COMPARE.OPTIONS' | translate"
-										[matTooltip]="'RESULTS.COMPARE.OPTIONS' | translate">
-										<fa-icon [icon]="faGear"></fa-icon>
-									</button>
-									<mat-menu #chartOptions="matMenu" xPosition="before">
-										<div class="cp-options" (click)="$event.stopPropagation()">
-											<mat-checkbox
-												*ngIf="card.game.synthesis.lives > card.game.synthesis.avatars"
-												[checked]="!!mergedLives[block.key]"
-												(change)="toggleMergedLives(block)">
-												{{ 'RESULTS.COMPARE.MERGE_LIVES' | translate }}
-											</mat-checkbox>
-											<mat-checkbox [checked]="!!zoomable[block.key]" (change)="toggleZoom(block, lineChart)">
-												{{ 'RESULTS.COMPARE.ZOOM' | translate }}
-											</mat-checkbox>
-											<div *ngIf="zoomable[block.key]" class="cp-options-hint">{{ 'RESULTS.COMPARE.ZOOM_HINT' | translate }}</div>
-											<div class="cp-options-label">
-												{{ 'RESULTS.COMPARE.VELOCITY_PERIOD' | translate }} :
-												{{ 'RESULTS.COMPARE.PERIOD_SECONDS' | translate: { n: velocitySlice } }}
+							<button
+								type="button"
+								class="cp-block-head cp-collapser"
+								[attr.aria-expanded]="isOpen(card, 'chart')"
+								(click)="toggleFold(card, 'chart')">
+								<span class="cp-caret">{{ isOpen(card, 'chart') ? '▾' : '▸' }}</span>
+								<span>{{ 'RESULTS.COMPARE.OVER_TIME' | translate }}</span>
+							</button>
+							<ng-container *ngIf="isOpen(card, 'chart')">
+								<ng-container *ngFor="let key of [block.key]">
+									<div class="cp-chart-switch">
+										<button
+											type="button"
+											*ngFor="let b of card.charts"
+											[class.on]="b.key === block.key"
+											(click)="chooseChart(card, b)">
+											{{ b.label }}
+										</button>
+										<button type="button" (click)="setAllDatasetsVisible(lineChart, true)">
+											{{ 'RESULTS.COMPARE.CHECK_ALL' | translate }}
+										</button>
+										<button type="button" (click)="setAllDatasetsVisible(lineChart, false)">
+											{{ 'RESULTS.COMPARE.UNCHECK_ALL' | translate }}
+										</button>
+										<button type="button" class="cp-legend-btn" (click)="toggleLegend(block)">
+											{{ 'RESULTS.COMPARE.LEGEND' | translate }} {{ legends[block.key] ? '✓' : '' }}
+										</button>
+										<button
+											type="button"
+											class="cp-options-btn"
+											[matMenuTriggerFor]="chartOptions"
+											[attr.aria-label]="'RESULTS.COMPARE.OPTIONS' | translate"
+											[matTooltip]="'RESULTS.COMPARE.OPTIONS' | translate">
+											<fa-icon [icon]="faGear"></fa-icon>
+										</button>
+										<mat-menu #chartOptions="matMenu" xPosition="before">
+											<div class="cp-options" (click)="$event.stopPropagation()">
+												<mat-checkbox
+													*ngIf="card.game.synthesis.lives > card.game.synthesis.avatars"
+													[checked]="!!mergedLives[block.key]"
+													(change)="toggleMergedLives(block)">
+													{{ 'RESULTS.COMPARE.MERGE_LIVES' | translate }}
+												</mat-checkbox>
+												<mat-checkbox [checked]="!!zoomable[block.key]" (change)="toggleZoom(block, lineChart)">
+													{{ 'RESULTS.COMPARE.ZOOM' | translate }}
+												</mat-checkbox>
+												<div *ngIf="zoomable[block.key]" class="cp-options-hint">{{ 'RESULTS.COMPARE.ZOOM_HINT' | translate }}</div>
+												<div class="cp-options-label">
+													{{ 'RESULTS.COMPARE.VELOCITY_PERIOD' | translate }} :
+													{{ 'RESULTS.COMPARE.PERIOD_SECONDS' | translate: { n: velocitySlice } }}
+												</div>
+												<mat-slider min="10" max="300" step="5">
+													<input matSliderThumb [ngModel]="velocitySlice" (ngModelChange)="setVelocitySlice($event)" />
+												</mat-slider>
+												<div class="cp-options-label">
+													{{ 'RESULTS.COMPARE.VELOCITY_SHAPE' | translate }} :
+													{{ SHAPE_LABELS[velocityShape] | translate }}
+												</div>
+												<mat-slider min="0" max="2" step="1" showTickMarks>
+													<input
+														matSliderThumb
+														[ngModel]="VELOCITY_SHAPES.indexOf(velocityShape)"
+														(ngModelChange)="setVelocityShape(VELOCITY_SHAPES[$event])" />
+												</mat-slider>
 											</div>
-											<mat-slider min="10" max="300" step="5">
-												<input matSliderThumb [ngModel]="velocitySlice" (ngModelChange)="setVelocitySlice($event)" />
-											</mat-slider>
-											<div class="cp-options-label">
-												{{ 'RESULTS.COMPARE.VELOCITY_SHAPE' | translate }} :
-												{{ SHAPE_LABELS[velocityShape] | translate }}
-											</div>
-											<mat-slider min="0" max="2" step="1" showTickMarks>
-												<input
-													matSliderThumb
-													[ngModel]="VELOCITY_SHAPES.indexOf(velocityShape)"
-													(ngModelChange)="setVelocityShape(VELOCITY_SHAPES[$event])" />
-											</mat-slider>
-										</div>
-									</mat-menu>
-								</div>
-								<div class="cp-canvas">
-									<canvas
-										#lineChart="base-chart"
-										baseChart
-										[type]="'line'"
-										[data]="block.data"
-										[options]="block.options"></canvas>
-								</div>
+										</mat-menu>
+									</div>
+									<div class="cp-canvas">
+										<canvas
+											#lineChart="base-chart"
+											baseChart
+											[type]="'line'"
+											[data]="block.data"
+											[options]="block.options"></canvas>
+									</div>
+								</ng-container>
 							</ng-container>
 						</div>
 
 						<div class="cp-feel">
-							<div class="cp-block-head"><span>{{ 'RESULTS.COMPARE.FEELINGS' | translate }}</span></div>
-							<div class="cp-canvas feel">
-								<canvas
-									baseChart
-									*ngIf="card.feelings"
-									[type]="'bubble'"
-									[data]="card.feelings"
-									[options]="card.feelingsOpts"></canvas>
-								<div class="cp-empty" *ngIf="!card.feelings">{{ 'RESULTS.COMPARE.NO_ANSWER' | translate }}</div>
-							</div>
+							<button
+								type="button"
+								class="cp-block-head cp-collapser"
+								[attr.aria-expanded]="isOpen(card, 'feel')"
+								(click)="toggleFold(card, 'feel')">
+								<span class="cp-caret">{{ isOpen(card, 'feel') ? '▾' : '▸' }}</span>
+								<span>{{ 'RESULTS.COMPARE.MIRROR' | translate }}</span>
+							</button>
+							<ng-container *ngIf="isOpen(card, 'feel')">
+								<ng-container
+									*ngTemplateOutlet="
+										feelFold;
+										context: { section: 'feelSelf', title: 'RESULTS.COMPARE.MIRROR_SELF', data: card.feelings, options: card.feelingsOpts }
+									"></ng-container>
+								<ng-container
+									*ngTemplateOutlet="
+										feelFold;
+										context: { section: 'feelOthers', title: 'RESULTS.COMPARE.MIRROR_GROUP', data: card.othersFeelings, options: card.othersFeelingsOpts }
+									"></ng-container>
+							</ng-container>
 						</div>
+						<ng-template #feelFold let-section="section" let-title="title" let-data="data" let-options="options">
+							<button
+								type="button"
+								class="cp-block-head cp-collapser cp-feel-fold"
+								[attr.aria-expanded]="isOpen(card, section)"
+								(click)="toggleFold(card, section)">
+								<span class="cp-caret">{{ isOpen(card, section) ? '▾' : '▸' }}</span>
+								<span>{{ title | translate }}</span>
+							</button>
+							<div class="cp-canvas feel" *ngIf="isOpen(card, section)">
+								<canvas baseChart *ngIf="data" [type]="'bubble'" [data]="data" [options]="options"></canvas>
+								<div class="cp-empty" *ngIf="!data">{{ 'RESULTS.COMPARE.NO_ANSWER' | translate }}</div>
+							</div>
+						</ng-template>
 
 						<!-- Santé des données : les deux sources doivent tomber d'accord (docs/adr/0012) -->
 						<div class="cp-health">
-							<button type="button" class="cp-block-head cp-collapser" (click)="toggleHealth(card)">
-								<span class="cp-caret">{{ healthOpen.has(card.id) ? '▾' : '▸' }}</span>
+							<button
+								type="button"
+								class="cp-block-head cp-collapser"
+								[attr.aria-expanded]="isOpen(card, 'health')"
+								(click)="toggleFold(card, 'health')">
+								<span class="cp-caret">{{ isOpen(card, 'health') ? '▾' : '▸' }}</span>
 								<span>{{ 'RESULTS.COMPARE.DATA_HEALTH' | translate }}</span>
 								<span class="cp-health-badge ok" *ngIf="healthIssues(card) === 0">✓</span>
 								<span class="cp-health-badge bad" *ngIf="healthIssues(card) > 0">
 									{{ healthIssues(card) }}
 								</span>
 							</button>
-							<ng-container *ngIf="healthOpen.has(card.id)">
+							<ng-container *ngIf="isOpen(card, 'health')">
 								<div
 									class="cp-health-row"
 									*ngFor="let row of card.game.health.rows"

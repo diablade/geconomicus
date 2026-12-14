@@ -93,14 +93,36 @@
 				<p class="dlg-hint">{{ 'SURVEY.SUBTITLE' | translate }}</p>
 			</aside>
 
+			<ng-container
+				*ngFor="let dim of FEELING_DIMS"
+				[ngTemplateOutlet]="feelingRow"
+				[ngTemplateOutletContext]="{ dim: dim, ask: dim.ask, answers: feedback }"></ng-container>
+		</section>
+
+		<section class="dlg-section block">
+			<header class="block-head">
+				<span class="step">3</span>
+				<div>
+					<h2>{{ 'SURVEY.GROUP_TITLE' | translate }}</h2>
+					<p class="dlg-hint">{{ 'SURVEY.GROUP_HINT' | translate }}</p>
+				</div>
+			</header>
+
+			<ng-container
+				*ngFor="let dim of GROUP_DIMS"
+				[ngTemplateOutlet]="feelingRow"
+				[ngTemplateOutletContext]="{ dim: dim, ask: dim.askGroup, answers: feedback.others }"></ng-container>
+		</section>
+
+		<ng-template #feelingRow let-dim="dim" let-ask="ask" let-answers="answers">
 			<div
 				class="feeling"
-				*ngFor="let dim of FEELING_DIMS"
 				role="radiogroup"
-				[attr.aria-label]="(dim.negative | translate) + ' / ' + (dim.positive | translate)">
+				[attr.aria-label]="(ask | translate) + ' ' + (dim.negative | translate) + ' / ' + (dim.positive | translate)">
+				<p class="ask">{{ ask | translate }}</p>
 				<div class="poles">
-					<span [class.picked]="feedback[dim.key] < 0">{{ dim.negative | translate }}</span>
-					<span [class.picked]="feedback[dim.key] > 0">{{ dim.positive | translate }}</span>
+					<span [class.picked]="answers[dim.key] < 0">{{ dim.negative | translate }}</span>
+					<span [class.picked]="answers[dim.key] > 0">{{ dim.positive | translate }}</span>
 				</div>
 				<div class="scale">
 					<ng-container *ngFor="let step of SCALE">
@@ -110,23 +132,23 @@
 							role="radio"
 							class="dot"
 							[attr.data-strength]="step.strength"
-							[class.active]="feedback[dim.key] === step.value"
-							[attr.aria-checked]="feedback[dim.key] === step.value"
+							[class.active]="answers[dim.key] === step.value"
+							[attr.aria-checked]="answers[dim.key] === step.value"
 							[attr.aria-label]="(step.degree | translate) + ' ' + (dim[step.pole] | translate)"
-							(click)="feedback[dim.key] = step.value"></button>
+							(click)="answers[dim.key] = step.value"></button>
 					</ng-container>
 				</div>
 				<div class="caption">
-					<ng-container *ngIf="chosenStep(dim.key) as step">
+					<ng-container *ngIf="chosenStep(answers[dim.key]) as step">
 						{{ step.degree | translate }} <b>{{ dim[step.pole] | translate }}</b>
 					</ng-container>
 				</div>
 			</div>
-		</section>
+		</ng-template>
 
 		<footer class="send-bar">
 			<span class="answered">
-				{{ 'SURVEY.PROGRESS' | translate: { done: answeredFeelings(), total: FEELING_DIMS.length } }}
+				{{ 'SURVEY.PROGRESS' | translate: { done: answeredFeelings(), total: FEELING_DIMS.length + GROUP_DIMS.length } }}
 			</span>
 			<button class="big-btn box-shadowed" mat-raised-button color="warn" type="button" (click)="sendFeedback()">
 				{{ 'SURVEY.SEND' | translate }}

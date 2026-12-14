@@ -1,5 +1,5 @@
 import { ChartConfiguration } from 'chart.js';
-import { FeelingDimension, FeelingPoint } from './session-results.service';
+import { FEELING_DIMS, FeelingDimension, FeelingPoint } from './session-results.service';
 
 /** Left ladder of the feelings chart, read top (+3, positive) to bottom (-3, negative). */
 const FEELINGS_INTENSITIES = [
@@ -39,7 +39,7 @@ export const feelingsChartData = <P extends FeelingPoint>(
 		datasets: dims.map((dim) => ({
 			label: `${translate(dim.negative)} ↔ ${translate(dim.positive)}`,
 			data: dim.points.map((point) => ({ ...point, r: radius(point) })),
-			backgroundColor: FEELING_COLORS[dim.index % FEELING_COLORS.length],
+			backgroundColor: FEELING_COLORS[FEELING_DIMS.findIndex((feeling) => feeling.key === dim.key)],
 		})),
 	}) as ChartConfiguration<'bubble'>['data'];
 

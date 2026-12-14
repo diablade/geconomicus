@@ -30,8 +30,8 @@
 		"LITTLE": "Iom",
 		"NUTRAL": "neŭtrala",
 		"VERYNOT": "(Negativa 😒)  Tre",
-		"INTRO": "Du rapidaj paŝoj: kiu vi estas, poste kion vi sentis dum la partio. Viaj respondoj servas al esplorlaboro.",
-		"DURATION": "2 minutoj",
+		"INTRO": "Tri rapidaj paŝoj: kiu vi estas, kion vi sentis dum la partio, poste kiel vi perceptis la aliajn ludantojn. Viaj respondoj servas al esplorlaboro.",
+		"DURATION": "3 minutoj",
 		"ANONYMOUS": "Anonima",
 		"PROFILE_TITLE": "Pri vi",
 		"EDIT_PROFILE": "Modifi",
@@ -83,6 +83,33 @@
 		"DEGREE_1": "Iom",
 		"DEGREE_2": "Sufiĉe",
 		"DEGREE_3": "Tre",
-		"PROGRESS": "{{done}} / {{total}} responditaj"
+		"PROGRESS": "{{done}} / {{total}} responditaj",
+		"ASK": {
+			"DEPRESSED_HAPPY": "Dum la partio, vi sentis vin prefere…",
+			"INSATISFIED_ACCOMPLISHED": "Ĉe la fino de la partio, vi sentas vin prefere…",
+			"POOR_RICH": "Kompare kun la aliaj, vi sentis vin prefere…",
+			"ANXIOUS_CONFIDENT": "Vi estis prefere…",
+			"AGGRESSIVE_PLEASANT": "En viaj interŝanĝoj, vi estis prefere…",
+			"GREEDY_GENEROUS": "Kun via mono kaj viaj kartoj, vi estis prefere…",
+			"IRRITABLE_TOLERANT": "Kiam interŝanĝo misiris, vi estis prefere…",
+			"INDIVIDUAL_COLLECTIVE": "Kiam iu alia estis en malfacilaĵo, vi estis prefere…",
+			"COMPETITIVE_COOPERATIVE": "Por sukcesi, vi estis prefere…",
+			"DEPENDENT_AUTONOMOUS": "Por progresi, vi estis prefere…"
+		},
+		"ASK_GROUP": {
+			"DEPRESSED_HAPPY": "La resto de la grupo ŝajnis al vi prefere…",
+			"INSATISFIED_ACCOMPLISHED": "Ĉe la fino, la resto de la grupo ŝajnis prefere…",
+			"ANXIOUS_CONFIDENT": "La resto de la grupo estis prefere…",
+			"AGGRESSIVE_PLEASANT": "La interŝanĝoj de la aliaj estis prefere…",
+			"GREEDY_GENEROUS": "La resto de la grupo estis prefere…",
+			"IRRITABLE_TOLERANT": "Kiam interŝanĝo misiris, la resto de la grupo estis prefere…",
+			"INDIVIDUAL_COLLECTIVE": "Kiam vi aŭ iu alia estis en malfacilaĵo, la resto de la grupo estis prefere…",
+			"COMPETITIVE_COOPERATIVE": "Inter si, la ludantoj estis prefere…",
+			"DEPENDENT_AUTONOMOUS": "Por progresi, la resto de la grupo estis prefere…"
+		},
+		"GROUP_TITLE": "La resto de la grupo",
+		"GROUP_HINT": "La samaj demandoj, ĉi-foje pri la aliaj ludantoj: kiel vi perceptis ilin dum la partio?",
+		"SELF_VIEW": "Pri si",
+		"GROUP_VIEW": "Pri la grupo"
 	}
 }

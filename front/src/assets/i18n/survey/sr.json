@@ -30,8 +30,8 @@
 		"LITTLE": "Neki",
 		"NUTRAL": "Neutralno",
 		"VERYNOT": "(Negativno 😒)",
-		"INTRO": "Dva kratka koraka: ko ste, pa šta ste osećali tokom igre. Vaši odgovori se koriste za istraživački rad.",
-		"DURATION": "2 minuta",
+		"INTRO": "Tri kratka koraka: ko ste, šta ste osećali tokom igre, pa kako ste doživeli ostale igrače. Vaši odgovori se koriste za istraživački rad.",
+		"DURATION": "3 minuta",
 		"ANONYMOUS": "Anonimno",
 		"PROFILE_TITLE": "O vama",
 		"EDIT_PROFILE": "Izmeni",
@@ -83,6 +83,33 @@
 		"DEGREE_1": "Malo",
 		"DEGREE_2": "Prilično",
 		"DEGREE_3": "Veoma",
-		"PROGRESS": "{{done}} / {{total}} odgovoreno"
+		"PROGRESS": "{{done}} / {{total}} odgovoreno",
+		"ASK": {
+			"DEPRESSED_HAPPY": "Tokom igre ste se osećali uglavnom…",
+			"INSATISFIED_ACCOMPLISHED": "Na kraju igre se osećate uglavnom…",
+			"POOR_RICH": "U poređenju sa drugima, osećali ste se uglavnom…",
+			"ANXIOUS_CONFIDENT": "Bili ste uglavnom…",
+			"AGGRESSIVE_PLEASANT": "U svojim razmenama bili ste uglavnom…",
+			"GREEDY_GENEROUS": "Sa svojim novcem i kartama bili ste uglavnom…",
+			"IRRITABLE_TOLERANT": "Kada bi razmena krenula loše, bili ste uglavnom…",
+			"INDIVIDUAL_COLLECTIVE": "Kada je neko drugi bio u teškoćama, bili ste uglavnom…",
+			"COMPETITIVE_COOPERATIVE": "Da biste uspeli, bili ste uglavnom…",
+			"DEPENDENT_AUTONOMOUS": "Da biste napredovali, bili ste uglavnom…"
+		},
+		"ASK_GROUP": {
+			"DEPRESSED_HAPPY": "Ostatak grupe vam je delovao uglavnom…",
+			"INSATISFIED_ACCOMPLISHED": "Na kraju je ostatak grupe delovao uglavnom…",
+			"ANXIOUS_CONFIDENT": "Ostatak grupe je bio uglavnom…",
+			"AGGRESSIVE_PLEASANT": "Razmene ostalih bile su uglavnom…",
+			"GREEDY_GENEROUS": "Ostatak grupe je bio uglavnom…",
+			"IRRITABLE_TOLERANT": "Kada bi razmena krenula loše, ostatak grupe je bio uglavnom…",
+			"INDIVIDUAL_COLLECTIVE": "Kada ste vi ili neko drugi bili u teškoćama, ostatak grupe je bio uglavnom…",
+			"COMPETITIVE_COOPERATIVE": "Među sobom, igrači su bili uglavnom…",
+			"DEPENDENT_AUTONOMOUS": "Da bi napredovao, ostatak grupe je bio uglavnom…"
+		},
+		"GROUP_TITLE": "Ostatak grupe",
+		"GROUP_HINT": "Ista pitanja, ovog puta o ostalim igračima: kako ste ih doživeli tokom igre?",
+		"SELF_VIEW": "O sebi",
+		"GROUP_VIEW": "O grupi"
 	}
 }

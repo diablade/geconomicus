@@ -368,6 +368,31 @@
 	opacity: 0.65;
 }
 
+.cp-block-head .cp-fold {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: none;
+	cursor: pointer;
+	font: inherit;
+	color: inherit;
+	text-align: left;
+}
+
+.cp-specific .cp-collapser {
+	padding: 0;
+	border-bottom: none;
+	color: inherit;
+}
+
+.cp-fold-all {
+	margin-left: auto;
+}
+
 /* ── richesse : le commutateur remplace l'ancienne section « Comptes » ── */
 .cp-chart {
 	padding: 12px 13px 0;
@@ -748,6 +773,11 @@
 
 .cp-behaviour {
 	padding: 12px 13px 0;
+}
+
+.cp-feel-fold {
+	margin-top: 10px;
+	font-size: 13px;
 }
 
 .cp-secondary {

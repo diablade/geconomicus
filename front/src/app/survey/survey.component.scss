@@ -196,6 +196,13 @@ $field: #d6d6e0;
 	border-top: 1px solid $line;
 }
 
+.ask {
+	margin: 0;
+	font-size: 0.875rem;
+	font-style: italic;
+	color: $muted;
+}
+
 .poles {
 	display: flex;
 	justify-content: space-between;

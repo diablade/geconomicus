@@ -30,8 +30,8 @@
 		"LITTLE": "A little",
 		"NUTRAL": "Neutral",
 		"VERYNOT": "(Negative 😒)  Very",
-		"INTRO": "Two quick steps: who you are, then how you felt during the game. Your answers are used for a research project.",
-		"DURATION": "2 minutes",
+		"INTRO": "Three quick steps: who you are, how you felt during the game, then how you saw the other players. Your answers are used for a research project.",
+		"DURATION": "3 minutes",
 		"ANONYMOUS": "Anonymous",
 		"PROFILE_TITLE": "About you",
 		"EDIT_PROFILE": "Edit",
@@ -83,6 +83,33 @@
 		"DEGREE_1": "A little",
 		"DEGREE_2": "Quite",
 		"DEGREE_3": "Very",
-		"PROGRESS": "{{done}} / {{total}} answered"
+		"PROGRESS": "{{done}} / {{total}} answered",
+		"ASK": {
+			"DEPRESSED_HAPPY": "During the game, you felt rather…",
+			"INSATISFIED_ACCOMPLISHED": "At the end of the game, you feel rather…",
+			"POOR_RICH": "Compared with the others, you felt rather…",
+			"ANXIOUS_CONFIDENT": "You were rather…",
+			"AGGRESSIVE_PLEASANT": "In your exchanges, you were rather…",
+			"GREEDY_GENEROUS": "With your money and your cards, you were rather…",
+			"IRRITABLE_TOLERANT": "When an exchange went badly, you were rather…",
+			"INDIVIDUAL_COLLECTIVE": "When someone else was struggling, you were rather…",
+			"COMPETITIVE_COOPERATIVE": "To succeed, you were rather…",
+			"DEPENDENT_AUTONOMOUS": "To get ahead, you were rather…"
+		},
+		"ASK_GROUP": {
+			"DEPRESSED_HAPPY": "The rest of the group seemed to you rather…",
+			"INSATISFIED_ACCOMPLISHED": "At the end, the rest of the group seemed rather…",
+			"ANXIOUS_CONFIDENT": "The rest of the group was rather…",
+			"AGGRESSIVE_PLEASANT": "The others' exchanges were rather…",
+			"GREEDY_GENEROUS": "The rest of the group was rather…",
+			"IRRITABLE_TOLERANT": "When an exchange went badly, the rest of the group was rather…",
+			"INDIVIDUAL_COLLECTIVE": "When you or someone else was struggling, the rest of the group was rather…",
+			"COMPETITIVE_COOPERATIVE": "Among themselves, the players were rather…",
+			"DEPENDENT_AUTONOMOUS": "To get ahead, the rest of the group was rather…"
+		},
+		"GROUP_TITLE": "The rest of the group",
+		"GROUP_HINT": "Same questions, this time about the other players: how did you see them during the game?",
+		"SELF_VIEW": "About oneself",
+		"GROUP_VIEW": "About the group"
 	}
 }

@@ -233,6 +233,38 @@ describe('SURVEY controller tests', () => {
 			expect(res.status).toBe(400);
 		});
 	});
+	describe('SURVEY GROUP PERCEPTION', () => {
+		test('should save how the player saw the rest of the group', async () => {
+			const others = { greedyGenerous: -3, competitiveCooperative: 2 };
+			const res = await agent.post('/survey/feedback').send({
+				sessionId,
+				gameStateId: gameStateId2,
+				avatarIdx: avatarId1,
+				greedyGenerous: 2,
+				others,
+			});
+			expect(res.status).toBe(200);
+
+			const saved = await agent.get('/survey/player/' + sessionId + '/' + gameStateId2 + '/' + avatarId1).send();
+			expect(saved.body.greedyGenerous).toBe(2);
+			expect(saved.body.others).toEqual(expect.objectContaining({ ...others, depressedHappy: 0 }));
+		});
+
+		test('should leave the group perception empty on an answer that never gave one', async () => {
+			const saved = await agent.get('/survey/player/' + sessionId + '/' + gameStateId2 + '/' + avatarId2).send();
+			expect(saved.body.others).toBeUndefined();
+		});
+
+		test('should reject a group perception outside the scale', async () => {
+			const res = await agent.post('/survey/feedback').send({
+				sessionId,
+				gameStateId: gameStateId2,
+				avatarIdx: avatarId1,
+				others: { greedyGenerous: 4 },
+			});
+			expect(res.status).toBe(400);
+		});
+	});
 	describe('SURVEY RESEARCH ROWS', () => {
 		test('should return each answer with its session, game number and money, without the avatar', async () => {
 			await SessionModel.create({

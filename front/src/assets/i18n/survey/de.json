@@ -30,8 +30,8 @@
 		"LITTLE": "Ein bisschen",
 		"NUTRAL": "neutral",
 		"VERYNOT": "(Negativ 😒)  Sehr",
-		"INTRO": "Zwei kurze Schritte: wer du bist und wie du dich während des Spiels gefühlt hast. Deine Antworten fließen in eine Forschungsarbeit ein.",
-		"DURATION": "2 Minuten",
+		"INTRO": "Drei kurze Schritte: wer du bist, wie du dich während des Spiels gefühlt hast und wie du die anderen Spieler wahrgenommen hast. Deine Antworten fließen in eine Forschungsarbeit ein.",
+		"DURATION": "3 Minuten",
 		"ANONYMOUS": "Anonym",
 		"PROFILE_TITLE": "Über dich",
 		"EDIT_PROFILE": "Ändern",
@@ -83,6 +83,33 @@
 		"DEGREE_1": "Ein wenig",
 		"DEGREE_2": "Ziemlich",
 		"DEGREE_3": "Sehr",
-		"PROGRESS": "{{done}} / {{total}} beantwortet"
+		"PROGRESS": "{{done}} / {{total}} beantwortet",
+		"ASK": {
+			"DEPRESSED_HAPPY": "Während des Spiels fühltest du dich eher…",
+			"INSATISFIED_ACCOMPLISHED": "Am Ende des Spiels fühlst du dich eher…",
+			"POOR_RICH": "Im Vergleich zu den anderen fühltest du dich eher…",
+			"ANXIOUS_CONFIDENT": "Du warst eher…",
+			"AGGRESSIVE_PLEASANT": "Bei deinen Austauschen warst du eher…",
+			"GREEDY_GENEROUS": "Mit deinem Geld und deinen Karten warst du eher…",
+			"IRRITABLE_TOLERANT": "Wenn ein Austausch schieflief, warst du eher…",
+			"INDIVIDUAL_COLLECTIVE": "Wenn jemand anderes in Schwierigkeiten war, warst du eher…",
+			"COMPETITIVE_COOPERATIVE": "Um Erfolg zu haben, warst du eher…",
+			"DEPENDENT_AUTONOMOUS": "Um voranzukommen, warst du eher…"
+		},
+		"ASK_GROUP": {
+			"DEPRESSED_HAPPY": "Der Rest der Gruppe wirkte auf dich eher…",
+			"INSATISFIED_ACCOMPLISHED": "Am Ende wirkte der Rest der Gruppe eher…",
+			"ANXIOUS_CONFIDENT": "Der Rest der Gruppe war eher…",
+			"AGGRESSIVE_PLEASANT": "Die Austausche der anderen waren eher…",
+			"GREEDY_GENEROUS": "Der Rest der Gruppe war eher…",
+			"IRRITABLE_TOLERANT": "Wenn ein Austausch schieflief, war der Rest der Gruppe eher…",
+			"INDIVIDUAL_COLLECTIVE": "Wenn du oder jemand anderes in Schwierigkeiten war, war der Rest der Gruppe eher…",
+			"COMPETITIVE_COOPERATIVE": "Untereinander waren die Spieler eher…",
+			"DEPENDENT_AUTONOMOUS": "Um voranzukommen, war der Rest der Gruppe eher…"
+		},
+		"GROUP_TITLE": "Der Rest der Gruppe",
+		"GROUP_HINT": "Dieselben Fragen, diesmal über die anderen Spieler: Wie hast du sie während des Spiels wahrgenommen?",
+		"SELF_VIEW": "Über sich selbst",
+		"GROUP_VIEW": "Über die Gruppe"
 	}
 }

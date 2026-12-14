@@ -4,7 +4,7 @@ import { GecoEventV2, PlayersLk, playersLkOf, lkNumberOf } from '../models/geco-
 import { Credit, GameState, PlayerState } from '../models/gameState';
 import { Avatar } from '../models/avatar';
 import { SurveyAnswer } from './api/survey.service';
-import { Feelings } from '../models/feedback';
+import { Feelings, GroupFeelings } from '../models/feedback';
 
 export interface AvatarRef {
 	avatarIdx: number;
@@ -94,19 +94,31 @@ const avatarColor = (hairColor: string | undefined): string => {
 	return /^[0-9a-f]{3}([0-9a-f]{3})?$/i.test(hex) ? `#${hex}` : '#888888';
 };
 
-/** The ten survey questions, in the order they are asked (front/src/app/survey). */
-export const FEELING_DIMS: { key: keyof Feelings; negative: string; positive: string }[] = [
-	{ key: 'depressedHappy', negative: 'SURVEY.DEPRESSED', positive: 'SURVEY.HAPPY' },
-	{ key: 'insatisfiedAccomplished', negative: 'SURVEY.INSATISFIED', positive: 'SURVEY.ACCOMPLISHED' },
-	{ key: 'poorRich', negative: 'SURVEY.POOR', positive: 'SURVEY.RICH' },
-	{ key: 'anxiousConfident', negative: 'SURVEY.ANXIOUS', positive: 'SURVEY.CONFIDENT' },
-	{ key: 'agressiveAvenant', negative: 'SURVEY.AGGRESSIVE', positive: 'SURVEY.PLEASANT' },
-	{ key: 'greedyGenerous', negative: 'SURVEY.GREEDY', positive: 'SURVEY.GENEROUS' },
-	{ key: 'irritableTolerant', negative: 'SURVEY.IRRITABLE', positive: 'SURVEY.TOLERANT' },
-	{ key: 'individualCollective', negative: 'SURVEY.INDIVIDUAL', positive: 'SURVEY.COLLECTIVE' },
-	{ key: 'competitiveCooperative', negative: 'SURVEY.COMPETITIVE', positive: 'SURVEY.COOPERATIVE' },
-	{ key: 'dependantAutonomous', negative: 'SURVEY.DEPENDENT', positive: 'SURVEY.AUTONOMOUS' },
+export interface FeelingDim {
+	key: keyof Feelings;
+	negative: string;
+	positive: string;
+	ask: string;
+	askGroup?: string;
+}
+
+/** The ten survey questions, in the order they are asked (front/src/app/survey), each with the sentence that frames it and, but for poor/rich, the one that asks it about the rest of the group. */
+export const FEELING_DIMS: FeelingDim[] = [
+	{ key: 'depressedHappy', negative: 'SURVEY.DEPRESSED', positive: 'SURVEY.HAPPY', ask: 'SURVEY.ASK.DEPRESSED_HAPPY', askGroup: 'SURVEY.ASK_GROUP.DEPRESSED_HAPPY' },
+	{ key: 'insatisfiedAccomplished', negative: 'SURVEY.INSATISFIED', positive: 'SURVEY.ACCOMPLISHED', ask: 'SURVEY.ASK.INSATISFIED_ACCOMPLISHED', askGroup: 'SURVEY.ASK_GROUP.INSATISFIED_ACCOMPLISHED' },
+	{ key: 'poorRich', negative: 'SURVEY.POOR', positive: 'SURVEY.RICH', ask: 'SURVEY.ASK.POOR_RICH' },
+	{ key: 'anxiousConfident', negative: 'SURVEY.ANXIOUS', positive: 'SURVEY.CONFIDENT', ask: 'SURVEY.ASK.ANXIOUS_CONFIDENT', askGroup: 'SURVEY.ASK_GROUP.ANXIOUS_CONFIDENT' },
+	{ key: 'agressiveAvenant', negative: 'SURVEY.AGGRESSIVE', positive: 'SURVEY.PLEASANT', ask: 'SURVEY.ASK.AGGRESSIVE_PLEASANT', askGroup: 'SURVEY.ASK_GROUP.AGGRESSIVE_PLEASANT' },
+	{ key: 'greedyGenerous', negative: 'SURVEY.GREEDY', positive: 'SURVEY.GENEROUS', ask: 'SURVEY.ASK.GREEDY_GENEROUS', askGroup: 'SURVEY.ASK_GROUP.GREEDY_GENEROUS' },
+	{ key: 'irritableTolerant', negative: 'SURVEY.IRRITABLE', positive: 'SURVEY.TOLERANT', ask: 'SURVEY.ASK.IRRITABLE_TOLERANT', askGroup: 'SURVEY.ASK_GROUP.IRRITABLE_TOLERANT' },
+	{ key: 'individualCollective', negative: 'SURVEY.INDIVIDUAL', positive: 'SURVEY.COLLECTIVE', ask: 'SURVEY.ASK.INDIVIDUAL_COLLECTIVE', askGroup: 'SURVEY.ASK_GROUP.INDIVIDUAL_COLLECTIVE' },
+	{ key: 'competitiveCooperative', negative: 'SURVEY.COMPETITIVE', positive: 'SURVEY.COOPERATIVE', ask: 'SURVEY.ASK.COMPETITIVE_COOPERATIVE', askGroup: 'SURVEY.ASK_GROUP.COMPETITIVE_COOPERATIVE' },
+	{ key: 'dependantAutonomous', negative: 'SURVEY.DEPENDENT', positive: 'SURVEY.AUTONOMOUS', ask: 'SURVEY.ASK.DEPENDENT_AUTONOMOUS', askGroup: 'SURVEY.ASK_GROUP.DEPENDENT_AUTONOMOUS' },
 ];
+
+export const GROUP_DIMS = FEELING_DIMS.filter(
+	(dim): dim is FeelingDim & { key: keyof GroupFeelings; askGroup: string } => !!dim.askGroup
+);
 
 export interface PodiumEntry {
 	avatar: AvatarRef;
@@ -388,21 +400,24 @@ export class SessionResultsService {
 	 */
 	feelings(answers: SurveyAnswer[], gameStateId: string): FeelingDimension[] {
 		const rows = answers.filter((a) => a.gameStateId === gameStateId);
-		return FEELING_DIMS.map((dim, index) => {
-			const counts = new Map<number, number>();
-			rows.forEach((row) => {
-				const value = Number(row[dim.key]);
-				if (!Number.isFinite(value)) return;
-				counts.set(value, (counts.get(value) ?? 0) + 1);
-			});
-			return {
-				...dim,
-				index,
-				points: [...counts.entries()]
-					.sort((a, b) => a[0] - b[0])
-					.map(([value, count]) => ({ x: index, y: value, count })),
-			};
+		return FEELING_DIMS.map((dim, index) => ({ ...dim, index, points: this.countPoints(rows.map((row) => row[dim.key]), index) }));
+	}
+
+	/** The same distribution for how the players saw the rest of the group, on the nine questions asked about it; an answer sent before those questions existed has none. */
+	othersFeelings(answers: SurveyAnswer[], gameStateId: string): FeelingDimension[] {
+		const rows = answers.filter((a) => a.gameStateId === gameStateId);
+		return GROUP_DIMS.map((dim, index) => ({ ...dim, index, points: this.countPoints(rows.map((row) => row.others?.[dim.key]), index) }));
+	}
+
+	/** One point per distinct answered value on a dimension, with how many gave it. */
+	private countPoints(values: unknown[], index: number): FeelingPoint[] {
+		const counts = new Map<number, number>();
+		values.forEach((raw) => {
+			const value = Number(raw);
+			if (raw === undefined || raw === null || !Number.isFinite(value)) return;
+			counts.set(value, (counts.get(value) ?? 0) + 1);
 		});
+		return [...counts.entries()].sort((a, b) => a[0] - b[0]).map(([value, count]) => ({ x: index, y: value, count }));
 	}
 
 	private buildLives(gameState: GameState, avatarByIdx: Map<number, AvatarRef>): LifeRef[] {

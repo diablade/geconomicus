@@ -18,6 +18,7 @@ import {
 	IndicatorSeries,
 	LifeRef,
 	LifeSeries,
+	FeelingPoint,
 	PodiumEntry,
 	SeriesPoint,
 	VelocityShape,
@@ -100,6 +101,8 @@ interface GameCard {
 	charts: ChartBlock[];
 	feelings?: ChartConfiguration<'bubble'>['data'];
 	feelingsOpts: ChartConfiguration<'bubble'>['options'];
+	othersFeelings?: ChartConfiguration<'bubble'>['data'];
+	othersFeelingsOpts: ChartConfiguration<'bubble'>['options'];
 	/** name of the session this game was borrowed from — absent for the session's own games */
 	origin?: string;
 }
@@ -107,6 +110,21 @@ interface GameCard {
 Chart.register(zoomPlugin);
 
 const POVERTY_SHARE_OF_MEDIAN = 0.6;
+
+const FOLD_DEFAULTS = {
+	metrics: true,
+	specific: true,
+	behaviour: true,
+	secondary: false,
+	podium: true,
+	chart: true,
+	feel: true,
+	feelSelf: true,
+	feelOthers: true,
+	health: false,
+};
+type FoldSection = keyof typeof FOLD_DEFAULTS;
+const FOLD_SECTIONS = Object.keys(FOLD_DEFAULTS) as FoldSection[];
 
 /** Tones that tell games of the same type apart on their chip and sheet. */
 const DEBT_TONES = ['#1d5c87', '#2c7fb8', '#6aa9d4', '#9fd0f5'];
@@ -158,12 +176,11 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 		smooth: 'RESULTS.COMPARE.SHAPE_SMOOTH',
 	};
 	eventsCollapsed = false;
-	secondaryOpen = new Set<string>();
+	folds: { [cardSection: string]: boolean } = {};
 	faCircleInfo = faCircleInfo;
 	faGear = faGear;
 	faArrowLeft = faArrowLeft;
 	back = { link: ['/'], label: 'MODULE.BACK_HOME' };
-	healthOpen = new Set<string>();
 
 	private rules: Rules[] = [];
 	private joinedRooms: string[] = [];
@@ -326,6 +343,8 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 			charts: this.chartsFor(game, isJune),
 			feelings: undefined,
 			feelingsOpts: {},
+			othersFeelings: undefined,
+			othersFeelingsOpts: {},
 			origin,
 		};
 	}
@@ -731,16 +750,25 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 		else this.scoreBars.add(card.id);
 	}
 
-	/** Opens or closes the secondary metrics of one fiche. */
-	toggleSecondary(card: GameCard): void {
-		if (this.secondaryOpen.has(card.id)) this.secondaryOpen.delete(card.id);
-		else this.secondaryOpen.add(card.id);
+	/** Whether one titled section of one fiche is unfolded: what the user last chose, else the section's default. */
+	isOpen(card: GameCard, section: FoldSection): boolean {
+		return this.folds[`${card.id}-${section}`] ?? FOLD_DEFAULTS[section];
 	}
 
-	/** Opens or closes the data-health block of one fiche. */
-	toggleHealth(card: GameCard): void {
-		if (this.healthOpen.has(card.id)) this.healthOpen.delete(card.id);
-		else this.healthOpen.add(card.id);
+	/** Folds or unfolds one titled section of one fiche. */
+	toggleFold(card: GameCard, section: FoldSection): void {
+		this.folds[`${card.id}-${section}`] = !this.isOpen(card, section);
+	}
+
+	/** Whether any section of a shown fiche is unfolded, which makes the fold-all button fold rather than unfold. */
+	anyOpen(): boolean {
+		return this.shown.some((card) => FOLD_SECTIONS.some((section) => this.isOpen(card, section)));
+	}
+
+	/** Folds every section of every fiche when one is open, otherwise unfolds them all, detailed figures and data health included. */
+	toggleAll(): void {
+		const open = !this.anyOpen();
+		this.cards.forEach((card) => FOLD_SECTIONS.forEach((section) => (this.folds[`${card.id}-${section}`] = open)));
 	}
 
 	/**
@@ -800,16 +828,18 @@ export class SessionResultsCompareComponent implements OnInit, OnDestroy {
 		this.chartChoice[card.id] = block.key;
 	}
 
+	/** Draws, per game, the bubble chart of how the players felt and the one of how they saw the rest of the group. */
 	private buildFeelings(): void {
+		const translate = (key: string) => this.i18n.instant(key);
+		const radius = (point: FeelingPoint) => Math.log(point.count * 2) * 6;
+		const tooltip = (point: FeelingPoint) => this.i18n.instant('RESULTS.COMPARE.ANSWERS', { count: point.count });
 		this.cards.forEach((card) => {
-			const dims = this.results.feelings(this.answers, card.id);
-			const translate = (key: string) => this.i18n.instant(key);
-			card.feelings = dims.some((dim) => dim.points.length > 0)
-				? feelingsChartData(dims, translate, (point) => Math.log(point.count * 2) * 6)
-				: undefined;
-			card.feelingsOpts = feelingsChartOptions(dims, translate, (point) =>
-				this.i18n.instant('RESULTS.COMPARE.ANSWERS', { count: point.count })
-			);
+			const self = this.results.feelings(this.answers, card.id);
+			const others = this.results.othersFeelings(this.answers, card.id);
+			card.feelings = self.some((dim) => dim.points.length > 0) ? feelingsChartData(self, translate, radius) : undefined;
+			card.feelingsOpts = feelingsChartOptions(self, translate, tooltip);
+			card.othersFeelings = others.some((dim) => dim.points.length > 0) ? feelingsChartData(others, translate, radius) : undefined;
+			card.othersFeelingsOpts = feelingsChartOptions(others, translate, tooltip);
 		});
 	}
 

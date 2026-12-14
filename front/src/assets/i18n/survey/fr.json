@@ -30,8 +30,8 @@
 		"LITTLE": "Un peu",
 		"NUTRAL": "neutre",
 		"VERYNOT": "(Négatif 😒)  Très",
-		"INTRO": "Deux étapes rapides : qui vous êtes, puis ce que vous avez ressenti pendant la partie. Vos réponses servent à un travail de recherche.",
-		"DURATION": "2 minutes",
+		"INTRO": "Trois étapes rapides : qui vous êtes, ce que vous avez ressenti pendant la partie, puis comment vous avez perçu les autres joueurs. Vos réponses servent à un travail de recherche.",
+		"DURATION": "3 minutes",
 		"ANONYMOUS": "Anonyme",
 		"PROFILE_TITLE": "Vous",
 		"EDIT_PROFILE": "Modifier",
@@ -83,6 +83,33 @@
 		"DEGREE_1": "Un peu",
 		"DEGREE_2": "Assez",
 		"DEGREE_3": "Très",
-		"PROGRESS": "{{done}} / {{total}} répondus"
+		"PROGRESS": "{{done}} / {{total}} répondus",
+		"ASK": {
+			"DEPRESSED_HAPPY": "Pendant la partie, vous vous sentiez plutôt…",
+			"INSATISFIED_ACCOMPLISHED": "À la fin de la partie, vous vous sentez plutôt…",
+			"POOR_RICH": "Par rapport aux autres, vous vous sentiez plutôt…",
+			"ANXIOUS_CONFIDENT": "Vous étiez plutôt…",
+			"AGGRESSIVE_PLEASANT": "Dans vos échanges, vous étiez plutôt…",
+			"GREEDY_GENEROUS": "Avec votre argent et vos cartes, vous étiez plutôt…",
+			"IRRITABLE_TOLERANT": "Quand un échange se passait mal, vous étiez plutôt…",
+			"INDIVIDUAL_COLLECTIVE": "Quand quelqu'un d'autre était en difficulté, vous étiez plutôt…",
+			"COMPETITIVE_COOPERATIVE": "Pour réussir, vous étiez plutôt…",
+			"DEPENDENT_AUTONOMOUS": "Pour avancer, vous étiez plutôt…"
+		},
+		"ASK_GROUP": {
+			"DEPRESSED_HAPPY": "Le reste du groupe vous a semblé plutôt…",
+			"INSATISFIED_ACCOMPLISHED": "À la fin, le reste du groupe semblait plutôt…",
+			"ANXIOUS_CONFIDENT": "Le reste du groupe était plutôt…",
+			"AGGRESSIVE_PLEASANT": "Les échanges des autres étaient plutôt…",
+			"GREEDY_GENEROUS": "Le reste du groupe était plutôt…",
+			"IRRITABLE_TOLERANT": "Quand un échange se passait mal, le reste du groupe était plutôt…",
+			"INDIVIDUAL_COLLECTIVE": "Quand vous ou quelqu'un d'autre étiez en difficulté, le reste du groupe était plutôt…",
+			"COMPETITIVE_COOPERATIVE": "Entre eux, les joueurs étaient plutôt…",
+			"DEPENDENT_AUTONOMOUS": "Pour avancer, le reste du groupe était plutôt…"
+		},
+		"GROUP_TITLE": "Le reste du groupe",
+		"GROUP_HINT": "Mêmes questions, cette fois sur les autres joueurs : comment les avez-vous perçus pendant la partie ?",
+		"SELF_VIEW": "Sur soi",
+		"GROUP_VIEW": "Sur le groupe"
 	}
 }

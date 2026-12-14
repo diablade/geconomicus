@@ -30,8 +30,8 @@
 		"LITTLE": "Un pic",
 		"NUTRAL": "Neutru",
 		"VERYNOT": "(Negativ 😒)",
-		"INTRO": "Doi pași rapizi: cine ești, apoi ce ai simțit în timpul jocului. Răspunsurile tale sunt folosite pentru o lucrare de cercetare.",
-		"DURATION": "2 minute",
+		"INTRO": "Trei pași rapizi: cine ești, ce ai simțit în timpul jocului, apoi cum i-ai perceput pe ceilalți jucători. Răspunsurile tale sunt folosite pentru o lucrare de cercetare.",
+		"DURATION": "3 minute",
 		"ANONYMOUS": "Anonim",
 		"PROFILE_TITLE": "Despre tine",
 		"EDIT_PROFILE": "Modifică",
@@ -83,6 +83,33 @@
 		"DEGREE_1": "Puțin",
 		"DEGREE_2": "Destul de",
 		"DEGREE_3": "Foarte",
-		"PROGRESS": "{{done}} / {{total}} răspunsuri"
+		"PROGRESS": "{{done}} / {{total}} răspunsuri",
+		"ASK": {
+			"DEPRESSED_HAPPY": "În timpul jocului, te simțeai mai degrabă…",
+			"INSATISFIED_ACCOMPLISHED": "La finalul jocului, te simți mai degrabă…",
+			"POOR_RICH": "Față de ceilalți, te simțeai mai degrabă…",
+			"ANXIOUS_CONFIDENT": "Erai mai degrabă…",
+			"AGGRESSIVE_PLEASANT": "În schimburile tale, erai mai degrabă…",
+			"GREEDY_GENEROUS": "Cu banii și cărțile tale, erai mai degrabă…",
+			"IRRITABLE_TOLERANT": "Când un schimb mergea prost, erai mai degrabă…",
+			"INDIVIDUAL_COLLECTIVE": "Când altcineva era în dificultate, erai mai degrabă…",
+			"COMPETITIVE_COOPERATIVE": "Ca să reușești, erai mai degrabă…",
+			"DEPENDENT_AUTONOMOUS": "Ca să avansezi, erai mai degrabă…"
+		},
+		"ASK_GROUP": {
+			"DEPRESSED_HAPPY": "Restul grupului ți s-a părut mai degrabă…",
+			"INSATISFIED_ACCOMPLISHED": "La final, restul grupului părea mai degrabă…",
+			"ANXIOUS_CONFIDENT": "Restul grupului era mai degrabă…",
+			"AGGRESSIVE_PLEASANT": "Schimburile celorlalți erau mai degrabă…",
+			"GREEDY_GENEROUS": "Restul grupului era mai degrabă…",
+			"IRRITABLE_TOLERANT": "Când un schimb mergea prost, restul grupului era mai degrabă…",
+			"INDIVIDUAL_COLLECTIVE": "Când tu sau altcineva erați în dificultate, restul grupului era mai degrabă…",
+			"COMPETITIVE_COOPERATIVE": "Între ei, jucătorii erau mai degrabă…",
+			"DEPENDENT_AUTONOMOUS": "Ca să avanseze, restul grupului era mai degrabă…"
+		},
+		"GROUP_TITLE": "Restul grupului",
+		"GROUP_HINT": "Aceleași întrebări, de data asta despre ceilalți jucători: cum i-ai perceput în timpul jocului?",
+		"SELF_VIEW": "Despre sine",
+		"GROUP_VIEW": "Despre grup"
 	}
 }

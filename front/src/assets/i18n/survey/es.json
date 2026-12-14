@@ -30,8 +30,8 @@
 		"LITTLE": "Un poco",
 		"NUTRAL": "Neutro",
 		"VERYNOT": "(Negativo(a) 😒))  Muy",
-		"INTRO": "Dos pasos rápidos: quién eres y lo que sentiste durante la partida. Tus respuestas se usan para un trabajo de investigación.",
-		"DURATION": "2 minutos",
+		"INTRO": "Tres pasos rápidos: quién eres, lo que sentiste durante la partida y cómo percibiste a los demás jugadores. Tus respuestas se usan para un trabajo de investigación.",
+		"DURATION": "3 minutos",
 		"ANONYMOUS": "Anónimo",
 		"PROFILE_TITLE": "Sobre ti",
 		"EDIT_PROFILE": "Modificar",
@@ -83,6 +83,33 @@
 		"DEGREE_1": "Un poco",
 		"DEGREE_2": "Bastante",
 		"DEGREE_3": "Muy",
-		"PROGRESS": "{{done}} / {{total}} respondidas"
+		"PROGRESS": "{{done}} / {{total}} respondidas",
+		"ASK": {
+			"DEPRESSED_HAPPY": "Durante la partida, te sentías más bien…",
+			"INSATISFIED_ACCOMPLISHED": "Al final de la partida, te sientes más bien…",
+			"POOR_RICH": "En comparación con los demás, te sentías más bien…",
+			"ANXIOUS_CONFIDENT": "Estabas más bien…",
+			"AGGRESSIVE_PLEASANT": "En tus intercambios, eras más bien…",
+			"GREEDY_GENEROUS": "Con tu dinero y tus cartas, eras más bien…",
+			"IRRITABLE_TOLERANT": "Cuando un intercambio salía mal, eras más bien…",
+			"INDIVIDUAL_COLLECTIVE": "Cuando otra persona estaba en dificultades, eras más bien…",
+			"COMPETITIVE_COOPERATIVE": "Para tener éxito, eras más bien…",
+			"DEPENDENT_AUTONOMOUS": "Para avanzar, eras más bien…"
+		},
+		"ASK_GROUP": {
+			"DEPRESSED_HAPPY": "El resto del grupo te pareció más bien…",
+			"INSATISFIED_ACCOMPLISHED": "Al final, el resto del grupo parecía más bien…",
+			"ANXIOUS_CONFIDENT": "El resto del grupo estaba más bien…",
+			"AGGRESSIVE_PLEASANT": "Los intercambios de los demás eran más bien…",
+			"GREEDY_GENEROUS": "El resto del grupo era más bien…",
+			"IRRITABLE_TOLERANT": "Cuando un intercambio salía mal, el resto del grupo era más bien…",
+			"INDIVIDUAL_COLLECTIVE": "Cuando alguien, tú también, estaba en dificultades, el resto del grupo era más bien…",
+			"COMPETITIVE_COOPERATIVE": "Entre ellos, los jugadores eran más bien…",
+			"DEPENDENT_AUTONOMOUS": "Para avanzar, el resto del grupo era más bien…"
+		},
+		"GROUP_TITLE": "El resto del grupo",
+		"GROUP_HINT": "Las mismas preguntas, esta vez sobre los demás jugadores: ¿cómo los percibiste durante la partida?",
+		"SELF_VIEW": "Sobre uno mismo",
+		"GROUP_VIEW": "Sobre el grupo"
 	}
 }

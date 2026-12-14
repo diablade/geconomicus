@@ -148,9 +148,23 @@
 					</div>
 
 					<ng-container *ngIf="view.answers; else noAnswer">
-						<div class="rp-panel rp-canvas" *ngIf="mode === 'cloud' && view.cloud">
-							<canvas baseChart [type]="'bubble'" [data]="view.cloud" [options]="view.cloudOptions"></canvas>
-						</div>
+						<ng-container *ngIf="mode === 'cloud'">
+							<ng-container
+								*ngTemplateOutlet="
+									cloudFold;
+									context: { side: 'self', title: 'SURVEY.SELF_VIEW', data: view.cloud, options: view.cloudOptions }
+								"></ng-container>
+							<ng-container
+								*ngTemplateOutlet="
+									cloudFold;
+									context: {
+										side: 'others',
+										title: 'SURVEY.GROUP_VIEW',
+										data: hasGroup(view) ? view.othersCloud : null,
+										options: view.othersCloudOptions
+									}
+								"></ng-container>
+						</ng-container>
 
 						<div class="rp-panel results" *ngIf="mode === 'percent'">
 							<div class="feeling" *ngFor="let feeling of view.feelings">
@@ -158,34 +172,58 @@
 									<span>{{ feeling.negative | translate }}</span>
 									<span>{{ feeling.positive | translate }}</span>
 								</div>
-								<div class="scale">
-									<ng-container *ngFor="let step of feeling.steps">
-										<span class="mid" *ngIf="step.value === 1"></span>
-										<span
-											class="cell"
-											role="img"
-											[attr.title]="'RESEARCH.STEP' | translate: { count: step.count, percent: step.percent || '<1' }"
-											[attr.aria-label]="'RESEARCH.STEP' | translate: { count: step.count, percent: step.percent || '<1' }">
-											<span class="slot" [style.width.px]="BUBBLE_MAX" [style.height.px]="BUBBLE_MAX">
-												<span class="bubble" [style.width.px]="step.size" [style.height.px]="step.size"></span>
-											</span>
-											<span class="pct">{{ step.count ? (step.percent || '<1') + '%' : '' }}</span>
-										</span>
-									</ng-container>
-								</div>
-								<div class="stat" *ngIf="feeling.mean !== null">
-									{{
-										'RESEARCH.STAT'
-											| translate
-												: {
-														mean: (feeling.mean >= 0.05 ? '+' : '') + (feeling.mean | number: '1.1-1'),
-														count: feeling.answered
-												  }
-									}}
-								</div>
+								<ng-container
+									[ngTemplateOutlet]="scaleRow"
+									[ngTemplateOutletContext]="{ $implicit: feeling, who: feeling.group?.answered ? 'SURVEY.SELF_VIEW' : '' }"></ng-container>
+								<ng-container
+									*ngIf="feeling.group?.answered"
+									[ngTemplateOutlet]="scaleRow"
+									[ngTemplateOutletContext]="{ $implicit: feeling.group, who: 'SURVEY.GROUP_VIEW', group: true }"></ng-container>
 							</div>
 						</div>
 					</ng-container>
+					<ng-template #scaleRow let-summary let-who="who" let-group="group">
+						<div class="who" *ngIf="who">{{ who | translate }}</div>
+						<div class="scale" [class.group]="group">
+							<ng-container *ngFor="let step of summary.steps">
+								<span class="mid" *ngIf="step.value === 1"></span>
+								<span
+									class="cell"
+									role="img"
+									[attr.title]="'RESEARCH.STEP' | translate: { count: step.count, percent: step.percent || '<1' }"
+									[attr.aria-label]="'RESEARCH.STEP' | translate: { count: step.count, percent: step.percent || '<1' }">
+									<span class="slot" [style.width.px]="BUBBLE_MAX" [style.height.px]="BUBBLE_MAX">
+										<span class="bubble" [style.width.px]="step.size" [style.height.px]="step.size"></span>
+									</span>
+									<span class="pct">{{ step.count ? (step.percent || '<1') + '%' : '' }}</span>
+								</span>
+							</ng-container>
+						</div>
+						<div class="stat" *ngIf="summary.mean !== null">
+							{{
+								'RESEARCH.STAT'
+									| translate
+										: {
+												mean: (summary.mean >= 0.05 ? '+' : '') + (summary.mean | number: '1.1-1'),
+												count: summary.answered
+										  }
+							}}
+						</div>
+					</ng-template>
+					<ng-template #cloudFold let-side="side" let-title="title" let-data="data" let-options="options">
+						<button type="button" class="who fold" [attr.aria-expanded]="!view.folded[side]" (click)="toggleFold(view, side)">
+							<span aria-hidden="true">{{ view.folded[side] ? '▸' : '▾' }}</span>
+							{{ title | translate }}
+						</button>
+						<ng-container *ngIf="!view.folded[side]">
+							<div class="rp-panel rp-canvas" *ngIf="data; else noGroupAnswer">
+								<canvas baseChart [type]="'bubble'" [data]="data" [options]="options"></canvas>
+							</div>
+						</ng-container>
+					</ng-template>
+					<ng-template #noGroupAnswer>
+						<p class="rp-panel empty">{{ 'RESEARCH.NO_ANSWER' | translate }}</p>
+					</ng-template>
 					<ng-template #noAnswer>
 						<p class="rp-panel empty">{{ 'RESEARCH.NO_ANSWER' | translate }}</p>
 					</ng-template>

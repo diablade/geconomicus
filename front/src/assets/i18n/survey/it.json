@@ -30,8 +30,8 @@
 		"LITTLE": "Un po'",
 		"NUTRAL": "Neutro",
 		"VERYNOT": "(Negativo 😒)",
-		"INTRO": "Due passaggi veloci: chi sei, poi cosa hai provato durante la partita. Le tue risposte servono a un lavoro di ricerca.",
-		"DURATION": "2 minuti",
+		"INTRO": "Tre passaggi veloci: chi sei, cosa hai provato durante la partita, poi come hai percepito gli altri giocatori. Le tue risposte servono a un lavoro di ricerca.",
+		"DURATION": "3 minuti",
 		"ANONYMOUS": "Anonimo",
 		"PROFILE_TITLE": "Chi sei",
 		"EDIT_PROFILE": "Modifica",
@@ -83,6 +83,33 @@
 		"DEGREE_1": "Un po'",
 		"DEGREE_2": "Abbastanza",
 		"DEGREE_3": "Molto",
-		"PROGRESS": "{{done}} / {{total}} risposte"
+		"PROGRESS": "{{done}} / {{total}} risposte",
+		"ASK": {
+			"DEPRESSED_HAPPY": "Durante la partita, ti sentivi piuttosto…",
+			"INSATISFIED_ACCOMPLISHED": "Alla fine della partita, ti senti piuttosto…",
+			"POOR_RICH": "Rispetto agli altri, ti sentivi piuttosto…",
+			"ANXIOUS_CONFIDENT": "Eri piuttosto…",
+			"AGGRESSIVE_PLEASANT": "Nei tuoi scambi, eri piuttosto…",
+			"GREEDY_GENEROUS": "Con i tuoi soldi e le tue carte, eri piuttosto…",
+			"IRRITABLE_TOLERANT": "Quando uno scambio andava male, eri piuttosto…",
+			"INDIVIDUAL_COLLECTIVE": "Quando qualcun altro era in difficoltà, eri piuttosto…",
+			"COMPETITIVE_COOPERATIVE": "Per riuscire, eri piuttosto…",
+			"DEPENDENT_AUTONOMOUS": "Per andare avanti, eri piuttosto…"
+		},
+		"ASK_GROUP": {
+			"DEPRESSED_HAPPY": "Il resto del gruppo ti è sembrato piuttosto…",
+			"INSATISFIED_ACCOMPLISHED": "Alla fine, il resto del gruppo sembrava piuttosto…",
+			"ANXIOUS_CONFIDENT": "Il resto del gruppo era piuttosto…",
+			"AGGRESSIVE_PLEASANT": "Gli scambi degli altri erano piuttosto…",
+			"GREEDY_GENEROUS": "Il resto del gruppo era piuttosto…",
+			"IRRITABLE_TOLERANT": "Quando uno scambio andava male, il resto del gruppo era piuttosto…",
+			"INDIVIDUAL_COLLECTIVE": "Quando tu o qualcun altro eravate in difficoltà, il resto del gruppo era piuttosto…",
+			"COMPETITIVE_COOPERATIVE": "Tra di loro, i giocatori erano piuttosto…",
+			"DEPENDENT_AUTONOMOUS": "Per andare avanti, il resto del gruppo era piuttosto…"
+		},
+		"GROUP_TITLE": "Il resto del gruppo",
+		"GROUP_HINT": "Stesse domande, stavolta sugli altri giocatori: come li hai percepiti durante la partita?",
+		"SELF_VIEW": "Su di sé",
+		"GROUP_VIEW": "Sul gruppo"
 	}
 }

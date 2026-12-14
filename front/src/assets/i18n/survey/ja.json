@@ -30,8 +30,8 @@
 		"LITTLE": "少し",
 		"NUTRAL": "中立的",
 		"VERYNOT": "(Negatif 😒)",
-		"INTRO": "かんたんな2ステップ：あなたについて、そしてゲーム中に感じたこと。回答は研究に使われます。",
-		"DURATION": "2分",
+		"INTRO": "かんたんな3ステップ：あなたについて、ゲーム中に感じたこと、そして他のプレイヤーがどう見えたか。回答は研究に使われます。",
+		"DURATION": "3分",
 		"ANONYMOUS": "匿名",
 		"PROFILE_TITLE": "あなたについて",
 		"EDIT_PROFILE": "変更",
@@ -83,6 +83,33 @@
 		"DEGREE_1": "少し",
 		"DEGREE_2": "かなり",
 		"DEGREE_3": "とても",
-		"PROGRESS": "{{done}} / {{total}} 回答済み"
+		"PROGRESS": "{{done}} / {{total}} 回答済み",
+		"ASK": {
+			"DEPRESSED_HAPPY": "ゲーム中、あなたの気分はどちらに近かったですか？",
+			"INSATISFIED_ACCOMPLISHED": "ゲームを終えて、今のあなたはどちらに近いですか？",
+			"POOR_RICH": "他の人と比べて、あなたはどちらに近いと感じましたか？",
+			"ANXIOUS_CONFIDENT": "あなたはどちらに近かったですか？",
+			"AGGRESSIVE_PLEASANT": "取引の中で、あなたはどちらに近かったですか？",
+			"GREEDY_GENEROUS": "お金やカードについて、あなたはどちらに近かったですか？",
+			"IRRITABLE_TOLERANT": "取引がうまくいかなかったとき、あなたはどちらに近かったですか？",
+			"INDIVIDUAL_COLLECTIVE": "他の人が困っていたとき、あなたはどちらに近かったですか？",
+			"COMPETITIVE_COOPERATIVE": "成功するために、あなたはどちらに近かったですか？",
+			"DEPENDENT_AUTONOMOUS": "前に進むために、あなたはどちらに近かったですか？"
+		},
+		"ASK_GROUP": {
+			"DEPRESSED_HAPPY": "グループの他のメンバーは、どちらに近く見えましたか？",
+			"INSATISFIED_ACCOMPLISHED": "ゲームの終わりに、グループの他のメンバーはどちらに近く見えましたか？",
+			"ANXIOUS_CONFIDENT": "グループの他のメンバーはどちらに近かったですか？",
+			"AGGRESSIVE_PLEASANT": "他の人たちの取引はどちらに近かったですか？",
+			"GREEDY_GENEROUS": "グループの他のメンバーはどちらに近かったですか？",
+			"IRRITABLE_TOLERANT": "取引がうまくいかなかったとき、グループの他のメンバーはどちらに近かったですか？",
+			"INDIVIDUAL_COLLECTIVE": "あなたや他の人が困っていたとき、グループの他のメンバーはどちらに近かったですか？",
+			"COMPETITIVE_COOPERATIVE": "プレイヤー同士は、どちらに近かったですか？",
+			"DEPENDENT_AUTONOMOUS": "前に進むために、グループの他のメンバーはどちらに近かったですか？"
+		},
+		"GROUP_TITLE": "グループの他のメンバー",
+		"GROUP_HINT": "同じ質問に、今度は他のプレイヤーについて答えてください。ゲーム中、彼らはどう見えましたか？",
+		"SELF_VIEW": "自分について",
+		"GROUP_VIEW": "グループについて"
 	}
 }

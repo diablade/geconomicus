@@ -7,8 +7,8 @@ import * as _ from 'lodash';
 import { SURVEY_NO_ANSWER } from '@geco/shared';
 import { I18nService } from '../services/i18n.service';
 import { LocalStorageService } from '../services/local-storage/local-storage.service';
-import { FEELING_DIMS } from '../services/session-results.service';
-import { Feedback, Feelings } from '../models/feedback';
+import { FEELING_DIMS, GROUP_DIMS } from '../services/session-results.service';
+import { Feedback } from '../models/feedback';
 import { InformationDialogComponent } from '../dialogs/information-dialog/information-dialog.component';
 import { PROFILE_FIELDS, PROFILE_QUESTIONS, profileOptionKey } from './survey-profile';
 
@@ -28,6 +28,7 @@ const SCALE = [-3, -2, -1, 1, 2, 3].map((value) => ({
 export class SurveyComponent implements OnInit {
 	readonly PROFILE_QUESTIONS = PROFILE_QUESTIONS;
 	readonly FEELING_DIMS = FEELING_DIMS;
+	readonly GROUP_DIMS = GROUP_DIMS;
 	readonly SCALE = SCALE;
 	readonly NO_ANSWER = SURVEY_NO_ANSWER;
 	readonly EXAMPLE_VALUE = 2;
@@ -91,14 +92,17 @@ export class SurveyComponent implements OnInit {
 		return PROFILE_FIELDS.every((field) => this.feedback[field] !== '');
 	}
 
-	/** The scale step picked for one feeling, if any. */
-	chosenStep(key: keyof Feelings) {
-		return SCALE.find((step) => step.value === this.feedback[key]);
+	/** The scale step matching an answer, if one was picked. */
+	chosenStep(value: number) {
+		return SCALE.find((step) => step.value === value);
 	}
 
-	/** How many of the feelings have been answered. */
+	/** How many of the questions, about oneself and about the group, have been answered. */
 	answeredFeelings(): number {
-		return FEELING_DIMS.filter((dim) => this.feedback[dim.key] !== 0).length;
+		return (
+			FEELING_DIMS.filter((dim) => this.feedback[dim.key] !== 0).length +
+			GROUP_DIMS.filter((dim) => this.feedback.others[dim.key] !== 0).length
+		);
 	}
 
 	/** Sends the answers, keeps the profile on this device for the next game, then returns to the lobby. */
