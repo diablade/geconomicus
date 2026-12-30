@@ -66,11 +66,11 @@ $surface: #f7f7fa;
 
 .action-row {
 	justify-content: flex-start;
+}
 
-	&.off .action-icon,
-	&.off .dlg-label {
-		opacity: 0.45;
-	}
+.off .action-icon,
+.off .dlg-label {
+	opacity: 0.45;
 }
 
 .action-icon {

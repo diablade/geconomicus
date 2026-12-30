@@ -7,6 +7,13 @@
 		</span>
 	</header>
 
+	<ng-template #actionsToggle>
+		<div class="dlg-row">
+			<span class="dlg-label">{{ 'OPTION.ACTIONS_ENABLED' | translate }}</span>
+			<mat-slide-toggle [(ngModel)]="rules.actionsEnabled"></mat-slide-toggle>
+		</div>
+	</ng-template>
+
 	<div class="dlg-body">
 		<section class="dlg-section">
 			<h3>{{ 'OPTION.SECTION_GENERAL' | translate }}</h3>
@@ -14,10 +21,6 @@
 				<span class="dlg-label">{{ 'OPTION.DURATION' | translate }}</span>
 				<input class="dlg-num" type="number" min="1" placeholder="25" [(ngModel)]="rules.roundMinutes" />
 			</label>
-			<div class="dlg-row">
-				<span class="dlg-label">{{ 'OPTION.ACTIONS_ENABLED' | translate }}</span>
-				<mat-slide-toggle [(ngModel)]="rules.actionsEnabled"></mat-slide-toggle>
-			</div>
 			<div class="dlg-row">
 				<span class="dlg-label">{{ 'OPTION.INHERIT_ACTION_TOKENS' | translate }}</span>
 				<mat-slide-toggle [disabled]="!rules.actionsEnabled" [(ngModel)]="rules.inheritActionTokens"></mat-slide-toggle>
@@ -50,6 +53,11 @@
 					<mat-slide-toggle [(ngModel)]="rules.autoDeath"></mat-slide-toggle>
 				</div>
 			</ng-container>
+		</section>
+
+		<section class="dlg-section" *ngIf="!devMode">
+			<h3>{{ 'OPTION.ACTIONS_TITLE' | translate }}</h3>
+			<ng-container [ngTemplateOutlet]="actionsToggle"></ng-container>
 		</section>
 
 		<ng-container *ngIf="devMode">
@@ -94,16 +102,17 @@
 			<!-- Actions section -->
 			<section class="dlg-section" #actionsSection>
 				<h3>{{ 'OPTION.ACTIONS_TITLE' | translate }}</h3>
-				<label class="dlg-row">
+				<ng-container [ngTemplateOutlet]="actionsToggle"></ng-container>
+				<label class="dlg-row" [class.off]="!rules.actionsEnabled">
 					<span class="dlg-label">{{ 'OPTION.STARTING_TOKENS' | translate }}</span>
-					<input class="dlg-num" type="number" min="0" [(ngModel)]="rules.startingTokens" />
+					<input class="dlg-num" type="number" min="0" [disabled]="!rules.actionsEnabled" [(ngModel)]="rules.startingTokens" />
 				</label>
-				<div class="dlg-row action-row" *ngFor="let action of rules.actions; let i = index" [class.off]="!action.enabled">
-					<mat-slide-toggle [(ngModel)]="rules.actions[i].enabled"></mat-slide-toggle>
+				<div class="dlg-row action-row" *ngFor="let action of rules.actions; let i = index" [class.off]="!rules.actionsEnabled || !action.enabled">
+					<mat-slide-toggle [disabled]="!rules.actionsEnabled" [(ngModel)]="rules.actions[i].enabled"></mat-slide-toggle>
 					<span class="action-icon">{{ getActionIcon(action.key) }}</span>
 					<span class="dlg-label">{{ action.labelKey | translate }}</span>
 					<span class="unit">{{ 'OPTION.COST' | translate }}</span>
-					<input class="dlg-num sm" type="number" min="0" [(ngModel)]="rules.actions[i].cost" />
+					<input class="dlg-num sm" type="number" min="0" [disabled]="!rules.actionsEnabled" [(ngModel)]="rules.actions[i].cost" />
 				</div>
 			</section>
 
