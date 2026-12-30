@@ -19,7 +19,7 @@ $surface: #f7f7fa;
 	button {
 		padding: 0.25rem 0.75rem;
 		border: 1px solid $line;
-		border-radius: 9999px;
+		border-radius: var(--btn-radius);
 		background: $surface;
 		color: $ink;
 		font-size: 0.8125rem;

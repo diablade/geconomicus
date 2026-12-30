@@ -1,12 +1,13 @@
 .wrapper {
-  border-radius: 4px;
+  overflow: hidden;
+  border-radius: var(--btn-radius);
   background-color: #ccc;
   position: relative;
   cursor: pointer;
 }
 
 .background {
-  border-radius: 4px;
+  border-radius: 0;
   position: absolute;
   top: 0;
   left: 0;
@@ -16,7 +17,6 @@
 }
 
 .content {
-  border-radius: 4px;
   position: relative;
 }
 
