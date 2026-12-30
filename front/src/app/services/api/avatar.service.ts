@@ -153,6 +153,9 @@ export class AvatarService {
 		this.wsService.on(IO.SESSION.UPDATED, (data: any) => {
 			const currentSession = this.sessionSubject.getValue();
 			if (currentSession) {
+				if (data.theme && data.theme !== currentSession.theme) {
+					this.themesService.loadTheme(data.theme);
+				}
 				this.sessionSubject.next({
 					...currentSession,
 					...data,

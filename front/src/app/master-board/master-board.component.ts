@@ -9,6 +9,7 @@ import { GAME_STATUS, GAME_TYPE, PLAYER_STATUS, IO, CREDIT_QUESTION_ANSWER, DB_E
 import { InformationDialogComponent } from '../dialogs/information-dialog/information-dialog.component';
 import { ConfirmDialogComponent } from '../dialogs/confirm-dialog/confirm-dialog.component';
 import { I18nService } from '../services/i18n.service';
+import { ThemesService } from '../services/themes.service';
 import { WebSocketService } from '../services/web-socket.service';
 import { formatAvatarCode } from '../services/avatarCode';
 import { ReJoinQrDialogComponent } from '../dialogs/re-join-qr-dialog/re-join-qr-dialog.component';
@@ -38,6 +39,7 @@ export class MasterBoardComponent implements OnInit, OnDestroy {
 	protected readonly environment = environment;
 	protected readonly GAME_STATUS_DISPLAY = MASTER_GAME_STATUS;
 
+	readonly themeKeys = this.themesService.getThemesKeys();
 	coinRotate = false;
 	ringDiameter = this.ringDiameterForViewport();
 
@@ -97,6 +99,7 @@ export class MasterBoardComponent implements OnInit, OnDestroy {
 		private router: Router,
 		private i18nService: I18nService,
 		private wsService: WebSocketService,
+		private themesService: ThemesService,
 		public dialog: MatDialog
 	) {
 		this.i18nService.loadNamespace('master');
@@ -276,6 +279,28 @@ export class MasterBoardComponent implements OnInit, OnDestroy {
 			error: (err: any) => {
 				this.snackbarService.showError(this.i18nService.instant('ERROR.DISTRIBUTE_CARDS'));
 			},
+		});
+	}
+
+	/** Asks the animator to confirm, then switches the theme on every player's screen. */
+	changeTheme(theme: string, currentTheme: string) {
+		if (theme === currentTheme) return;
+		const confirmRef = this.dialog.open(ConfirmDialogComponent, {
+			data: {
+				title: this.i18nService.instant('MASTER.CHANGE_THEME'),
+				message: this.i18nService.instant('MASTER.CHANGE_THEME_CONFIRM', {
+					theme: this.i18nService.instant(theme),
+				}),
+				labelBtnCancel: this.i18nService.instant('CANCEL'),
+				labelBtnConfirm: this.i18nService.instant('MASTER.CONFIRM'),
+				styleBtnConfirm: 'accent',
+			},
+		});
+		confirmRef.afterClosed().subscribe((result) => {
+			if (result !== 'btnConfirm') return;
+			this.gameStateService.changeTheme(theme).subscribe(() => {
+				this.snackbarService.showSuccess(this.i18nService.instant('MASTER.THEME_CHANGED'));
+			});
 		});
 	}
 

@@ -39,6 +39,24 @@ export class I18nService {
 		this.langReady$.pipe(take(1)).subscribe(lang => this.fetchNamespace(namespace, lang));
 	}
 
+	/** Loads a namespace in place of another one that defines the same keys, so the new wording wins even if it was loaded before. */
+	replaceNamespace(previous: string, next: string, fallbackLang?: string): void {
+		if (previous && previous !== next) {
+			this.loadedNamespaces.delete(previous);
+			this.fetchedNamespaces.forEach((fetchKey) => {
+				if (fetchKey.startsWith(`${previous}|`)) this.fetchedNamespaces.delete(fetchKey);
+			});
+		}
+		this.loadNamespace(next, fallbackLang);
+	}
+
+	/** Merges a fetched namespace into the translations, unless it was replaced while the request was running. */
+	private applyNamespace(namespace: string, lang: string, extra: any): void {
+		if (!this.loadedNamespaces.has(namespace)) return;
+		this.translate.setTranslation(lang, extra, true);
+		this.translationCache.clear();
+	}
+
 	private fetchNamespace(namespace: string, lang: string): void {
 		const fetchKey = `${namespace}|${lang}`;
 		if (this.fetchedNamespaces.has(fetchKey)) {
@@ -49,10 +67,7 @@ export class I18nService {
 		const path = `assets/i18n/${namespace}/${lang}.json`;
 
 		this.http.get(path).subscribe({
-			next: (extra: any) => {
-				this.translate.setTranslation(lang, extra, true);
-				this.translationCache.clear();
-			},
+			next: (extra: any) => this.applyNamespace(namespace, lang, extra),
 			error: () => {
 				this.fetchedNamespaces.delete(fetchKey);
 				const fallbackLang = this.namespaceFallbacks.get(namespace);
@@ -70,10 +85,7 @@ export class I18nService {
 		this.fetchedNamespaces.add(fetchKey);
 
 		this.http.get(`assets/i18n/${namespace}/${fallbackLang}.json`).subscribe({
-			next: (extra: any) => {
-				this.translate.setTranslation(lang, extra, true);
-				this.translationCache.clear();
-			},
+			next: (extra: any) => this.applyNamespace(namespace, lang, extra),
 			error: () => {
 				this.fetchedNamespaces.delete(fetchKey);
 				console.error(`Failed to load i18n namespace fallback: assets/i18n/${namespace}/${fallbackLang}.json`);
