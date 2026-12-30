@@ -5,6 +5,10 @@
 	cursor: pointer;
 }
 
+.big-btn {
+	--mdc-protected-button-container-shape: 14px;
+}
+
 .bulleHome {
 	font-size: 18px;
 }
