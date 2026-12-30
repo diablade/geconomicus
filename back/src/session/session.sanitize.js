@@ -43,6 +43,7 @@ export const sanitize = {
 			name: Joi.string(),
 			animator: Joi.string(),
 			location: Joi.string(),
+			devMode: Joi.boolean(),
 			theme: Joi.string(),
 			fullscreen: Joi.boolean(),
 			status: Joi.string().valid(...Object.values(SESSION_STATUS)),

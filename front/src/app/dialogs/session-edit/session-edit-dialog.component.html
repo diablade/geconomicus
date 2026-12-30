@@ -2,31 +2,34 @@
 	<header class="dlg-head">
 		<h2 class="dlg-title geconomicusFont" mat-dialog-title>{{ 'MASTER.EDIT' | translate }}</h2>
 	</header>
-	<div class="dlg-body">
-		<label>
-			<span class="dlg-field-label">📝 {{ 'MASTER.SESSION_NAME' | translate }}</span>
-			<input class="dlg-field" type="text" [(ngModel)]="session.name" />
-		</label>
-		<label>
-			<span class="dlg-field-label">👤 {{ 'MASTER.ANIMATOR' | translate }}</span>
-			<input class="dlg-field" type="text" [(ngModel)]="session.animator" />
-		</label>
-		<label>
-			<span class="dlg-field-label">📍 {{ 'MASTER.LOCATION' | translate }}</span>
-			<input class="dlg-field" type="text" [(ngModel)]="session.location" />
-		</label>
-		<label>
-			<span class="dlg-field-label">🎨 {{ 'THEME.TITLE' | translate }}</span>
-			<mat-select class="dlg-field" [(ngModel)]="session.theme">
-				<mat-select-trigger>
-					<app-theme-preview [theme]="session.theme ?? ''"></app-theme-preview>{{ session.theme ?? '' | translate }}
-				</mat-select-trigger>
-				<mat-option *ngFor="let themeKey of themes" [value]="themeKey">
-					<app-theme-preview [theme]="themeKey"></app-theme-preview>{{ themeKey | translate }}
-				</mat-option>
-			</mat-select>
-		</label>
-		<mat-slide-toggle [(ngModel)]="session.fullscreen">{{ 'MASTER.FULLSCREEN' | translate }}</mat-slide-toggle>
+	<div class="dlg-body session-body">
+		<div class="session-fields">
+			<label>
+				<span class="dlg-field-label">📝 {{ 'MASTER.SESSION_NAME' | translate }}</span>
+				<input class="dlg-field" type="text" [(ngModel)]="session.name" />
+			</label>
+			<label>
+				<span class="dlg-field-label">👤 {{ 'MASTER.ANIMATOR' | translate }}</span>
+				<input class="dlg-field" type="text" [(ngModel)]="session.animator" />
+			</label>
+			<label>
+				<span class="dlg-field-label">📍 {{ 'MASTER.LOCATION' | translate }}</span>
+				<input class="dlg-field" type="text" [(ngModel)]="session.location" />
+			</label>
+			<label>
+				<span class="dlg-field-label">🎨 {{ 'THEME.TITLE' | translate }}</span>
+				<mat-select class="dlg-field" [(ngModel)]="session.theme">
+					<mat-select-trigger>
+						<app-theme-preview [theme]="session.theme ?? ''"></app-theme-preview>{{ session.theme ?? '' | translate }}
+					</mat-select-trigger>
+					<mat-option *ngFor="let themeKey of themes" [value]="themeKey">
+						<app-theme-preview [theme]="themeKey"></app-theme-preview>{{ themeKey | translate }}
+					</mat-option>
+				</mat-select>
+			</label>
+			<mat-slide-toggle [(ngModel)]="session.fullscreen">{{ 'MASTER.FULLSCREEN' | translate }}</mat-slide-toggle>
+			<mat-slide-toggle class="below-fold" [(ngModel)]="session.devMode">{{ 'MASTER.DEV_MODE' | translate }}</mat-slide-toggle>
+		</div>
 	</div>
 	<footer class="dlg-actions">
 		<button mat-stroked-button [mat-dialog-close]="null">{{ 'CANCEL' | translate }}</button>

@@ -59,16 +59,18 @@ describe('ADMIN', () => {
 		expect(verifyAdminToken(undefined)).toBe(false);
 	});
 
-	test('dev mode can be changed afterwards, and no longer through the public update route', async () => {
+	test('dev mode can be changed from both the session edit route and the admin route', async () => {
 		const session = await SessionModel.create({ name: 'dev', shortId: 'devm' });
 		const sessionId = session._id.toString();
 
-		await agent.put('/session/update').send({ sessionId, updates: { devMode: true } });
-		expect((await SessionModel.findById(sessionId)).devMode).toBe(false);
-
-		const res = await agent.put('/admin/session/dev-mode').set(ADMIN).send({ sessionId, devMode: true });
-		expect(res.status).toBe(200);
+		const edited = await agent.put('/session/update').send({ sessionId, updates: { devMode: true } });
+		expect(edited.status).toBe(200);
+		expect(edited.body.devMode).toBe(true);
 		expect((await SessionModel.findById(sessionId)).devMode).toBe(true);
+
+		const res = await agent.put('/admin/session/dev-mode').set(ADMIN).send({ sessionId, devMode: false });
+		expect(res.status).toBe(200);
+		expect((await SessionModel.findById(sessionId)).devMode).toBe(false);
 	});
 
 	test('exports one session and restores it with ObjectIds and Dates intact', async () => {
