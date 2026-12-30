@@ -115,7 +115,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 	}
 
 	create() {
-		const dialogRef = this.dialog.open(CreateSessionDialog, {});
+		const dialogRef = this.dialog.open(CreateSessionDialog, { panelClass: 'animator-view' });
 
 		dialogRef.afterClosed().subscribe((data) => {
 			if (data?.name) {

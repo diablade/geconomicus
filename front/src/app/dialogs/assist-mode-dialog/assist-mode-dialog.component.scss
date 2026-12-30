@@ -12,7 +12,7 @@
 	text-align: left;
 	padding: 12px 14px;
 	border: 2px solid rgba(0, 0, 0, 0.12);
-	border-radius: 14px;
+	border-radius: var(--btn-radius);
 	background: rgba(0, 0, 0, 0.02);
 	cursor: pointer;
 	transition: border-color 0.15s ease, background 0.15s ease, transform 0.08s ease;

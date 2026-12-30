@@ -8,6 +8,36 @@ body {
 	margin: 0;
 }
 
+@mixin button-shape($radius) {
+	--btn-radius: #{$radius};
+	--mdc-text-button-container-shape: #{$radius};
+	--mdc-outlined-button-container-shape: #{$radius};
+	--mdc-protected-button-container-shape: #{$radius};
+	--mdc-filled-button-container-shape: #{$radius};
+}
+
+@mixin big-button {
+	font-size: 1.1rem;
+	padding: 0.6rem 1.5rem !important;
+	height: auto !important;
+}
+
+body,
+.animator-view {
+	@include button-shape(4px);
+}
+
+body.player-view {
+	@include button-shape(14px);
+
+	.cdk-overlay-pane:not(.animator-view) {
+		.dlg-actions:not(.nav-row) button,
+		.step-actions button {
+			@include big-button;
+		}
+	}
+}
+
 html {
 	min-height: calc(100% + env(safe-area-inset-top));
 }
@@ -237,10 +267,7 @@ html {
 }
 
 .big-btn {
-	font-size: 1.1rem;
-	padding: 0.6rem 1.5rem !important;
-	height: auto !important;
-	border-radius: 14px !important;
+	@include big-button;
 }
 
 .shadowed {
