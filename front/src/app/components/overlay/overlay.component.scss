@@ -153,7 +153,7 @@
 .overlay-btn {
 	margin-top: 12px;
 	border: none;
-	border-radius: 999px;
+	border-radius: var(--btn-radius);
 	padding: 12px 28px;
 	font-size: 16px;
 	font-weight: 700;
