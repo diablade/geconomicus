@@ -516,6 +516,7 @@ export class PlayerBoardComponent implements OnInit, OnDestroy {
 					this.avatarIdx,
 					this.playerStateIdx
 				);
+				this.avatarService.fetchAvatar(this.sessionId, this.avatarIdx, true, this.assistMode).subscribe();
 			}
 		});
 	}

@@ -9,6 +9,8 @@ import { BehaviorSubject } from 'rxjs';
 export class ThemesService {
 	icons: Record<string, string> = {};
 	currentTheme = '';
+	private requestedTheme = '';
+	private namesNamespace = '';
 	themes: Record<string, string> = {
 		'THEME.TWEMOJIS': 'twemojis',
 		'THEME.EMOJIS': 'emojis',
@@ -34,7 +36,9 @@ export class ThemesService {
 		private http: HttpClient
 	) {}
 
+	/** Applies a theme's card names and icons; when several are asked for in a row, the last one wins. */
 	async loadTheme(themeKey: string): Promise<void> {
+		this.requestedTheme = themeKey;
 		//load language translations for the theme
 		if (themeKey === 'THEME.CLASSIC') {
 			this.setTypeTheme('CARD');
@@ -48,9 +52,11 @@ export class ThemesService {
 			} else {
 				this.unloadTwemojiCss();
 			}
-			this.i18nService.loadNamespace('themes/' + pathIcon);
+			this.i18nService.replaceNamespace(this.namesNamespace, 'themes/' + pathIcon, 'fr');
+			this.namesNamespace = 'themes/' + pathIcon;
 			const path = `assets/i18n/themes/${pathIcon}/icons.json`;
 			this.http.get<Record<string, string>>(path).subscribe((icons: Record<string, string>) => {
+				if (this.requestedTheme !== themeKey) return;
 				this.icons = namespace === 'twemojis' ? this.stripVariationSelectors(icons) : icons;
 				this.currentTheme = namespace;
 				if (namespace === 'twemojis') {

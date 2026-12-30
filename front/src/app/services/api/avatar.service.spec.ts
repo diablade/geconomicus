@@ -3,7 +3,7 @@ import { HttpClientTestingModule, HttpTestingController } from '@angular/common/
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { TranslateModule } from '@ngx-translate/core';
-import { ASSIST_MODE } from '@geco/shared';
+import { ASSIST_MODE, IO } from '@geco/shared';
 
 import { AvatarService } from './avatar.service';
 import { WebSocketService } from '../web-socket.service';
@@ -48,5 +48,21 @@ describe('AvatarService', () => {
 		flushMicrotasks();
 
 		expect(storage.getItem('session')).toBeNull();
+	}));
+
+	it('should apply a theme the animator changes during the game', fakeAsync(() => {
+		const loadTheme = spyOn(TestBed.inject(ThemesService), 'loadTheme').and.resolveTo();
+		const on = TestBed.inject(WebSocketService).on as jasmine.Spy;
+		service.loadAvatar('sess1', 2, true).subscribe();
+		http.expectOne(url).flush({ avatar, session: { name: 'Atelier', theme: 'THEME.EMOJIS' } });
+		flushMicrotasks();
+		loadTheme.calls.reset();
+		const sessionUpdated = on.calls.allArgs().find(([event]) => event === IO.SESSION.UPDATED)![1];
+
+		sessionUpdated({ name: 'Atelier 2', theme: 'THEME.EMOJIS' });
+		expect(loadTheme).not.toHaveBeenCalled();
+
+		sessionUpdated({ theme: 'THEME.POKE' });
+		expect(loadTheme).toHaveBeenCalledOnceWith('THEME.POKE');
 	}));
 });

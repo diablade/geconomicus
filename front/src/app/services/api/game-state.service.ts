@@ -9,6 +9,7 @@ import {
 	map,
 	Observable,
 	Subject,
+	tap,
 } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ERROR, ErrorService } from '../error.service';
@@ -194,8 +195,22 @@ export class GameStateService {
 		}
 	}
 
+	/** Merges a session change, such as a new theme, into the session shown to the animator. */
+	private readonly onSessionUpdated = (data: Partial<Session>) => {
+		this.sessionSubject.next({ ...this.sessionSubject.getValue(), ...data });
+	};
+
+	/** Switches the theme of the whole session; the server then pushes it to every player. */
+	changeTheme(theme: string): Observable<any> {
+		return this.sessionService
+			.update(this.sessionId, { theme })
+			.pipe(tap(() => this.onSessionUpdated({ theme })));
+	}
+
 	private setupMasterSocketListeners(): void {
 		console.log('setup Master SocketListeners');
+
+		this.wsService.on(IO.SESSION.UPDATED, this.onSessionUpdated);
 
 		this.wsService.on('connected', (data: any) => {
 			console.log('connected, joining other rooms...', data);
@@ -490,6 +505,7 @@ export class GameStateService {
 	offAll(): void {
 		// Don't remove handlers from the map - they need to persist for socket reconnection
 		// Only remove from the actual socket
+		this.wsService.off(IO.SESSION.UPDATED, this.onSessionUpdated);
 		this.wsService.off(IO.AVATAR.UPDATED);
 		this.wsService.off(IO.PLAYER.CONNECTED);
 		this.wsService.off(IO.PLAYER.DISCONNECTED);
