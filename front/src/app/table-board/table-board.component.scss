@@ -23,6 +23,16 @@
 	gap: 0.75rem;
 }
 
+.theme-option {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+
+	mat-icon {
+		margin: 0;
+	}
+}
+
 .title-block {
 	display: flex;
 	flex-direction: column;

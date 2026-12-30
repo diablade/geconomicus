@@ -6,6 +6,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { faArrowLeft, faCircleInfo } from '@fortawesome/free-solid-svg-icons';
 import { GameStateService } from '../services/api/game-state.service';
 import { I18nService } from '../services/i18n.service';
+import { ThemesService } from '../services/themes.service';
 import { SnackbarService } from '../services/snackbar.service';
 import { environment } from '../../environments/environment';
 import { Card, ConnectionStatus, Credit, PlayerState } from '../models/gameState';
@@ -57,6 +58,7 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 	protected readonly DECOTE = SEIZURE_TYPE.DECOTE;
 	protected readonly getActionIcon = getActionIcon;
 	protected readonly LEVEL_EMOJIS = ['🟥', '🟨', '🟩', '🟦'];
+	readonly themeKeys = this.themesService.getThemesKeys();
 	faCircleInfo = faCircleInfo;
 	faArrowLeft = faArrowLeft;
 
@@ -175,6 +177,7 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 		private dialog: MatDialog,
 		private eventService: EventService,
 		private wsService: WebSocketService,
+		private themesService: ThemesService,
 	) {
 		this.i18nService.loadNamespace('action');
 		this.i18nService.loadNamespace('master');
@@ -480,6 +483,28 @@ export class TableBoardComponent implements OnInit, OnDestroy {
 
 	refresh(): void {
 		window.location.reload();
+	}
+
+	/** Asks the animator to confirm, then switches the theme on every player's screen. */
+	changeTheme(theme: string, currentTheme: string) {
+		if (theme === currentTheme) return;
+		const confirmRef = this.dialog.open(ConfirmDialogComponent, {
+			data: {
+				title: this.i18nService.instant('TABLE.CHANGE_THEME'),
+				message: this.i18nService.instant('TABLE.CHANGE_THEME_CONFIRM', {
+					theme: this.i18nService.instant(theme),
+				}),
+				labelBtnCancel: this.i18nService.instant('CANCEL'),
+				labelBtnConfirm: this.i18nService.instant('TABLE.CONFIRM'),
+				styleBtnConfirm: 'accent',
+			},
+		});
+		confirmRef.afterClosed().subscribe((result) => {
+			if (result !== 'btnConfirm') return;
+			this.gameStateService.changeTheme(theme).subscribe(() => {
+				this.snackbarService.showSuccess(this.i18nService.instant('TABLE.THEME_CHANGED'));
+			});
+		});
 	}
 
 	refreshPlayer(row: TableRow): void {

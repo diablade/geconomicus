@@ -29,29 +29,6 @@
 						[durationCredit]="vm.rules.durationCredit || 0"
 						[stroked]="true"
 						[white]="true"></app-notice-btn>
-					<button
-						mat-icon-button
-						[matMenuTriggerFor]="themeMenu"
-						[matTooltip]="'MASTER.CHANGE_THEME' | translate"
-						[attr.aria-label]="'MASTER.CHANGE_THEME' | translate">
-						🎨
-					</button>
-					<mat-menu #themeMenu="matMenu">
-						<ng-template matMenuContent>
-							<button
-								*ngFor="let themeKey of themeKeys"
-								mat-menu-item
-								role="menuitemradio"
-								[attr.aria-checked]="themeKey === vm.session.theme"
-								(click)="changeTheme(themeKey, vm.session.theme)">
-								<app-theme-preview [theme]="themeKey"></app-theme-preview>
-								<span class="theme-option">
-									{{ themeKey | translate }}
-									<mat-icon *ngIf="themeKey === vm.session.theme" color="accent">check</mat-icon>
-								</span>
-							</button>
-						</ng-template>
-					</mat-menu>
 					<app-language-btn [short]="true"></app-language-btn>
 				</div>
 			</header>
